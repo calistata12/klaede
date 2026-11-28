@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — KLÆDE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+
+  <div class="top-bar"></div>
+
+  <main class="profile-wrapper">
+    <div class="profile-header">
+      <div class="header-title">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#54231c" stroke-width="1.8">
+          <circle cx="12" cy="12" r="10"/>
+          <circle cx="12" cy="9" r="3"/>
+          <path d="M6.5 18.5c1.5-2.5 3.5-3.5 5.5-3.5s4 1 5.5 3.5"/>
+        </svg>
+        <h1>PROFILE</h1>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="resetAccountBtn" class="btn-reset" title="Logout / Reset Profile">Logout</button>
+
+        <a href="../index.html" class="exit-btn" title="Back to Home">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#54231c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+            <polyline points="10 17 15 12 10 7"/>
+            <line x1="15" y1="12" x2="3" y2="12"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="avatar-section">
+      <div class="avatar-circle">
+        <img id="dispAvatar" src="defaultprofile.jpg">
+      </div>
+      <a href="ubah_profile.html" id="btnEditProfile" class="btn-edit-profile">Create Profile</a>
+    </div>
+
+    <hr class="divider">
+
+    <section class="info-card">
+      <table class="bio-table">
+        <tr>
+          <td class="label">Name</td>
+          <td class="colon">:</td>
+          <td class="value" id="dispNama">-</td>
+        </tr>
+        <tr>
+          <td class="label">Date of Birth</td>
+          <td class="colon">:</td>
+          <td class="value" id="dispTgl">-</td>
+        </tr>
+        <tr>
+          <td class="label">Gender</td>
+          <td class="colon">:</td>
+          <td class="value" id="dispGender">-</td>
+        </tr>
+        <tr>
+          <td class="label">Phone Number</td>
+          <td class="colon">:</td>
+          <td class="value" id="dispHp">-</td>
+        </tr>
+        <tr>
+          <td class="label">Email</td>
+          <td class="colon">:</td>
+          <td class="value" id="dispEmail">-</td>
+        </tr>
+      </table>
+    </section>
+
+    <section class="order-status-card">
+      <a href="#" class="status-item">
+        <span>Unpaid</span>
+        <img src="unpaid.png" alt="Unpaid">
+      </a>
+      <a href="#" class="status-item">
+        <span>Packing</span>
+        <img src="packing.png" alt="Packing">
+      </a>
+      <a href="#" class="status-item">
+        <span>Shipped</span>
+        <img src="shipped.png" alt="Shipped">
+      </a>
+      <a href="#" class="status-item">
+        <span>Delivered</span>
+        <img src="delivered.png" alt="Delivered">
+      </a>
+      <a href="#" class="status-item">
+        <span>Cancelled</span>
+        <img src="cancelled.png" alt="Cancelled">
+      </a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Klæde.com. All rights reserved.</p>
+  </footer>
+
+  <script src="profile.js"></script>
+</body>
+</html>

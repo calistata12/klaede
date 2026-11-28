@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Profile — KLÆDE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+
+  <div class="top-bar"></div>
+
+  <main class="edit-wrapper">
+    <div class="edit-header">
+      <a href="profile.html" class="back-btn" title="Back to Profile">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#54231c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+          <polyline points="10 17 5 12 10 7"/>
+          <line x1="5" y1="12" x2="17" y2="12"/>
+        </svg>
+      </a>
+      <h1 id="formPageTitle">Create Profile</h1>
+      <div style="width: 26px;"></div>
+    </div>
+
+    <div class="form-card">
+      <form id="editProfileForm">
+        <div class="upload-avatar-box">
+          <div class="avatar-circle preview-circle">
+            <img id="previewAvatar" src="defaultprofile.jpg" alt="Profile Preview">
+          </div>
+          <label for="uploadFoto" class="btn-upload-foto">Choose / Change Photo</label>
+          <input type="file" id="uploadFoto" accept="image/*" hidden>
+        </div>
+
+        <div class="form-row">
+          <label for="firstName">First Name</label>
+          <span class="colon">:</span>
+          <input type="text" id="firstName" placeholder="Enter First Name" required>
+        </div>
+
+        <div class="form-row">
+          <label for="lastName">Last Name</label>
+          <span class="colon">:</span>
+          <input type="text" id="lastName" placeholder="Enter Last Name">
+        </div>
+
+        <div class="form-row">
+          <label for="tanggalLahir">Date of Birth</label>
+          <span class="colon">:</span>
+          <input type="date" id="tanggalLahir" required>
+        </div>
+
+        <div class="form-row">
+          <label for="noHp">Phone Number</label>
+          <span class="colon">:</span>
+          <input type="tel" id="noHp" placeholder="Enter your Phone Number" required>
+        </div>
+
+        <div class="form-row">
+          <label for="email">Email Address</label>
+          <span class="colon">:</span>
+          <input type="email" id="email" placeholder="Enter Email address" required>
+        </div>
+
+        <div class="form-row">
+          <label>Gender</label>
+          <span class="colon">:</span>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="gender" value="Male" checked>
+              <span class="custom-radio"></span>
+              <span>Male</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="gender" value="Female">
+              <span class="custom-radio"></span>
+              <span>Female</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-save">Save Change</button>
+      </form>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Klæde.com. All rights reserved.</p>
+  </footer>
+
+  <script src="profile.js"></script>
+</body>
+</html>
