@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Tracking — KLÆDE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tracking.css">
+</head>
+<body>
+
+  <div class="top-bar"></div>
+
+  <main class="tracking-wrapper">
+
+    <header class="tracking-header-card">
+      <div class="header-left">
+        <a href="profile.html" class="back-btn" title="Back to Profile">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#54231c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+            <polyline points="10 17 5 12 10 7"/>
+            <line x1="5" y1="12" x2="17" y2="12"/>
+          </svg>
+        </a>
+        <h1 id="pageStatusTitle">Order Status</h1>
+      </div>
+
+      <div class="header-right">
+        <button type="button" class="circle-icon-btn" title="Customer Support" onclick="alert('Contact KLÆDE Customer Support')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+          </svg>
+        </button>
+        <button type="button" class="circle-icon-btn" title="Help Center" onclick="alert('Order Tracking Information')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1e1e1e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <section id="emptyOrderState" class="empty-card">
+      <div class="empty-icon">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#90574e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+          <line x1="12" y1="22.08" x2="12" y2="12"/>
+        </svg>
+      </div>
+      <h2>No Orders Yet</h2>
+      <p>You don't have any transactions in this status yet. Your order tracking details will appear here once you complete a checkout.</p>
+      <a href="../index.html" class="btn-shop-now">Explore Collection</a>
+    </section>
+
+    <div id="activeOrderContainer" style="display: none;">
+
+      <section class="progress-card">
+        <h2 id="arrivalHeadline">Estimated Arrival: -</h2>
+
+        <div class="horizontal-stepper">
+          <div class="step-line-bg"></div>
+          <div class="step-line-fill" id="stepLineFill"></div>
+
+          <div class="step-node" id="nodePacking">
+            <span class="dot"></span>
+            <span class="step-label">Packing</span>
+          </div>
+
+          <div class="step-node" id="nodeShipped">
+            <span class="dot"></span>
+            <span class="step-label">In Transit</span>
+          </div>
+
+          <div class="step-node" id="nodeDelivered">
+            <span class="dot"></span>
+            <span class="step-label">Order Arrived</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="detail-card">
+        <div class="courier-header">
+          <div class="product-thumb">
+            <img id="orderProductImg" src="defaultprofile.jpg" alt="Product">
+          </div>
+          <div class="courier-info">
+            <h3 id="courierName">KocakExpress</h3>
+            <p id="trackingNumber">-</p>
+          </div>
+        </div>
+
+        <div class="vertical-timeline" id="timelineList">
+
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 Klæde.com. All rights reserved.</p>
+  </footer>
+
+  <script src="tracking.js"></script>
+</body>
+</html>
