@@ -643,11 +643,22 @@
     });
   };
 
+  // Slug produk: sama persis dengan yang dipakai detail_produk (id di products.js)
+  const slug = (t) => (t || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  const DEFAULT_SIZE = "M";
+
   const addToCart = ({ id, name, price, img }) => {
     const cart = load();
-    const found = cart.find((i) => i.id === id);
+    // Format id varian sama dengan halaman detail: <produk>__<size>
+    const productId = slug(id);
+    const variantId = productId + "__" + DEFAULT_SIZE;
+    const found = cart.find((i) => String(i.id) === variantId);
     if (found) found.qty++;
-    else cart.push({ id, name, price, qty: 1, img, option: { type: "size", value: "M" }, tall: false });
+    else cart.push({
+      id: variantId, productId, name, price, qty: 1, img,
+      size: DEFAULT_SIZE, color: "", colorHex: "",
+      option: { type: "size", value: DEFAULT_SIZE }, tall: false
+    });
     save(cart);
     updateBadge();
     if (typeof showToast === "function") showToast(`${name} added to your bag.`);
@@ -672,12 +683,18 @@
     });
   });
 
-  // Tombol harga di halaman shop / men / women / accessories
+  // Tombol harga di halaman shop / men / women / accessories -> buka halaman detail
+  // supaya size (dan warna) dipilih dulu sebelum masuk cart.
   document.querySelectorAll(".p-card .p-price").forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.preventDefault();
       const card = btn.closest(".p-card");
-      const name = card.querySelector(".p-name")?.textContent.trim() || "Piece";
+      const url = card.dataset.detailUrl;
+      if (url) { window.location.href = url; return; }
+
+      // Cadangan: kalau tautan detail belum terpasang, tambahkan langsung dengan size default
+      const rawName = card.querySelector(".p-name")?.textContent.trim() || "Piece";
+      const name = rawName.includes(" - ") ? rawName.split(" - ").slice(1).join(" - ").trim() : rawName;
       addToCart({
         id: name,
         name,

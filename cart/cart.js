@@ -36,9 +36,13 @@ function render() {
     const el = document.createElement('article');
     el.className = 'cart-item';
 
-    const optionHtml = item.option && item.option.type === 'size'
-      ? `<div class="item-option" style="background:#c9b49d">${item.option.value}</div>`
-      : `<div class="item-option color" style="background:${item.option.value}"></div>`;
+    // Tampilkan size & warna sesuai pilihan di halaman detail produk
+    const size = item.size || (item.option && item.option.type === 'size' ? item.option.value : '');
+    const colorHex = item.colorHex || (item.option && item.option.type === 'color' ? item.option.value : '');
+    let optionHtml = '';
+    if (size) optionHtml += `<div class="item-option" style="background:#c9b49d" title="Size ${size}">${size}</div>`;
+    if (colorHex) optionHtml += `<div class="item-option color" style="background:${colorHex};border:1px solid #000" title="${item.color || 'Warna'}"></div>`;
+    if (optionHtml) optionHtml = `<div class="item-options" style="display:flex;align-items:center;gap:8px">${optionHtml}${item.color ? `<span style="font-size:13px">${item.color}</span>` : ''}</div>`;
 
     const checked = item.selected !== false;
     el.innerHTML = `

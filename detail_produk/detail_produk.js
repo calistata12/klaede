@@ -22,6 +22,87 @@ function pickOne(groupId, cls) {
   });
 }
 
+var CART_KEY = 'klaedeCart';
+var SWATCH_HEX = { 'sw-white': '#ffffff', 'sw-black': '#000000', 'sw-grey': '#c4b9b8' };
+
+function loadCart() {
+  try {
+    var saved = JSON.parse(localStorage.getItem(CART_KEY));
+    if (Array.isArray(saved)) return saved;
+  } catch (e) {}
+  return [];
+}
+function saveCart(cart) {
+  try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {}
+}
+
+function showNotice(msg, isError) {
+  var el = document.getElementById('cartNotice');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'cartNotice';
+    el.setAttribute('role', 'status');
+    el.style.cssText = 'position:fixed;left:50%;bottom:28px;transform:translateX(-50%);padding:12px 20px;border-radius:10px;color:#fff;font-size:.85rem;z-index:9999;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:opacity .25s';
+    document.body.appendChild(el);
+  }
+  el.style.background = isError ? '#a8322a' : '#3b1a1a';
+  el.innerHTML = msg;
+  el.style.opacity = '1';
+  clearTimeout(showNotice._t);
+  showNotice._t = setTimeout(function () { el.style.opacity = '0'; }, 2600);
+}
+
+// Masukkan produk + size/warna terpilih ke keranjang (localStorage 'klaedeCart')
+function addToCart(p, colorList) {
+  var sizeBtn = document.querySelector('#sizes .size-btn.active');
+  var colorBtn = document.querySelector('#colors .color-btn.active');
+  var needSize = p.sizes && p.sizes.length;
+
+  if (needSize && !sizeBtn) {
+    var box = document.getElementById('sizes');
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    showNotice('Pilih ukuran terlebih dahulu.', true);
+    return;
+  }
+
+  var size = sizeBtn ? sizeBtn.textContent.trim() : '';
+  var colorIdx = colorBtn ? Number(colorBtn.dataset.idx) : -1;
+  // Warna hanya disimpan kalau produk memang punya data warna di products.js
+  // (swatch default White/Black/Grey hanya tampilan, bukan varian asli)
+  var hasRealColors = p.colors && p.colors.length;
+  var color = (hasRealColors && colorIdx >= 0) ? colorList[colorIdx] : null;
+  var colorName = color ? color.name : '';
+  var colorHex = color ? (SWATCH_HEX[color.css] || '#c9b49d') : '';
+
+  // id unik per varian: produk yang sama dengan size/warna berbeda = baris berbeda di cart
+  var id = [p.id, size, colorName].filter(Boolean).join('__');
+  var img = p.images && p.images.length ? p.images[0] : '';
+
+  var cart = loadCart();
+  var found = cart.find(function (i) { return String(i.id) === id; });
+  if (found) {
+    found.qty++;
+  } else {
+    cart.push({
+      id: id,
+      productId: p.id,
+      name: p.name,
+      price: p.price,
+      qty: 1,
+      img: img,
+      size: size,
+      color: colorName,
+      colorHex: colorHex,
+      option: size ? { type: 'size', value: size } : (color ? { type: 'color', value: colorHex } : null),
+      tall: false
+    });
+  }
+  saveCart(cart);
+
+  var label = [size && 'Size ' + size, colorName].filter(Boolean).join(' • ');
+  showNotice(p.name + (label ? ' (' + label + ')' : '') + ' ditambahkan. <a href="../cart/cart.html" style="color:#fff;text-decoration:underline;margin-left:8px">Lihat cart</a>');
+}
+
 function renderProduct(p) {
   document.title = p.name;
   var catalogPage = { women: 'women.html', men: 'men.html', accessories: 'accessories.html' }[p.collection];
@@ -68,10 +149,14 @@ function renderProduct(p) {
     return '<button class="size-btn">' + s + '</button>';
   }).join('');
   document.getElementById('colors').innerHTML = colorList.map(function (c, i) {
-    return '<button class="color-btn' + (i === 0 ? ' active' : '') + '"><span class="swatch ' + c.css + '"></span>' + c.name + '</button>';
+    return '<button class="color-btn' + (i === 0 ? ' active' : '') + '" data-idx="' + i + '"><span class="swatch ' + c.css + '"></span>' + c.name + '</button>';
   }).join('');
   pickOne('sizes', 'size-btn');
   pickOne('colors', 'color-btn');
+
+  // Tombol ADD TO CART
+  var cartBtn = document.querySelector('.btn-cart');
+  cartBtn.onclick = function () { addToCart(p, colorList); };
 
   // Deskripsi & detail
   var d = (p.description && p.description[0] && p.description[0].indexOf('Isi deskripsi') !== 0)

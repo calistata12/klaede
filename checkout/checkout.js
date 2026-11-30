@@ -203,10 +203,10 @@ function renderProducts() {
   }
 
   cart.forEach(item => {
-    const selectedSize = item.option && item.option.type === 'size' ? item.option.value : (item.size || '');
-    const dotColor = item.option && item.option.type === 'color' ? item.option.value : '#c9b49d';
+    const selectedSize = item.size || (item.option && item.option.type === 'size' ? item.option.value : '');
+    const dotColor = item.colorHex || (item.option && item.option.type === 'color' ? item.option.value : '#c9b49d');
 
-    const sizeOptions = ['', 'S', 'M', 'L', 'XL']
+    const sizeOptions = ['', 'S', 'M', 'L', 'XL', 'XXL']
       .map(s => `<option value="${s}" ${s === selectedSize ? 'selected' : ''}>${s}</option>`)
       .join('');
 
@@ -280,6 +280,7 @@ productList.addEventListener('change', e => {
   const item = cart.find(i => String(i.id) === e.target.dataset.id);
   if (item) {
     item.size = e.target.value;
+    if (item.option && item.option.type === 'size') item.option.value = e.target.value;
     saveCart();
   }
 });
