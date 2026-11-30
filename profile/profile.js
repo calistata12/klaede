@@ -1,13 +1,11 @@
 const DEFAULT_AVATAR = "defaultprofile.jpg";
 const STORAGE_KEY = "klaede_user_profile";
 
-// Ambil data dari Web Storage (null jika belum pernah dibuat)
 function getProfileData() {
   const saved = localStorage.getItem(STORAGE_KEY);
   return saved ? JSON.parse(saved) : null;
 }
 
-// Ubah format YYYY-MM-DD menjadi "17 August 2006"
 function formatDateEnglish(dateStr) {
   if (!dateStr) return "-";
   const months = [
@@ -19,7 +17,6 @@ function formatDateEnglish(dateStr) {
   return `${parseInt(parts[2], 10)} ${months[parseInt(parts[1], 10) - 1]} ${parts[0]}`;
 }
 
-// ================= 1. HALAMAN PROFILE (profile.html) =================
 const dispNama = document.getElementById("dispNama");
 if (dispNama) {
   const data = getProfileData();
@@ -28,7 +25,6 @@ if (dispNama) {
   const resetBtn = document.getElementById("resetAccountBtn");
 
   if (data) {
-    // Sudah punya profil di localStorage
     const fullName = `${data.firstName} ${data.lastName}`.trim();
     dispNama.textContent = fullName || "-";
     document.getElementById("dispTgl").textContent = formatDateEnglish(data.tanggalLahir);
@@ -42,13 +38,11 @@ if (dispNama) {
     btnEdit.textContent = "Edit Profile";
     if (resetBtn) resetBtn.style.display = "inline-block";
   } else {
-    // Kondisi awal: kosong (belum ada profil)
     dispAvatar.src = DEFAULT_AVATAR;
     btnEdit.textContent = "Create Profile";
     if (resetBtn) resetBtn.style.display = "none";
   }
 
-  // Hapus data dari Web Storage jika tombol Logout diklik
   if (resetBtn) {
     resetBtn.addEventListener("click", () => {
       if (confirm("Logout and clear profile data from this browser?")) {
@@ -59,7 +53,6 @@ if (dispNama) {
   }
 }
 
-// ================= 2. HALAMAN CREATE / EDIT PROFILE (ubah_profile.html) =================
 const editForm = document.getElementById("editProfileForm");
 if (editForm) {
   const existingData = getProfileData();
@@ -89,7 +82,6 @@ if (editForm) {
     previewAvatar.src = DEFAULT_AVATAR;
   }
 
-  // Pratinjau & baca gambar yang diunggah menjadi Base64
   uploadInput.addEventListener("change", function () {
     const file = this.files[0];
     if (!file) return;
@@ -102,7 +94,6 @@ if (editForm) {
     reader.readAsDataURL(file);
   });
 
-  // Simpan profil baru ke localStorage
   editForm.addEventListener("submit", function (e) {
     e.preventDefault();
 
