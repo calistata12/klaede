@@ -1,3 +1,21 @@
+const PROFILE_STORAGE_KEY = 'klaede_user_profile';
+const savedUserProfile = localStorage.getItem(PROFILE_STORAGE_KEY);
+
+if (!savedUserProfile) {
+  alert('Silakan buat profil terlebih dahulu sebelum melakukan checkout.');
+  window.location.href = '../profile/ubah_profile.html';
+} else {
+  try {
+    const user = JSON.parse(savedUserProfile);
+    const fullName = `${user.firstName || ''} ${user.lastName || ''}`.trim();
+    const phone = user.noHp ? `(${user.noHp})` : '';
+    const addressEl = document.getElementById('addressText');
+    if (addressEl && !addressEl.textContent.trim() && fullName) {
+      addressEl.textContent = `${fullName} ${phone} — Klik "Ubah" untuk melengkapi alamat`;
+    }
+  } catch (e) {}
+}
+
 // ===== Data keranjang (sama dengan cart.js, dibaca dari localStorage) =====
 const STORAGE_KEY = 'klaedeCart';
 
