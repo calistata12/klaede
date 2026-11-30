@@ -21,10 +21,8 @@
 
     <div class="grid">
 
-      <!-- ===== Kolom kiri ===== -->
       <div class="col">
 
-        <!-- Alamat -->
         <section class="card card-pink address">
           <div class="card-head">
             <i class="fa-solid fa-location-dot"></i>
@@ -34,10 +32,8 @@
           <button type="button" class="edit-btn" id="btnEdit">Ubah <i class="fa-solid fa-pen"></i></button>
         </section>
 
-        <!-- Daftar produk (diisi otomatis dari keranjang oleh checkout.js) -->
         <div class="product-list" id="productList"></div>
 
-        <!-- Opsi pengiriman -->
         <section class="card card-maroon shipping">
           <div class="card-head">
             <i class="fa-solid fa-cube"></i>
@@ -59,10 +55,8 @@
 
       </div>
 
-      <!-- ===== Kolom kanan ===== -->
       <div class="col">
 
-        <!-- Metode pembayaran -->
         <section class="card card-pink-border payment">
           <div class="card-head">
             <i class="fa-regular fa-credit-card"></i>
@@ -87,7 +81,7 @@
             <span class="pay-radio"><span class="circle"></span></span>
           </label>
 
-          <!-- Pilihan bank tujuan (muncul saat metode Bank dipilih) -->
+          
           <div class="bank-picker" id="bankPicker" hidden>
             <p class="bank-picker-title">Pilih Bank Tujuan</p>
             <div class="bank-list">
@@ -112,7 +106,6 @@
           </div>
         </section>
 
-        <!-- Rincian pembayaran -->
         <section class="card card-pink-border detail">
           <div class="card-head">
             <i class="fa-solid fa-receipt"></i>
@@ -132,7 +125,6 @@
       </div>
     </div>
 
-    <!-- Baris bawah -->
     <div class="bottom">
       <div class="total-box">Total : <span id="grandTotal">0</span></div>
       <button type="button" class="btn-order" id="btnOrder">Buat Pesanan</button>

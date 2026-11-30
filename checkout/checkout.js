@@ -16,7 +16,7 @@ if (!savedUserProfile) {
   } catch (e) {}
 }
 
-// ===== Data keranjang (sama dengan cart.js, dibaca dari localStorage) =====
+// Data keranjang (sama dengan cart.js, dibaca dari localStorage) 
 const STORAGE_KEY = 'klaedeCart';
 
 const defaultCart = [];
@@ -189,7 +189,7 @@ const dShipping = document.getElementById('dShipping');
 const dTotal = document.getElementById('dTotal');
 const grandTotal = document.getElementById('grandTotal');
 
-// ===== Render produk dari keranjang =====
+// Render produk dari keranjang
 function renderProducts() {
   productList.innerHTML = '';
 
@@ -247,7 +247,7 @@ function renderProducts() {
   });
 }
 
-// ===== Hitung rincian pembayaran =====
+// Hitung rincian pembayaran
 function updateDetail() {
   const ongkir = cart.length ? Number(document.querySelector('input[name="shipping"]:checked').value) : 0;
   const produk = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
@@ -259,7 +259,7 @@ function updateDetail() {
   grandTotal.textContent = formatNumber(total);
 }
 
-// ===== Quantity & ukuran per produk =====
+// Quantity & ukuran per produk
 productList.addEventListener('click', e => {
   const btn = e.target.closest('button[data-act]');
   if (!btn) return;
@@ -284,12 +284,12 @@ productList.addEventListener('change', e => {
   }
 });
 
-// ===== Opsi pengiriman =====
+// Opsi pengiriman
 document.querySelectorAll('input[name="shipping"]').forEach(input => {
   input.addEventListener('change', updateDetail);
 });
 
-// ===== Metode pembayaran & bank tujuan =====
+// Metode pembayaran & bank tujuan 
 const bankPicker = document.getElementById('bankPicker');
 const dBankRow = document.getElementById('dBankRow');
 const dBank = document.getElementById('dBank');
@@ -316,7 +316,7 @@ document.querySelectorAll('input[name="bank"]').forEach(input => {
 
 syncPaymentUI();
 
-// ===== Ubah alamat =====
+// Ubah alamat 
 document.getElementById('btnEdit').addEventListener('click', () => {
   const alamat = prompt('Masukkan alamat pengiriman:');
   if (alamat && alamat.trim() !== '') {
@@ -324,7 +324,7 @@ document.getElementById('btnEdit').addEventListener('click', () => {
   }
 });
 
-// ===== Buat pesanan =====
+// Buat pesanan
 document.getElementById('btnOrder').addEventListener('click', () => {
   if (cart.length === 0) {
     alert('Tidak ada barang untuk di-checkout.');
@@ -367,7 +367,7 @@ document.getElementById('btnOrder').addEventListener('click', () => {
   alert('Pesanan berhasil dibuat!\nMetode pembayaran: ' + payment.value + '\nTotal: ' + dTotal.textContent);
 
   // Barang yang dipesan dihapus dari keranjang
-  // Hanya barang yang dipesan dihapus; yang tidak dipilih tetap di keranjang
+  // Hanya barang yang dipesan dihapus yang tidak dipilih tetap di keranjang
   removeOrderedItems();
   window.location.href = '../index.html';
 });

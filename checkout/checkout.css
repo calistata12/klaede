@@ -27,13 +27,11 @@ button { font-family: inherit; cursor: pointer; }
 
 [hidden] { display: none !important; }
 
-/* ========== GARIS ATAS ========== */
 .top-strip {
   height: 19px;
   background: var(--brown);
 }
 
-/* ========== HALAMAN ========== */
 .page {
   flex: 1;
   width: 100%;
@@ -62,7 +60,6 @@ button { font-family: inherit; cursor: pointer; }
   flex-direction: column;
 }
 
-/* ========== KARTU UMUM ========== */
 .card {
   border-radius: 14px;
   background: #fff;
@@ -89,7 +86,6 @@ button { font-family: inherit; cursor: pointer; }
 .card-maroon { border: 1px solid var(--maroon); }
 .card-pink-border { border: 1px solid var(--pink-line); }
 
-/* ========== ALAMAT ========== */
 .address {
   background: var(--pink-soft);
   border: 1px solid var(--pink-line);
@@ -118,7 +114,6 @@ button { font-family: inherit; cursor: pointer; }
 
 .edit-btn:hover { text-decoration: underline; }
 
-/* ========== PRODUK ========== */
 .product-list {
   display: flex;
   flex-direction: column;
@@ -240,7 +235,6 @@ button { font-family: inherit; cursor: pointer; }
 
 .qty button:hover { color: #d9708f; }
 
-/* ========== OPSI PENGIRIMAN ========== */
 .shipping {
   height: 152px;
   margin-top: 25px;
@@ -289,7 +283,6 @@ button { font-family: inherit; cursor: pointer; }
 
 .ship-opt:has(input:checked) { background: var(--pink-pill); }
 
-/* ========== METODE PEMBAYARAN ========== */
 .payment {
   min-height: 241px;
   padding: 24px 28px 24px 32px;
@@ -360,7 +353,6 @@ button { font-family: inherit; cursor: pointer; }
   border-color: var(--maroon);
 }
 
-/* ----- Pilihan bank tujuan ----- */
 .bank-picker {
   margin: 14px 0 0 2px;
   padding: 14px 16px 13px;
@@ -431,7 +423,6 @@ button { font-family: inherit; cursor: pointer; }
   margin-top: 9px;
 }
 
-/* ========== RINCIAN PEMBAYARAN ========== */
 .detail {
   min-height: 213px;
   margin-top: 25px;
@@ -465,7 +456,6 @@ button { font-family: inherit; cursor: pointer; }
 
 .detail-total strong { font-weight: 400; font-size: 16px; }
 
-/* ========== BARIS BAWAH ========== */
 .bottom {
   display: grid;
   grid-template-columns: 607fr 327fr;
@@ -499,7 +489,6 @@ button { font-family: inherit; cursor: pointer; }
 
 .btn-order:hover { background: #d96a87; }
 
-/* ========== FOOTER ========== */
 .footer {
   height: 69px;
   background: var(--brown);
@@ -512,7 +501,6 @@ button { font-family: inherit; cursor: pointer; }
   font-size: 12px;
 }
 
-/* ========== RESPONSIF ========== */
 @media (max-width: 860px) {
   .page { padding: 0 16px 40px; }
   .grid { grid-template-columns: 1fr; }

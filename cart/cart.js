@@ -1,4 +1,3 @@
-// ===== Data keranjang (disimpan di localStorage agar terbaca di halaman Checkout) =====
 const STORAGE_KEY = 'klaedeCart';
 
 const defaultCart = [];
@@ -16,23 +15,21 @@ function saveCart() {
 }
 
 let cart = loadCart();
-
-// Gambar disimpan relatif terhadap root situs; halaman ini ada di /cart/
 const imgSrc = p => (/^(https?:|\/|\.\.)/.test(p) ? p : '../' + p);
 
-// ===== Format rupiah =====
+// Format rupiah
 const formatNumber = n => n.toLocaleString('id-ID');
 const rpItem = n => 'Rp. ' + formatNumber(n) + ',00';
 const rpSummary = n => 'Rp.' + formatNumber(n) + ',00';
 
-// ===== Render daftar produk =====
+// Render daftar produk 
 const cartList = document.getElementById('cartList');
 
 function render() {
   cartList.innerHTML = '';
 
   if (cart.length === 0) {
-    cartList.innerHTML = '<p class="empty">Keranjang belanja masih kosong.</p>';
+    cartList.innerHTML = '<p class="empty">Shopping cart is still empty.</p>';
   }
 
   cart.forEach(item => {
@@ -71,7 +68,6 @@ function render() {
   saveCart();
 }
 
-// ===== Ringkasan =====
 function updateSummary() {
   const chosen = cart.filter(i => i.selected !== false);
   const items = chosen.reduce((sum, i) => sum + i.qty, 0);
@@ -82,7 +78,6 @@ function updateSummary() {
   document.getElementById('sumTotal').textContent = rpSummary(subtotal);
 }
 
-// ===== Tombol + / − / hapus =====
 cartList.addEventListener('click', e => {
   const btn = e.target.closest('button[data-act]');
   if (!btn) return;
@@ -99,14 +94,14 @@ cartList.addEventListener('click', e => {
   render();
 });
 
-// ===== Checkout & kembali =====
+
 document.getElementById('btnCheckout').addEventListener('click', () => {
   if (cart.length === 0) {
-    alert('Keranjang masih kosong.');
+    alert('The cart is still empty.');
     return;
   }
   if (!cart.some(i => i.selected !== false)) {
-    alert('Pilih minimal satu barang untuk di-checkout.');
+    alert('Select at least one item to check out.');
     return;
   }
   window.location.href = '../checkout/checkout.html';
