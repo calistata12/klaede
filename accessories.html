@@ -8,6 +8,13 @@
   <link rel="icon" href="logo/klaede-logo.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
+<style>
+  .p-card[data-filtered-out]{display:none !important}
+  .f-actions{display:flex;gap:.75rem;align-items:center;margin-top:1.25rem}
+  .f-actions .f-ok{cursor:pointer}
+  .f-actions .f-reset{background:none;border:0;padding:.5rem 0;cursor:pointer;text-decoration:underline;color:inherit;font:inherit;font-size:.875rem}
+  .filter-empty{margin:0 0 1rem}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -166,66 +173,70 @@
           <div class="f-opts"><label><input type="checkbox" name="Categories"> Clothes</label><label><input type="checkbox" name="Categories"> Accessories</label></div></details>
         <details class="f-group"><summary><span class="f-box"></span>Rating</summary>
           <div class="f-opts"><label><input type="radio" name="Rating"> 5 stars</label><label><input type="radio" name="Rating"> 4 stars &amp; up</label><label><input type="radio" name="Rating"> 3 stars &amp; up</label></div></details>
+              <div class="f-actions">
+          <button class="button button--maroon f-ok" type="button" data-filter-ok>OK</button>
+          <button class="f-reset" type="button" data-filter-reset>Reset</button>
+        </div>
       </aside>
         <div class="product-grid-wrap">
         <p class="no-results" data-no-results hidden>No products match your search.</p>
         <div class="product-grid">
-          <article class="p-card">
+          <article class="p-card" data-material="Leather" data-rating="5">
             <a class="p-img" href="#" aria-label="Structured Handbag"><img loading="lazy" decoding="async" src="accessoris/download%20%289%29.jpg" alt="Structured Handbag — The Cream Classic" width="600" height="750"></a>
             <div class="p-info"><p class="p-name">ACCESSORIES - Structured Handbag</p><p class="p-sub">The Cream Classic</p></div>
             <button class="p-price" type="button">Rp. 95.000,00</button>
           </article>
-          <article class="p-card">
+          <article class="p-card" data-material="Silk" data-rating="4">
             <a class="p-img" href="#" aria-label="Silk Scarf"><img loading="lazy" decoding="async" src="accessoris/Transforme%20Seu%20Look%20com%20Apenas%20um%20Len%C3%A7.jpg" alt="Silk Scarf — The Styled Knot" width="600" height="750"></a>
             <div class="p-info"><p class="p-name">ACCESSORIES - Silk Scarf</p><p class="p-sub">The Styled Knot</p></div>
             <button class="p-price" type="button">Rp. 95.000,00</button>
           </article>
-          <article class="p-card">
+          <article class="p-card" data-material="Silk" data-rating="4">
             <a class="p-img" href="#" aria-label="Silk Scarf"><img loading="lazy" decoding="async" src="accessoris/download%20%288%29.jpg" alt="Silk Scarf — The Soft Blue" width="600" height="750"></a>
             <div class="p-info"><p class="p-name">ACCESSORIES - Silk Scarf</p><p class="p-sub">The Soft Blue</p></div>
             <button class="p-price" type="button">Rp. 95.000,00</button>
           </article>
-          <article class="p-card">
+          <article class="p-card" data-material="Silk" data-rating="3">
             <a class="p-img" href="#" aria-label="Silk Scarf"><img loading="lazy" decoding="async" src="accessoris/download%20%287%29.jpg" alt="Silk Scarf — The Printed Silk" width="600" height="750"></a>
             <div class="p-info"><p class="p-name">ACCESSORIES - Silk Scarf</p><p class="p-sub">The Printed Silk</p></div>
             <button class="p-price" type="button">Rp. 95.000,00</button>
           </article>
-          <article class="p-card">
+          <article class="p-card" data-material="" data-rating="5">
             <a class="p-img" href="#" aria-label="Sunglasses"><img loading="lazy" decoding="async" src="accessoris/Otra%20Frankie%20Sunglasses.jpg" alt="Sunglasses — The Everyday Frame" width="600" height="750"></a>
             <div class="p-info"><p class="p-name">ACCESSORIES - Sunglasses</p><p class="p-sub">The Everyday Frame</p></div>
             <button class="p-price" type="button">Rp. 95.000,00</button>
           </article>
-          <article class="p-card">
+          <article class="p-card" data-material="" data-rating="4">
             <a class="p-img" href="#" aria-label="Sunglasses"><img loading="lazy" decoding="async" src="accessoris/download%20%285%29.jpg" alt="Sunglasses — The Black Classic" width="600" height="750"></a>
             <div class="p-info"><p class="p-name">ACCESSORIES - Sunglasses</p><p class="p-sub">The Black Classic</p></div>
             <button class="p-price" type="button">Rp. 95.000,00</button>
           </article>
-          <article class="p-card">
+          <article class="p-card" data-material="" data-rating="3">
             <a class="p-img" href="#" aria-label="Sunglasses"><img loading="lazy" decoding="async" src="accessoris/download%20%284%29.jpg" alt="Sunglasses — The Sleek Dark" width="600" height="750"></a>
             <div class="p-info"><p class="p-name">ACCESSORIES - Sunglasses</p><p class="p-sub">The Sleek Dark</p></div>
             <button class="p-price" type="button">Rp. 95.000,00</button>
           </article>
-          <article class="p-card">
+          <article class="p-card" data-material="" data-rating="5">
             <a class="p-img" href="#" aria-label="Sunglasses"><img loading="lazy" decoding="async" src="accessoris/Kendall%20Jenner.jpg" alt="Sunglasses — The Vintage Tortoise" width="600" height="750"></a>
             <div class="p-info"><p class="p-name">ACCESSORIES - Sunglasses</p><p class="p-sub">The Vintage Tortoise</p></div>
             <button class="p-price" type="button">Rp. 95.000,00</button>
           </article>
-          <article class="p-card">
+          <article class="p-card" data-material="" data-rating="4">
             <a class="p-img" href="#" aria-label="Earrings"><img loading="lazy" decoding="async" src="accessoris/Earrings.jpg" alt="Earrings — The Gold Drop" width="600" height="750"></a>
             <div class="p-info"><p class="p-name">ACCESSORIES - Earrings</p><p class="p-sub">The Gold Drop</p></div>
             <button class="p-price" type="button">Rp. 95.000,00</button>
           </article>
-          <article class="p-card">
+          <article class="p-card" data-material="" data-rating="4">
             <a class="p-img" href="#" aria-label="Gold Bangle"><img loading="lazy" decoding="async" src="accessoris/download%20%282%29.jpg" alt="Gold Bangle — The Minimal Gold" width="600" height="750"></a>
             <div class="p-info"><p class="p-name">ACCESSORIES - Gold Bangle</p><p class="p-sub">The Minimal Gold</p></div>
             <button class="p-price" type="button">Rp. 95.000,00</button>
           </article>
-          <article class="p-card">
+          <article class="p-card" data-material="" data-rating="5">
             <a class="p-img" href="#" aria-label="Beaded Bracelet"><img loading="lazy" decoding="async" src="accessoris/download%20%281%29.jpg" alt="Beaded Bracelet — The Earthy Beads" width="600" height="750"></a>
             <div class="p-info"><p class="p-name">ACCESSORIES - Beaded Bracelet</p><p class="p-sub">The Earthy Beads</p></div>
             <button class="p-price" type="button">Rp. 95.000,00</button>
           </article>
-          <article class="p-card">
+          <article class="p-card" data-material="" data-rating="3">
             <a class="p-img" href="#" aria-label="Chain Bracelet"><img loading="lazy" decoding="async" src="accessoris/693695148901503689.jpg" alt="Chain Bracelet — The Fine Link" width="600" height="750"></a>
             <div class="p-info"><p class="p-name">ACCESSORIES - Chain Bracelet</p><p class="p-sub">The Fine Link</p></div>
             <button class="p-price" type="button">Rp. 95.000,00</button>
@@ -316,5 +327,63 @@
   </dialog>
 
   <div class="toast" data-toast role="status" aria-live="polite"></div>
+  <script>
+  (function () {
+    var aside = document.querySelector('.filters');
+    var grid = document.querySelector('.product-grid');
+    if (!aside || !grid) return;
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.p-card'));
+    var empty = document.createElement('p');
+    empty.className = 'no-results filter-empty';
+    empty.hidden = true;
+    empty.textContent = 'No products match the selected filters.';
+    grid.parentNode.insertBefore(empty, grid);
+
+    function price(card) {
+      var t = (card.querySelector('.p-price') || {}).textContent || '';
+      var m = t.match(/[\d.]+/);
+      return m ? parseInt(m[0].replace(/\./g, ''), 10) : 0;
+    }
+    function category(card) {
+      var t = (card.querySelector('.p-name') || {}).textContent || '';
+      return t.split(' - ')[0].trim().toLowerCase();
+    }
+    function selected(name) {
+      return Array.prototype.slice.call(aside.querySelectorAll('input[name="' + name + '"]:checked'))
+        .map(function (i) { return i.parentNode.textContent.trim(); });
+    }
+    function matchPrice(p, label) {
+      if (label.indexOf('Under') === 0) return p < 100000;
+      if (label.indexOf('Over') === 0) return p > 250000;
+      return p >= 100000 && p <= 250000;
+    }
+    function apply() {
+      var mats = selected('Materials').map(function (s) { return s.toLowerCase(); });
+      var cats = selected('Categories').map(function (s) { return s.toLowerCase(); });
+      var pr = selected('Price Range')[0];
+      var rt = selected('Rating')[0];
+      var minRating = rt ? parseInt(rt, 10) : 0;
+      var shown = 0;
+      cards.forEach(function (c) {
+        var ok = true;
+        if (mats.length && mats.indexOf((c.dataset.material || '').toLowerCase()) === -1) ok = false;
+        if (ok && cats.length && cats.indexOf(category(c)) === -1) ok = false;
+        if (ok && pr && !matchPrice(price(c), pr)) ok = false;
+        if (ok && minRating && parseFloat(c.dataset.rating || 0) < minRating) ok = false;
+        if (ok) { c.removeAttribute('data-filtered-out'); shown++; }
+        else c.setAttribute('data-filtered-out', '');
+      });
+      empty.hidden = shown !== 0;
+    }
+    aside.querySelector('[data-filter-ok]').addEventListener('click', function () {
+      apply();
+      grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    aside.querySelector('[data-filter-reset]').addEventListener('click', function () {
+      aside.querySelectorAll('input:checked').forEach(function (i) { i.checked = false; });
+      apply();
+    });
+  })();
+  </script>
 </body>
 </html>
