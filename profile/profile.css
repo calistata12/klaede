@@ -33,7 +33,6 @@ body {
   background-color: var(--terracotta);
 }
 
-/* ================= HALAMAN PROFILE ================= */
 .profile-wrapper {
   width: 100%;
   max-width: 1040px;
@@ -190,7 +189,6 @@ body {
   object-fit: contain;
 }
 
-/* ================= HALAMAN UBAH PROFILE ================= */
 .edit-wrapper {
   width: 100%;
   max-width: 960px;
