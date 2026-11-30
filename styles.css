@@ -2898,3 +2898,13 @@ html.has-smooth { scroll-behavior: auto !important; }
 .f-group[open] summary::after { margin-top: 4px; }
 .f-box { width: 30px; height: 30px; border: 2px solid #a8a29d; border-radius: 9px; background: #f1e4dc; }
 .f-opts { padding: 0 0 14px 48px; font-size: 13px; }
+
+/* Cart badge */
+.bag-button { position: relative; }
+.bag-count {
+  position: absolute; top: 0; right: 0;
+  min-width: 16px; height: 16px; padding: 0 4px;
+  border-radius: 999px; background: #6b1410; color: #fff;
+  font: 600 10px/16px sans-serif; text-align: center;
+}
+.bag-count[hidden] { display: none; }

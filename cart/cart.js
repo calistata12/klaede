@@ -1,11 +1,7 @@
+// ===== Data keranjang (disimpan di localStorage agar terbaca di halaman Checkout) =====
 const STORAGE_KEY = 'klaedeCart';
 
-const defaultCart = [
-  { id: 1, name: 'The Soft Neutral - Knitwear Sweater', price: 400000, qty: 1,
-    img: 'images/sweater.jpg', option: { type: 'size', value: 'M' }, tall: false },
-  { id: 2, name: 'The Classic Brown - Leather Belt', price: 700000, qty: 1,
-    img: 'images/belt.jpg', option: { type: 'color', value: '#3d1418' }, tall: true }
-];
+const defaultCart = [];
 
 function loadCart() {
   try {
@@ -20,6 +16,9 @@ function saveCart() {
 }
 
 let cart = loadCart();
+
+// Gambar disimpan relatif terhadap root situs; halaman ini ada di /cart/
+const imgSrc = p => (/^(https?:|\/|\.\.)/.test(p) ? p : '../' + p);
 
 // ===== Format rupiah =====
 const formatNumber = n => n.toLocaleString('id-ID');
@@ -40,13 +39,16 @@ function render() {
     const el = document.createElement('article');
     el.className = 'cart-item';
 
-    const optionHtml = item.option.type === 'size'
+    const optionHtml = item.option && item.option.type === 'size'
       ? `<div class="item-option" style="background:#c9b49d">${item.option.value}</div>`
       : `<div class="item-option color" style="background:${item.option.value}"></div>`;
 
+    const checked = item.selected !== false;
     el.innerHTML = `
+      <button type="button" class="item-select ${checked ? 'is-on' : ''}" data-act="select" data-id="${item.id}"
+        role="radio" aria-checked="${checked}" aria-label="Pilih untuk checkout"><span></span></button>
       <div class="item-img ${item.tall ? 'tall' : ''}">
-        <img src="${item.img}" alt="${item.name}" onerror="this.style.display='none'">
+        <img src="${imgSrc(item.img)}" alt="${item.name}" onerror="this.style.display='none'">
       </div>
       <div class="item-info">
         <h3 class="item-name">${item.name}</h3>
@@ -71,8 +73,9 @@ function render() {
 
 // ===== Ringkasan =====
 function updateSummary() {
-  const items = cart.reduce((sum, i) => sum + i.qty, 0);
-  const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+  const chosen = cart.filter(i => i.selected !== false);
+  const items = chosen.reduce((sum, i) => sum + i.qty, 0);
+  const subtotal = chosen.reduce((sum, i) => sum + i.price * i.qty, 0);
 
   document.getElementById('sumItems').textContent = items;
   document.getElementById('sumSubtotal').textContent = rpSummary(subtotal);
@@ -84,13 +87,14 @@ cartList.addEventListener('click', e => {
   const btn = e.target.closest('button[data-act]');
   if (!btn) return;
 
-  const id = Number(btn.dataset.id);
-  const item = cart.find(i => i.id === id);
+  const id = btn.dataset.id;
+  const item = cart.find(i => String(i.id) === id);
   if (!item) return;
 
   if (btn.dataset.act === 'plus') item.qty++;
   if (btn.dataset.act === 'minus' && item.qty > 1) item.qty--;
-  if (btn.dataset.act === 'remove') cart = cart.filter(i => i.id !== id);
+  if (btn.dataset.act === 'select') item.selected = item.selected === false;
+  if (btn.dataset.act === 'remove') cart = cart.filter(i => String(i.id) !== id);
 
   render();
 });
@@ -101,12 +105,16 @@ document.getElementById('btnCheckout').addEventListener('click', () => {
     alert('Keranjang masih kosong.');
     return;
   }
-  window.location.href = 'checkout.html';
+  if (!cart.some(i => i.selected !== false)) {
+    alert('Pilih minimal satu barang untuk di-checkout.');
+    return;
+  }
+  window.location.href = '../checkout/checkout.html';
 });
 
 document.getElementById('btnBack').addEventListener('click', () => {
   if (history.length > 1) history.back();
-  else window.location.href = 'index.html';
+  else window.location.href = '../index.html';
 });
 
 render();

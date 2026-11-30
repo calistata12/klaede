@@ -1,11 +1,7 @@
+// ===== Data keranjang (sama dengan cart.js, dibaca dari localStorage) =====
 const STORAGE_KEY = 'klaedeCart';
 
-const defaultCart = [
-  { id: 1, name: 'The Soft Neutral - Knitwear Sweater', price: 400000, qty: 1,
-    img: 'images/sweater.jpg', option: { type: 'size', value: 'M' }, tall: false },
-  { id: 2, name: 'The Classic Brown - Leather Belt', price: 700000, qty: 1,
-    img: 'images/belt.jpg', option: { type: 'color', value: '#3d1418' }, tall: true }
-];
+const defaultCart = [];
 
 function loadCart() {
   try {
@@ -16,10 +12,14 @@ function loadCart() {
 }
 
 function saveCart() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); } catch (e) {}
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(fullCart)); } catch (e) {}
 }
 
-let cart = loadCart();
+let fullCart = loadCart();
+// Hanya barang yang dipilih di keranjang yang di-checkout
+let cart = fullCart.filter(i => i.selected !== false);
+
+const imgSrc = p => (/^(https?:|\/|\.\.)/.test(p) ? p : '../' + p);
 
 // ===== Helper format =====
 const formatNumber = n => n.toLocaleString('id-ID');
@@ -40,7 +40,7 @@ function renderProducts() {
     productList.innerHTML = `
       <section class="card card-maroon product empty-card">
         <h2 class="store-name">Tidak ada barang untuk di-checkout</h2>
-        <p class="empty-note">Keranjang kamu kosong. <a href="cart.html">Kembali ke keranjang</a></p>
+        <p class="empty-note">Keranjang kamu kosong. <a href="../cart/cart.html">Kembali ke keranjang</a></p>
       </section>`;
     return;
   }
@@ -60,7 +60,7 @@ function renderProducts() {
 
       <div class="product-row">
         <div class="product-img">
-          <img src="${item.img}" alt="${item.name}" onerror="this.style.display='none'">
+          <img src="${imgSrc(item.img)}" alt="${item.name}" onerror="this.style.display='none'">
         </div>
 
         <div class="product-info">
@@ -107,7 +107,7 @@ productList.addEventListener('click', e => {
   const btn = e.target.closest('button[data-act]');
   if (!btn) return;
 
-  const item = cart.find(i => i.id === Number(btn.dataset.id));
+  const item = cart.find(i => String(i.id) === btn.dataset.id);
   if (!item) return;
 
   if (btn.dataset.act === 'plus') item.qty++;
@@ -120,7 +120,7 @@ productList.addEventListener('click', e => {
 
 productList.addEventListener('change', e => {
   if (!e.target.classList.contains('size-pill')) return;
-  const item = cart.find(i => i.id === Number(e.target.dataset.id));
+  const item = cart.find(i => String(i.id) === e.target.dataset.id);
   if (item) {
     item.size = e.target.value;
     saveCart();
@@ -162,9 +162,11 @@ document.getElementById('btnOrder').addEventListener('click', () => {
 
   alert('Pesanan berhasil dibuat!\nMetode pembayaran: ' + payment.value + '\nTotal: ' + dTotal.textContent);
 
-  // Keranjang dikosongkan setelah pesanan dibuat
-  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-  window.location.href = 'index.html';
+  // Barang yang dipesan dihapus dari keranjang
+  // Hanya barang yang dipesan dihapus; yang tidak dipilih tetap di keranjang
+  fullCart = fullCart.filter(i => i.selected === false);
+  saveCart();
+  window.location.href = '../index.html';
 });
 
 renderProducts();

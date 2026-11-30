@@ -602,3 +602,90 @@
     if (form.classList.contains("is-open") && !input.value && !form.contains(e.target)) setOpen(false);
   });
 })();
+
+/* ============================================================
+   KLAEDE — Cart (shared with cart/cart.js & checkout/checkout.js)
+   ============================================================ */
+(() => {
+  "use strict";
+  const KEY = "klaedeCart";
+  const USD_TO_IDR = 16000;
+
+  const load = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY));
+      if (Array.isArray(saved)) return saved;
+    } catch (e) {}
+    return [];
+  };
+  const save = (cart) => {
+    try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {}
+  };
+
+  const parsePrice = (text) => {
+    text = (text || "").trim();
+    if (/^\$/.test(text)) return Math.round(parseFloat(text.replace(/[^0-9.]/g, "")) * USD_TO_IDR);
+    return parseInt(text.replace(/[^0-9]/g, ""), 10) || 0; // "Rp. 95.000,00" -> 95000 (drop ,00)
+  };
+  const parseRp = (text) => parseInt((text || "").replace(/,\d{2}$/, "").replace(/[^0-9]/g, ""), 10) || 0;
+
+  const updateBadge = () => {
+    const count = load().reduce((s, i) => s + i.qty, 0);
+    document.querySelectorAll(".bag-button").forEach((btn) => {
+      let badge = btn.querySelector(".bag-count");
+      if (!badge) {
+        badge = document.createElement("span");
+        badge.className = "bag-count";
+        btn.appendChild(badge);
+      }
+      badge.textContent = count;
+      badge.hidden = count === 0;
+    });
+  };
+
+  const addToCart = ({ id, name, price, img }) => {
+    const cart = load();
+    const found = cart.find((i) => i.id === id);
+    if (found) found.qty++;
+    else cart.push({ id, name, price, qty: 1, img, option: { type: "size", value: "M" }, tall: false });
+    save(cart);
+    updateBadge();
+    if (typeof showToast === "function") showToast(`${name} added to your bag.`);
+  };
+
+  // Tombol tas -> halaman cart
+  document.querySelectorAll(".bag-button").forEach((btn) => {
+    btn.addEventListener("click", () => { window.location.href = "cart/cart.html"; });
+  });
+
+  // Quick add (index.html)
+  document.querySelectorAll(".product-card .quick-add").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const card = btn.closest(".product-card");
+      addToCart({
+        id: card.dataset.productId,
+        name: card.querySelector(".product-name")?.textContent.trim() || "Piece",
+        price: parsePrice(card.querySelector(".product-price")?.textContent),
+        img: card.querySelector(".product-media img")?.getAttribute("src") || ""
+      });
+    });
+  });
+
+  // Tombol harga di halaman shop / men / women / accessories
+  document.querySelectorAll(".p-card .p-price").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const card = btn.closest(".p-card");
+      const name = card.querySelector(".p-name")?.textContent.trim() || "Piece";
+      addToCart({
+        id: name,
+        name,
+        price: parseRp(btn.textContent),
+        img: card.querySelector(".p-img img")?.getAttribute("src") || ""
+      });
+    });
+  });
+
+  updateBadge();
+})();

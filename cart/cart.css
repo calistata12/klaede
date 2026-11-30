@@ -266,3 +266,23 @@ button { font-family: inherit; cursor: pointer; }
   .item-name { padding-right: 30px; }
   .item-remove { right: 20px; }
 }
+
+/* ========== RADIO PILIH BARANG ========== */
+.item-select {
+  flex-shrink: 0;
+  align-self: center;
+  width: 22px; height: 22px;
+  margin-right: -10px;
+  border: 2px solid var(--maroon);
+  border-radius: 50%;
+  background: #fff;
+  display: grid; place-items: center;
+  padding: 0;
+}
+.item-select span {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--maroon); transform: scale(0); transition: transform .15s;
+}
+.item-select.is-on span { transform: scale(1); }
+.item-select:focus-visible { outline: 2px solid var(--brown); outline-offset: 2px; }
+@media (max-width: 600px) { .item-select { margin-right: -14px; } }
