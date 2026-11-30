@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -26,10 +26,10 @@
         <section class="card card-pink address">
           <div class="card-head">
             <i class="fa-solid fa-location-dot"></i>
-            <h2>Alamat Pengirim</h2>
+            <h2>Shipping Address</h2>
           </div>
           <p class="address-text" id="addressText"></p>
-          <button type="button" class="edit-btn" id="btnEdit">Ubah <i class="fa-solid fa-pen"></i></button>
+          <button type="button" class="edit-btn" id="btnEdit">Edit <i class="fa-solid fa-pen"></i></button>
         </section>
 
         <div class="product-list" id="productList"></div>
@@ -37,7 +37,7 @@
         <section class="card card-maroon shipping">
           <div class="card-head">
             <i class="fa-solid fa-cube"></i>
-            <h2>Opsi Pengiriman</h2>
+            <h2>Shipping Options</h2>
           </div>
 
           <label class="ship-opt">
@@ -60,7 +60,7 @@
         <section class="card card-pink-border payment">
           <div class="card-head">
             <i class="fa-regular fa-credit-card"></i>
-            <h2>Metode Pembayaran</h2>
+            <h2>Payment Method</h2>
           </div>
 
           <label class="pay-row">
@@ -83,7 +83,7 @@
 
           
           <div class="bank-picker" id="bankPicker" hidden>
-            <p class="bank-picker-title">Pilih Bank Tujuan</p>
+            <p class="bank-picker-title">Select Destination Bank</p>
             <div class="bank-list">
               <label class="bank-opt">
                 <input type="radio" name="bank" value="BCA">
@@ -102,22 +102,22 @@
                 <span class="bank-name">Mandiri</span>
               </label>
             </div>
-            <p class="bank-hint">Nomor Virtual Account dibuat otomatis setelah pesanan dibuat.</p>
+            <p class="bank-hint">The Virtual Account number is generated automatically after the order is placed.</p>
           </div>
         </section>
 
         <section class="card card-pink-border detail">
           <div class="card-head">
             <i class="fa-solid fa-receipt"></i>
-            <h2>Rincian Pembayaran</h2>
+            <h2>Payment Details</h2>
           </div>
 
-          <div class="detail-row"><span>Total Produk</span><span id="dProduct">Rp. 0</span></div>
-          <div class="detail-row"><span>Ongkos Kirim</span><span id="dShipping">Rp. 0</span></div>
-          <div class="detail-row" id="dBankRow" hidden><span>Bank Tujuan</span><span id="dBank">-</span></div>
+          <div class="detail-row"><span>Products Total</span><span id="dProduct">Rp. 0</span></div>
+          <div class="detail-row"><span>Shipping Fee</span><span id="dShipping">Rp. 0</span></div>
+          <div class="detail-row" id="dBankRow" hidden><span>Destination Bank</span><span id="dBank">-</span></div>
 
           <div class="detail-total">
-            <span>Total Pembayaran</span>
+            <span>Total Payment</span>
             <strong id="dTotal">Rp. 0</strong>
           </div>
         </section>
@@ -127,7 +127,7 @@
 
     <div class="bottom">
       <div class="total-box">Total : <span id="grandTotal">0</span></div>
-      <button type="button" class="btn-order" id="btnOrder">Buat Pesanan</button>
+      <button type="button" class="btn-order" id="btnOrder">Place Order</button>
     </div>
   </main>
 

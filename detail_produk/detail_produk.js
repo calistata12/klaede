@@ -67,10 +67,8 @@ function addToCart(p, colorList) {
 
   var size = sizeBtn ? sizeBtn.textContent.trim() : '';
   var colorIdx = colorBtn ? Number(colorBtn.dataset.idx) : -1;
-  // Warna hanya disimpan kalau produk memang punya data warna di products.js
-  // (swatch default White/Black/Grey hanya tampilan, bukan varian asli)
-  var hasRealColors = p.colors && p.colors.length;
-  var color = (hasRealColors && colorIdx >= 0) ? colorList[colorIdx] : null;
+  // Simpan warna yang dipilih user (termasuk swatch default White/Black/Grey)
+  var color = (colorList.length && colorIdx >= 0) ? colorList[colorIdx] : null;
   var colorName = color ? color.name : '';
   var colorHex = color ? (SWATCH_HEX[color.css] || '#c9b49d') : '';
 

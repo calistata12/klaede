@@ -41,8 +41,8 @@ function render() {
     const colorHex = item.colorHex || (item.option && item.option.type === 'color' ? item.option.value : '');
     let optionHtml = '';
     if (size) optionHtml += `<div class="item-option" style="background:#c9b49d" title="Size ${size}">${size}</div>`;
-    if (colorHex) optionHtml += `<div class="item-option color" style="background:${colorHex};border:1px solid #000" title="${item.color || 'Warna'}"></div>`;
-    if (optionHtml) optionHtml = `<div class="item-options" style="display:flex;align-items:center;gap:8px">${optionHtml}${item.color ? `<span style="font-size:13px">${item.color}</span>` : ''}</div>`;
+    if (colorHex) optionHtml += `<div class="item-option color" style="background:${colorHex}" title="${item.color || 'Warna'}"></div>`;
+    if (optionHtml) optionHtml = `<div class="item-options">${optionHtml}${item.color ? `<span class="item-color-name">${item.color}</span>` : ''}</div>`;
 
     const checked = item.selected !== false;
     el.innerHTML = `

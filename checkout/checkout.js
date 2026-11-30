@@ -2,7 +2,7 @@ const PROFILE_STORAGE_KEY = 'klaede_user_profile';
 const savedUserProfile = localStorage.getItem(PROFILE_STORAGE_KEY);
 
 if (!savedUserProfile) {
-  alert('Silakan buat profil terlebih dahulu sebelum melakukan checkout.');
+  alert('Please create your profile before checking out.');
   window.location.href = '../profile/ubah_profile.html';
 } else {
   try {
@@ -11,7 +11,7 @@ if (!savedUserProfile) {
     const phone = user.noHp ? `(${user.noHp})` : '';
     const addressEl = document.getElementById('addressText');
     if (addressEl && !addressEl.textContent.trim() && fullName) {
-      addressEl.textContent = `${fullName} ${phone} — Klik "Ubah" untuk melengkapi alamat`;
+      addressEl.textContent = `${fullName} ${phone} — Click "Edit" to complete your address`;
     }
   } catch (e) {}
 }
@@ -196,8 +196,8 @@ function renderProducts() {
   if (cart.length === 0) {
     productList.innerHTML = `
       <section class="card card-maroon product empty-card">
-        <h2 class="store-name">Tidak ada barang untuk di-checkout</h2>
-        <p class="empty-note">Keranjang kamu kosong. <a href="../cart/cart.html">Kembali ke keranjang</a></p>
+        <h2 class="store-name">No items to check out</h2>
+        <p class="empty-note">Your cart is empty. <a href="../cart/cart.html">Back to cart</a></p>
       </section>`;
     return;
   }
@@ -213,7 +213,7 @@ function renderProducts() {
     const el = document.createElement('section');
     el.className = 'card card-maroon product';
     el.innerHTML = `
-      <h2 class="store-name">Nama Toko Produk</h2>
+      <h2 class="store-name">Product Store Name</h2>
 
       <div class="product-row">
         <div class="product-img">
@@ -225,7 +225,7 @@ function renderProducts() {
 
           <div class="opt-row">
             <span>Size</span>
-            <select class="size-pill" data-id="${item.id}" aria-label="Ukuran">${sizeOptions}</select>
+            <select class="size-pill" data-id="${item.id}" aria-label="Size">${sizeOptions}</select>
             <span class="color-label">Select Color</span>
             <span class="color-dot" style="background:${dotColor}"></span>
           </div>
@@ -235,9 +235,9 @@ function renderProducts() {
           <div class="opt-row qty-row">
             <span>Quantity</span>
             <div class="qty">
-              <button type="button" data-act="minus" data-id="${item.id}" aria-label="Kurangi">−</button>
+              <button type="button" data-act="minus" data-id="${item.id}" aria-label="Decrease">−</button>
               <span>${item.qty}</span>
-              <button type="button" data-act="plus" data-id="${item.id}" aria-label="Tambah">+</button>
+              <button type="button" data-act="plus" data-id="${item.id}" aria-label="Increase">+</button>
             </div>
           </div>
         </div>
@@ -304,7 +304,7 @@ function syncPaymentUI() {
 
   bankPicker.hidden = !isBank;
   dBankRow.hidden = !isBank;
-  dBank.textContent = getSelectedBank() || 'Belum dipilih';
+  dBank.textContent = getSelectedBank() || 'Not selected';
 }
 
 document.querySelectorAll('input[name="payment"]').forEach(input => {
@@ -319,7 +319,7 @@ syncPaymentUI();
 
 // Ubah alamat 
 document.getElementById('btnEdit').addEventListener('click', () => {
-  const alamat = prompt('Masukkan alamat pengiriman:');
+  const alamat = prompt('Enter your shipping address:');
   if (alamat && alamat.trim() !== '') {
     document.getElementById('addressText').textContent = alamat.trim();
   }
@@ -328,7 +328,7 @@ document.getElementById('btnEdit').addEventListener('click', () => {
 // Buat pesanan
 document.getElementById('btnOrder').addEventListener('click', () => {
   if (cart.length === 0) {
-    alert('Tidak ada barang untuk di-checkout.');
+    alert('There are no items to check out.');
     return;
   }
 
@@ -336,12 +336,12 @@ document.getElementById('btnOrder').addEventListener('click', () => {
   const alamat = document.getElementById('addressText').textContent.trim();
 
   if (!alamat) {
-    alert('Silakan isi alamat pengiriman terlebih dahulu (klik "Ubah").');
+    alert('Please enter your shipping address first (click "Edit").');
     return;
   }
 
   if (!payment) {
-    alert('Silakan pilih metode pembayaran terlebih dahulu.');
+    alert('Please select a payment method first.');
     return;
   }
 
@@ -350,7 +350,7 @@ document.getElementById('btnOrder').addEventListener('click', () => {
     const bank = getSelectedBank();
 
     if (!bank) {
-      alert('Silakan pilih bank tujuan terlebih dahulu.');
+      alert('Please select a destination bank first.');
       return;
     }
 
@@ -365,10 +365,10 @@ document.getElementById('btnOrder').addEventListener('click', () => {
     return;
   }
 
-  alert('Pesanan berhasil dibuat!\nMetode pembayaran: ' + payment.value + '\nTotal: ' + dTotal.textContent);
+  alert('Order placed successfully!\nPayment method: ' + payment.value + '\nTotal: ' + dTotal.textContent);
 
   // Barang yang dipesan dihapus dari keranjang
-  // Hanya barang yang dipesan dihapus yang tidak dipilih tetap di keranjang
+  // Only ordered items are removed; unselected items stay in the cart
   removeOrderedItems();
   window.location.href = '../index.html';
 });
