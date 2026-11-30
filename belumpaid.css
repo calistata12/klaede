@@ -1,0 +1,809 @@
+/* ============================================================
+   KLAEDE — Detail Pembayaran (Virtual Account)
+   ============================================================ */
+
+:root {
+  --bg: #f9f5ef;
+  --brown: #9b5a52;
+  --maroon: #6b1410;
+  --pink-soft: #fff0f0;
+  --pink-pill: #fdd8d8;
+  --pink-line: #e0507a;
+  --pink-btn: #e57f98;
+  --text: #2c1512;
+  --muted: #7a5a55;
+  --line-soft: #efe1dd;
+  --danger: #8c1d18;
+  --danger-bg: #fdecea;
+  --danger-line: #f3b8b1;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+[hidden] { display: none !important; }
+
+body {
+  font-family: 'Alike', 'Georgia', serif;
+  background: var(--bg);
+  color: var(--maroon);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+svg { display: block; }
+
+/* ========== GARIS ATAS & HEADER ========== */
+.top-strip {
+  height: 19px;
+  background: var(--brown);
+}
+
+.page-header {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 20px 41px 0;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.back-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid #f0e3df;
+  color: var(--maroon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .2s, transform .2s;
+}
+
+.back-btn:hover {
+  background: var(--pink-soft);
+  transform: translateX(-2px);
+}
+
+.page-header h1 {
+  font-family: 'Inter', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: .4px;
+  color: var(--maroon);
+}
+
+/* ========== HALAMAN ========== */
+.page {
+  flex: 1;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 22px 41px 60px;
+}
+
+/* ========== EMPTY STATE ========== */
+.empty-card {
+  background: #fff;
+  border: 1px solid var(--pink-line);
+  border-radius: 18px;
+  padding: 64px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 13px;
+}
+
+.empty-icon {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--pink-soft);
+  color: var(--brown);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.empty-card h2 {
+  font-family: 'Inter', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--maroon);
+}
+
+.empty-card p {
+  max-width: 440px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+/* ========== STATUS & COUNTDOWN ========== */
+.status-card {
+  background: var(--maroon);
+  border-radius: 18px;
+  padding: 26px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  box-shadow: 0 20px 40px -30px rgba(107, 20, 16, .8);
+}
+
+.status-eyebrow {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #f0c8c6;
+}
+
+.order-number {
+  font-family: 'Inter', sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: .6px;
+  color: #fff;
+  margin: 4px 0 5px;
+}
+
+.order-date {
+  font-size: 12.5px;
+  color: #f1d5d3;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 13px;
+  padding: 6px 15px;
+  border-radius: 999px;
+  background: var(--pink-pill);
+  color: var(--maroon);
+  font-family: 'Inter', sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+
+.status-pill.is-expired {
+  background: #4a1512;
+  border: 1px solid #e88981;
+  color: #ffd9d6;
+}
+
+.status-pill.is-paid {
+  background: #d8f0dc;
+  color: #1e6b2e;
+}
+
+.countdown-panel {
+  flex-shrink: 0;
+  min-width: 348px;
+  padding: 16px 18px 15px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  background: rgba(255, 255, 255, .08);
+}
+
+.countdown-label {
+  font-size: 11.5px;
+  color: #f1d5d3;
+  margin-bottom: 9px;
+}
+
+.countdown {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.time-cell {
+  flex: 1;
+  min-width: 62px;
+  padding: 8px 6px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--maroon);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: background .2s, color .2s;
+}
+
+.time-cell strong {
+  font-family: 'Inter', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.time-cell span {
+  margin-top: 5px;
+  font-family: 'Inter', sans-serif;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: .7px;
+  text-transform: uppercase;
+  color: #8a5a55;
+}
+
+.time-colon {
+  font-family: 'Inter', sans-serif;
+  font-size: 21px;
+  font-weight: 700;
+  color: #f3c9c9;
+  transform: translateY(-7px);
+}
+
+.countdown.is-urgent .time-cell {
+  background: #ffe1de;
+  color: var(--danger);
+}
+
+.deadline-text {
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #f1d5d3;
+  margin-top: 9px;
+}
+
+.countdown-track {
+  height: 4px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .18);
+  overflow: hidden;
+}
+
+.countdown-track span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--pink-btn);
+  transition: width .9s linear;
+}
+
+.payment-view.is-expired .countdown-panel {
+  border-color: rgba(255, 255, 255, .1);
+}
+
+.payment-view.is-expired .countdown {
+  opacity: .55;
+}
+
+.payment-view.is-expired .countdown-track span {
+  background: #c25b52;
+}
+
+.expired-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-bottom: 18px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-line);
+  color: var(--danger);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.expired-banner svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ========== LAYOUT ========== */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 22px;
+  align-items: start;
+  margin-top: 22px;
+}
+
+.main-col,
+.side-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* ========== KARTU ========== */
+.card {
+  background: #fff;
+  border: 1px solid #f0e3df;
+  border-radius: 16px;
+  padding: 22px 24px;
+}
+
+.bank-card {
+  border-color: var(--pink-line);
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.card-head h2 {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--maroon);
+}
+
+.card-icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: var(--pink-soft);
+  color: var(--brown);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bank-badge {
+  margin-left: auto;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--maroon);
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .6px;
+}
+
+.bank-badge[data-bank="BCA"] { background: #0060ae; }
+.bank-badge[data-bank="BNI"] { background: #f15a22; }
+.bank-badge[data-bank="BRI"] { background: #00529c; }
+.bank-badge[data-bank="Mandiri"] { background: #003d79; }
+
+/* ========== VA & TOTAL ========== */
+.pay-field {
+  background: #fff8f8;
+  border: 1px solid #f6dada;
+  border-radius: 12px;
+  padding: 13px 15px;
+}
+
+.pay-field + .pay-field { margin-top: 10px; }
+
+.field-label {
+  display: block;
+  margin-bottom: 6px;
+  font-family: 'Inter', sans-serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .9px;
+  text-transform: uppercase;
+  color: #8a5a55;
+}
+
+.field-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.va-number {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--maroon);
+  font-variant-numeric: tabular-nums;
+  word-break: break-all;
+}
+
+.total-amount {
+  font-family: 'Inter', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--maroon);
+}
+
+.copy-btn {
+  flex-shrink: 0;
+  min-width: 66px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--pink-line);
+  background: #fff;
+  color: var(--maroon);
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  transition: background .2s, opacity .2s;
+}
+
+.copy-btn:hover { background: var(--pink-pill); }
+
+.copy-btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.bank-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.bank-info > span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  border: 1px solid #f0e3df;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.bank-info i {
+  font-style: normal;
+  font-family: 'Inter', sans-serif;
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  color: #8a5a55;
+}
+
+.bank-info strong {
+  font-family: 'Inter', sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--maroon);
+}
+
+.bank-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-top: 14px;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.bank-note svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* ========== RINCIAN ========== */
+.detail-list { margin: 0; }
+
+.detail-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--line-soft);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.detail-row dt {
+  flex-shrink: 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.detail-row dd {
+  margin: 0;
+  max-width: 66%;
+  text-align: right;
+  font-family: 'Inter', sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--maroon);
+  word-break: break-word;
+}
+
+.mini-status {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--pink-soft);
+  border: 1px solid #f3c9c9;
+  color: var(--maroon);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+
+.mini-status.is-expired {
+  background: var(--danger-bg);
+  border-color: var(--danger-line);
+  color: var(--danger);
+}
+
+.mini-status.is-paid {
+  background: #e8f5e9;
+  border-color: #b7dfbc;
+  color: #1e6b2e;
+}
+
+/* ========== RINGKASAN PESANAN ========== */
+.order-items {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--line-soft);
+}
+
+.order-item:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.item-img {
+  width: 58px;
+  height: 66px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #e9ddd0;
+}
+
+.item-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.item-info h3 {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.item-info p {
+  margin: 3px 0 4px;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: #8a5a55;
+}
+
+.item-info strong {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: var(--maroon);
+}
+
+.summary-totals {
+  margin-top: 16px;
+  padding-top: 4px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.shipping-label {
+  font-size: 10px;
+  color: #a07a74;
+}
+
+.total-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--pink-line);
+  border-radius: 9px;
+  background: var(--pink-pill);
+  font-size: 13.5px;
+}
+
+.total-row strong {
+  font-family: 'Inter', sans-serif;
+  font-size: 15.5px;
+  color: var(--maroon);
+}
+
+/* ========== SIDEBAR ========== */
+.help-card h2 {
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--maroon);
+  margin-bottom: 14px;
+}
+
+.help-card ol {
+  margin: 0;
+  padding-left: 19px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: #5d3a35;
+}
+
+.help-card li::marker {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  color: var(--brown);
+}
+
+.help-note {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--pink-soft);
+  font-size: 10.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.side-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 46px;
+  border-radius: 999px;
+  border: 1px solid var(--pink-line);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .3px;
+  transition: background .2s, opacity .2s;
+}
+
+.btn-primary {
+  background: var(--pink-btn);
+  color: #fff;
+}
+
+.btn-primary:hover { background: #d96a87; }
+
+.btn-secondary {
+  background: #fff;
+  color: var(--maroon);
+}
+
+.btn-secondary:hover { background: var(--pink-soft); }
+
+.btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+/* ========== TOAST ========== */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 50;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: var(--maroon);
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 16px);
+  transition: opacity .22s, transform .22s;
+  box-shadow: 0 16px 34px -14px rgba(0, 0, 0, .55);
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ========== FOOTER ========== */
+.footer {
+  height: 69px;
+  background: var(--brown);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+/* ========== RESPONSIF ========== */
+@media (max-width: 900px) {
+  .page-header { padding: 18px 16px 0; }
+  .page { padding: 20px 16px 48px; }
+
+  .status-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 22px 20px;
+  }
+
+  .countdown-panel { min-width: 0; }
+
+  .layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .page-header h1 { font-size: 16px; }
+
+  .card { padding: 18px 16px; }
+  .order-number { font-size: 20px; }
+
+  .countdown { gap: 5px; }
+  .time-cell { min-width: 0; padding: 8px 4px; }
+  .time-cell strong { font-size: 21px; }
+  .time-colon { font-size: 18px; }
+
+  .field-line { flex-wrap: wrap; }
+  .va-number { font-size: 18px; letter-spacing: 1px; }
+  .total-amount { font-size: 19px; }
+  .copy-btn { padding: 7px 13px; }
+
+  .bank-info { grid-template-columns: 1fr; }
+
+  .detail-row { flex-direction: column; gap: 3px; }
+  .detail-row dd { max-width: none; text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .countdown-track span { transition: none; }
+}
