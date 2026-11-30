@@ -86,6 +86,30 @@
             <span class="pay-label"><i class="fa-solid fa-building-columns"></i> Bank</span>
             <span class="pay-radio"><span class="circle"></span></span>
           </label>
+
+          <!-- Pilihan bank tujuan (muncul saat metode Bank dipilih) -->
+          <div class="bank-picker" id="bankPicker" hidden>
+            <p class="bank-picker-title">Pilih Bank Tujuan</p>
+            <div class="bank-list">
+              <label class="bank-opt">
+                <input type="radio" name="bank" value="BCA">
+                <span class="bank-name">BCA</span>
+              </label>
+              <label class="bank-opt">
+                <input type="radio" name="bank" value="BNI">
+                <span class="bank-name">BNI</span>
+              </label>
+              <label class="bank-opt">
+                <input type="radio" name="bank" value="BRI">
+                <span class="bank-name">BRI</span>
+              </label>
+              <label class="bank-opt">
+                <input type="radio" name="bank" value="Mandiri">
+                <span class="bank-name">Mandiri</span>
+              </label>
+            </div>
+            <p class="bank-hint">Nomor Virtual Account dibuat otomatis setelah pesanan dibuat.</p>
+          </div>
         </section>
 
         <!-- Rincian pembayaran -->
@@ -97,6 +121,7 @@
 
           <div class="detail-row"><span>Total Produk</span><span id="dProduct">Rp. 0</span></div>
           <div class="detail-row"><span>Ongkos Kirim</span><span id="dShipping">Rp. 0</span></div>
+          <div class="detail-row" id="dBankRow" hidden><span>Bank Tujuan</span><span id="dBank">-</span></div>
 
           <div class="detail-total">
             <span>Total Pembayaran</span>

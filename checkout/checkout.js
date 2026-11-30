@@ -25,6 +25,145 @@ const imgSrc = p => (/^(https?:|\/|\.\.)/.test(p) ? p : '../' + p);
 const formatNumber = n => n.toLocaleString('id-ID');
 const rp = n => 'Rp. ' + formatNumber(n);
 
+// ===== Data pesanan & pembayaran bank =====
+const ORDERS_KEY = 'klaede_orders';
+const PAYMENT_WINDOW_MS = 24 * 60 * 60 * 1000; // batas pembayaran 24 jam
+const BANK_CODES = { BCA: '39001', BNI: '8808', BRI: '7777', Mandiri: '89508' };
+
+const MONTHS_ID = [
+  'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+  'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+];
+const DAYS_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
+const loadOrders = () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(ORDERS_KEY));
+    if (Array.isArray(saved)) return saved;
+  } catch (e) {}
+  return [];
+};
+
+const saveOrders = orders => {
+  try { localStorage.setItem(ORDERS_KEY, JSON.stringify(orders)); } catch (e) {}
+};
+
+const pad = (value, length = 2) => String(value).padStart(length, '0');
+
+const formatDateID = date =>
+  `${date.getDate()} ${MONTHS_ID[date.getMonth()]} ${date.getFullYear()}`;
+
+const formatDateTimeID = date =>
+  `${DAYS_ID[date.getDay()]}, ${formatDateID(date)} • ${pad(date.getHours())}.${pad(date.getMinutes())} WIB`;
+
+const generateOrderNumber = orders => {
+  const now = new Date();
+  const prefix = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}`;
+  const used = new Set(orders.map(order => String(order.orderNumber || '')));
+  let sequence = 1;
+  let candidate = '';
+
+  do {
+    candidate = prefix + pad(sequence, 3);
+    sequence += 1;
+  } while (used.has(candidate));
+
+  return candidate;
+};
+
+const generateVaNumber = (bank, orders) => {
+  const code = BANK_CODES[bank] || BANK_CODES.BCA;
+  const used = new Set(orders.map(order => String(order.vaNumber || '')));
+  let candidate = '';
+
+  do {
+    const suffix = Array.from(
+      { length: Math.max(8, 16 - code.length) },
+      () => Math.floor(Math.random() * 10)
+    ).join('');
+    candidate = code + suffix;
+  } while (used.has(candidate));
+
+  return candidate;
+};
+
+const getItemVariant = item => {
+  const parts = [];
+  const size = item.size || (item.option && item.option.type === 'size' ? item.option.value : '');
+  if (size) parts.push(`Size ${size}`);
+  if (item.option && item.option.type === 'color') parts.push('Warna pilihan');
+  return parts.join(' • ');
+};
+
+const removeOrderedItems = () => {
+  const orderedIds = new Set(cart.map(item => String(item.id)));
+  fullCart = fullCart.filter(item => !orderedIds.has(String(item.id)));
+  saveCart();
+};
+
+// Susun data transaksi bank: nomor VA, bank tujuan, total, dan batas waktu
+const buildBankOrder = bank => {
+  const now = new Date();
+  const existingOrders = loadOrders();
+  const shippingInput = document.querySelector('input[name="shipping"]:checked');
+  const shippingValue = shippingInput ? Number(shippingInput.value) : 0;
+  const shippingMethod = shippingValue === 20000 ? 'Express' : 'Regular';
+  const subtotalValue = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const totalValue = subtotalValue + shippingValue;
+  const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+  const deadline = now.getTime() + PAYMENT_WINDOW_MS;
+  const first = cart[0];
+  const firstVariant = getItemVariant(first);
+  const variantText = firstVariant ? `${firstVariant} • x${totalQty}` : `x${totalQty}`;
+
+  return {
+    orderNumber: generateOrderNumber(existingOrders),
+    orderDate: formatDateID(now),
+    orderDateISO: now.toISOString(),
+    createdAt: now.getTime(),
+    status: 'unpaid',
+    paymentStatus: 'pending',
+    isPaid: false,
+    paymentMethod: `Bank Transfer - ${bank}`,
+    bankName: bank,
+    vaNumber: generateVaNumber(bank, existingOrders),
+    paymentDeadline: deadline,
+    paymentDeadlineText: formatDateTimeID(new Date(deadline)),
+    address: document.getElementById('addressText').textContent.trim(),
+    shippingMethod,
+    shippingFee: rp(shippingValue),
+    shippingValue,
+    subtotal: rp(subtotalValue),
+    subtotalValue,
+    totalPayment: rp(totalValue),
+    totalValue,
+    items: cart.map(item => ({
+      id: item.id,
+      name: item.name,
+      price: item.price,
+      qty: item.qty,
+      img: item.img || '',
+      size: item.size || (item.option && item.option.type === 'size' ? item.option.value : ''),
+      color: item.option && item.option.type === 'color' ? item.option.value : '',
+      variant: getItemVariant(item)
+    })),
+    // Data ringkas untuk halaman pembayaran / pengiriman
+    productImage: first.img || '',
+    productName: first.name,
+    productVariant: variantText,
+    productPrice: rp(first.price),
+    paidTo: 'Klaede',
+    completedTime: '',
+    headline: 'Menunggu Pembayaran',
+    courier: 'Klaede Express',
+    trackingNumber: '-',
+    history: [
+      { label: 'Pesanan dibuat', date: formatDateTimeID(now) },
+      { label: 'Menunggu pembayaran', date: formatDateTimeID(now) }
+    ]
+  };
+};
+
 // ===== Elemen =====
 const productList = document.getElementById('productList');
 const dProduct = document.getElementById('dProduct');
@@ -132,6 +271,33 @@ document.querySelectorAll('input[name="shipping"]').forEach(input => {
   input.addEventListener('change', updateDetail);
 });
 
+// ===== Metode pembayaran & bank tujuan =====
+const bankPicker = document.getElementById('bankPicker');
+const dBankRow = document.getElementById('dBankRow');
+const dBank = document.getElementById('dBank');
+
+const getSelectedBank = () =>
+  document.querySelector('input[name="bank"]:checked')?.value || '';
+
+function syncPaymentUI() {
+  const payment = document.querySelector('input[name="payment"]:checked');
+  const isBank = payment?.value === 'Bank';
+
+  bankPicker.hidden = !isBank;
+  dBankRow.hidden = !isBank;
+  dBank.textContent = getSelectedBank() || 'Belum dipilih';
+}
+
+document.querySelectorAll('input[name="payment"]').forEach(input => {
+  input.addEventListener('change', syncPaymentUI);
+});
+
+document.querySelectorAll('input[name="bank"]').forEach(input => {
+  input.addEventListener('change', syncPaymentUI);
+});
+
+syncPaymentUI();
+
 // ===== Ubah alamat =====
 document.getElementById('btnEdit').addEventListener('click', () => {
   const alamat = prompt('Masukkan alamat pengiriman:');
@@ -160,12 +326,31 @@ document.getElementById('btnOrder').addEventListener('click', () => {
     return;
   }
 
+  // Metode Bank: buat nomor Virtual Account lalu buka halaman pembayaran
+  if (payment.value === 'Bank') {
+    const bank = getSelectedBank();
+
+    if (!bank) {
+      alert('Silakan pilih bank tujuan terlebih dahulu.');
+      return;
+    }
+
+    const order = buildBankOrder(bank);
+    const orders = loadOrders();
+    orders.unshift(order);
+    saveOrders(orders);
+
+    removeOrderedItems();
+
+    window.location.href = `../belumpaid.html?order=${encodeURIComponent(order.orderNumber)}`;
+    return;
+  }
+
   alert('Pesanan berhasil dibuat!\nMetode pembayaran: ' + payment.value + '\nTotal: ' + dTotal.textContent);
 
   // Barang yang dipesan dihapus dari keranjang
   // Hanya barang yang dipesan dihapus; yang tidak dipilih tetap di keranjang
-  fullCart = fullCart.filter(i => i.selected === false);
-  saveCart();
+  removeOrderedItems();
   window.location.href = '../index.html';
 });
 

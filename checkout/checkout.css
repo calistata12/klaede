@@ -25,6 +25,8 @@ body {
 
 button { font-family: inherit; cursor: pointer; }
 
+[hidden] { display: none !important; }
+
 /* ========== GARIS ATAS ========== */
 .top-strip {
   height: 19px;
@@ -289,8 +291,8 @@ button { font-family: inherit; cursor: pointer; }
 
 /* ========== METODE PEMBAYARAN ========== */
 .payment {
-  height: 241px;
-  padding: 24px 28px 0 32px;
+  min-height: 241px;
+  padding: 24px 28px 24px 32px;
 }
 
 .payment .card-head { margin-bottom: 20px; margin-left: -1px; }
@@ -358,11 +360,82 @@ button { font-family: inherit; cursor: pointer; }
   border-color: var(--maroon);
 }
 
+/* ----- Pilihan bank tujuan ----- */
+.bank-picker {
+  margin: 14px 0 0 2px;
+  padding: 14px 16px 13px;
+  border: 1px dashed var(--pink-line);
+  border-radius: 14px;
+  background: #fff8f8;
+}
+
+.bank-picker-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .7px;
+  text-transform: uppercase;
+  color: var(--maroon);
+  margin-bottom: 10px;
+}
+
+.bank-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.bank-opt {
+  position: relative;
+  cursor: pointer;
+}
+
+.bank-opt input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bank-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  border: 1px solid var(--pink-line);
+  border-radius: 10px;
+  background: var(--pink-pill);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--maroon);
+  transition: background .2s, color .2s, border-color .2s;
+}
+
+.bank-opt:hover .bank-name { background: #ffdcdc; }
+
+.bank-opt input:checked + .bank-name {
+  background: var(--maroon);
+  border-color: var(--maroon);
+  color: #fff;
+}
+
+.bank-opt:focus-within .bank-name {
+  outline: 2px solid var(--brown);
+  outline-offset: 2px;
+}
+
+.bank-hint {
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: #7a5a55;
+  margin-top: 9px;
+}
+
 /* ========== RINCIAN PEMBAYARAN ========== */
 .detail {
-  height: 213px;
+  min-height: 213px;
   margin-top: 25px;
-  padding: 17px 24px 0 32px;
+  padding: 17px 24px 20px 32px;
 }
 
 .detail .card-head h2 { font-size: 20px; }
@@ -447,4 +520,6 @@ button { font-family: inherit; cursor: pointer; }
   .bottom { grid-template-columns: 1fr; row-gap: 14px; margin-left: 0; }
   .product { padding-bottom: 20px; }
   .shipping { padding-right: 17px; }
+  .payment { padding-right: 20px; }
+  .bank-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
