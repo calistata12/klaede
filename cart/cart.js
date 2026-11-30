@@ -1,4 +1,3 @@
-// ===== Data keranjang (disimpan di localStorage agar terbaca di halaman Checkout) =====
 const STORAGE_KEY = 'klaedeCart';
 
 const defaultCart = [

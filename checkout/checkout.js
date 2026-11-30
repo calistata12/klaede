@@ -1,4 +1,3 @@
-// ===== Data keranjang (sama dengan cart.js, dibaca dari localStorage) =====
 const STORAGE_KEY = 'klaedeCart';
 
 const defaultCart = [
