@@ -1,0 +1,451 @@
+/* ========== RESET & VARIABEL ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f9f5ef;
+  --brown: #9b5a52;
+  --maroon: #6b1410;
+  --pink-soft: #fff0f0;
+  --pink-pill: #fdd8d8;
+  --pink-line: #e0507a;
+  --pink-btn: #e57f98;
+}
+
+body {
+  font-family: 'Alike', 'Georgia', serif;
+  background: var(--bg);
+  color: var(--maroon);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+button { font-family: inherit; cursor: pointer; }
+
+/* ========== GARIS ATAS ========== */
+.top-strip {
+  height: 19px;
+  background: var(--brown);
+}
+
+/* ========== HALAMAN ========== */
+.page {
+  flex: 1;
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 41px 60px;
+}
+
+.page-title {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  color: var(--maroon);
+  margin: 20px 0 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 525fr 406fr;
+  column-gap: 26px;
+  align-items: start;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ========== KARTU UMUM ========== */
+.card {
+  border-radius: 14px;
+  background: #fff;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.card-head i {
+  font-size: 22px;
+  color: var(--maroon);
+  width: 24px;
+  text-align: center;
+}
+
+.card-head h2 {
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.card-maroon { border: 1px solid var(--maroon); }
+.card-pink-border { border: 1px solid var(--pink-line); }
+
+/* ========== ALAMAT ========== */
+.address {
+  background: var(--pink-soft);
+  border: 1px solid var(--pink-line);
+  height: 86px;
+  padding: 22px 20px 0 16px;
+  position: relative;
+}
+
+.address .card-head i { color: var(--brown); font-size: 24px; }
+
+.address-text {
+  font-size: 13px;
+  margin: 2px 0 0 36px;
+  max-width: 330px;
+}
+
+.edit-btn {
+  position: absolute;
+  right: 33px;
+  bottom: 11px;
+  background: none;
+  border: none;
+  font-size: 13px;
+  color: var(--maroon);
+}
+
+.edit-btn:hover { text-decoration: underline; }
+
+/* ========== PRODUK ========== */
+.product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+  margin-top: 21px;
+}
+
+.product {
+  min-height: 196px;
+  padding: 8px 20px 24px;
+}
+
+.empty-note {
+  font-size: 14px;
+  margin: 14px 0 0 5px;
+}
+
+.empty-note a { text-decoration: underline; }
+
+.store-name {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.product-row {
+  display: flex;
+  gap: 21px;
+  margin-top: 12px;
+  margin-left: 5px;
+}
+
+.product-img {
+  width: 113px;
+  height: 127px;
+  border-radius: 14px;
+  background: #d9c9b0;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.product-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.product-info { flex: 1; color: #000; }
+
+.product-info h3 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 12.5px;
+  margin-top: 8px;
+}
+
+.opt-row {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+.size-pill {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 38px;
+  height: 22px;
+  border: 1px solid #000;
+  border-radius: 14px;
+  background: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  text-align: center;
+  text-align-last: center;
+  margin-left: 12px;
+  cursor: pointer;
+}
+
+.color-label { margin-left: 28px; }
+
+.color-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #6b1410;
+  margin-left: 8px;
+}
+
+.price {
+  font-size: 12px;
+  margin-top: 11px;
+}
+
+.qty-row { margin-top: 15px; }
+
+.qty {
+  width: 74px;
+  height: 24px;
+  border: 1px solid #000;
+  border-radius: 20px;
+  margin-left: 41px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 9px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+}
+
+.qty button {
+  background: none;
+  border: none;
+  font-size: 14px;
+  line-height: 1;
+  width: 14px;
+}
+
+.qty button:hover { color: #d9708f; }
+
+/* ========== OPSI PENGIRIMAN ========== */
+.shipping {
+  height: 152px;
+  margin-top: 25px;
+  padding: 14px 36px 0 17px;
+}
+
+.shipping .card-head { margin-left: 1px; }
+
+.ship-opt {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  height: 35px;
+  border-radius: 20px;
+  padding-left: 9px;
+  margin-left: 20px;
+  font-size: 12px;
+  background: #fff3f3;
+  cursor: pointer;
+  position: relative;
+  transition: background .2s;
+}
+
+.card-head + .ship-opt { margin-top: 20px; }
+.ship-opt + .ship-opt { margin-top: 6px; }
+
+.ship-opt input { position: absolute; opacity: 0; pointer-events: none; }
+
+.ship-opt .radio {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 1px solid var(--maroon);
+  background: #fff;
+  display: inline-block;
+  position: relative;
+}
+
+.ship-opt input:checked + .radio::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: var(--maroon);
+}
+
+.ship-opt:has(input:checked) { background: var(--pink-pill); }
+
+/* ========== METODE PEMBAYARAN ========== */
+.payment {
+  height: 241px;
+  padding: 24px 28px 0 32px;
+}
+
+.payment .card-head { margin-bottom: 20px; margin-left: -1px; }
+
+.pay-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 9px;
+  cursor: pointer;
+  position: relative;
+}
+
+.pay-row input { position: absolute; opacity: 0; pointer-events: none; }
+
+.pay-label {
+  flex: 1;
+  height: 44px;
+  border-radius: 22px;
+  background: var(--pink-pill);
+  border: 1px solid var(--pink-line);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-left: 14px;
+  font-size: 20px;
+  transition: background .2s;
+}
+
+.pay-label i {
+  font-size: 22px;
+  width: 24px;
+  text-align: center;
+}
+
+.pay-radio {
+  width: 64px;
+  height: 44px;
+  border-radius: 22px;
+  background: var(--pink-pill);
+  border: 1px solid var(--pink-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1.5px solid var(--maroon);
+  position: relative;
+}
+
+.pay-row input:checked ~ .pay-radio .circle::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: var(--maroon);
+}
+
+.pay-row input:checked ~ .pay-label,
+.pay-row input:checked ~ .pay-radio {
+  border-color: var(--maroon);
+}
+
+/* ========== RINCIAN PEMBAYARAN ========== */
+.detail {
+  height: 213px;
+  margin-top: 25px;
+  padding: 17px 24px 0 32px;
+}
+
+.detail .card-head h2 { font-size: 20px; }
+.detail .card-head { margin-bottom: 30px; }
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  line-height: 25px;
+  padding: 0 0 0 14px;
+  margin-right: 1px;
+}
+
+.detail-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44px;
+  margin-top: 13px;
+  background: var(--pink-pill);
+  border: 1px solid var(--pink-line);
+  border-radius: 8px;
+  padding: 0 15px 0 14px;
+  font-size: 16px;
+}
+
+.detail-total strong { font-weight: 400; font-size: 16px; }
+
+/* ========== BARIS BAWAH ========== */
+.bottom {
+  display: grid;
+  grid-template-columns: 607fr 327fr;
+  column-gap: 21px;
+  margin-top: 25px;
+  margin-left: 2px;
+}
+
+.total-box {
+  height: 52px;
+  background: #fff;
+  border: 1px solid var(--maroon);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 20px;
+}
+
+.btn-order {
+  height: 52px;
+  background: var(--pink-btn);
+  border: 1px solid var(--pink-line);
+  border-radius: 14px;
+  color: #fff;
+  font-size: 20px;
+  letter-spacing: .3px;
+  transition: background .2s;
+}
+
+.btn-order:hover { background: #d96a87; }
+
+/* ========== FOOTER ========== */
+.footer {
+  height: 69px;
+  background: var(--brown);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+/* ========== RESPONSIF ========== */
+@media (max-width: 860px) {
+  .page { padding: 0 16px 40px; }
+  .grid { grid-template-columns: 1fr; }
+  .payment { margin-top: 22px; }
+  .bottom { grid-template-columns: 1fr; row-gap: 14px; margin-left: 0; }
+  .product { padding-bottom: 20px; }
+  .shipping { padding-right: 17px; }
+}

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | Klæde</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alike&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+
+  <div class="top-strip"></div>
+
+  <main class="page">
+    <h1 class="page-title">CHECKOUT PAGE</h1>
+
+    <div class="grid">
+
+      <!-- ===== Kolom kiri ===== -->
+      <div class="col">
+
+        <!-- Alamat -->
+        <section class="card card-pink address">
+          <div class="card-head">
+            <i class="fa-solid fa-location-dot"></i>
+            <h2>Alamat Pengirim</h2>
+          </div>
+          <p class="address-text" id="addressText"></p>
+          <button type="button" class="edit-btn" id="btnEdit">Ubah <i class="fa-solid fa-pen"></i></button>
+        </section>
+
+        <!-- Daftar produk (diisi otomatis dari keranjang oleh checkout.js) -->
+        <div class="product-list" id="productList"></div>
+
+        <!-- Opsi pengiriman -->
+        <section class="card card-maroon shipping">
+          <div class="card-head">
+            <i class="fa-solid fa-cube"></i>
+            <h2>Opsi Pengiriman</h2>
+          </div>
+
+          <label class="ship-opt">
+            <input type="radio" name="shipping" value="15000" checked>
+            <span class="radio"></span>
+            <span>Regular - 15.000</span>
+          </label>
+
+          <label class="ship-opt">
+            <input type="radio" name="shipping" value="20000">
+            <span class="radio"></span>
+            <span>Express - 20.000</span>
+          </label>
+        </section>
+
+      </div>
+
+      <!-- ===== Kolom kanan ===== -->
+      <div class="col">
+
+        <!-- Metode pembayaran -->
+        <section class="card card-pink-border payment">
+          <div class="card-head">
+            <i class="fa-regular fa-credit-card"></i>
+            <h2>Metode Pembayaran</h2>
+          </div>
+
+          <label class="pay-row">
+            <input type="radio" name="payment" value="COD">
+            <span class="pay-label"><i class="fa-solid fa-boxes-stacked"></i> COD</span>
+            <span class="pay-radio"><span class="circle"></span></span>
+          </label>
+
+          <label class="pay-row">
+            <input type="radio" name="payment" value="E-Wallet">
+            <span class="pay-label"><i class="fa-solid fa-wallet"></i> E - Wallet</span>
+            <span class="pay-radio"><span class="circle"></span></span>
+          </label>
+
+          <label class="pay-row">
+            <input type="radio" name="payment" value="Bank">
+            <span class="pay-label"><i class="fa-solid fa-building-columns"></i> Bank</span>
+            <span class="pay-radio"><span class="circle"></span></span>
+          </label>
+        </section>
+
+        <!-- Rincian pembayaran -->
+        <section class="card card-pink-border detail">
+          <div class="card-head">
+            <i class="fa-solid fa-receipt"></i>
+            <h2>Rincian Pembayaran</h2>
+          </div>
+
+          <div class="detail-row"><span>Total Produk</span><span id="dProduct">Rp. 0</span></div>
+          <div class="detail-row"><span>Ongkos Kirim</span><span id="dShipping">Rp. 0</span></div>
+
+          <div class="detail-total">
+            <span>Total Pembayaran</span>
+            <strong id="dTotal">Rp. 0</strong>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Baris bawah -->
+    <div class="bottom">
+      <div class="total-box">Total : <span id="grandTotal">0</span></div>
+      <button type="button" class="btn-order" id="btnOrder">Buat Pesanan</button>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Klæde.com. All rights reserved.</p>
+  </footer>
+
+  <script src="checkout.js"></script>
+</body>
+</html>
