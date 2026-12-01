@@ -23,7 +23,7 @@ function pickOne(groupId, cls) {
 }
 
 var CART_KEY = 'klaedeCart';
-var SWATCH_HEX = { 'sw-white': '#ffffff', 'sw-black': '#000000', 'sw-grey': '#c4b9b8' };
+var SWATCH_HEX = {'sw-white': '#ffffff', 'sw-black': '#000000', 'sw-grey': '#c4b9b8'};
 
 function loadCart() {
   try {
@@ -67,8 +67,10 @@ function addToCart(p, colorList) {
 
   var size = sizeBtn ? sizeBtn.textContent.trim() : '';
   var colorIdx = colorBtn ? Number(colorBtn.dataset.idx) : -1;
-  // Simpan warna yang dipilih user (termasuk swatch default White/Black/Grey)
-  var color = (colorList.length && colorIdx >= 0) ? colorList[colorIdx] : null;
+  // Warna hanya disimpan kalau produk memang punya data warna di products.js
+  // (swatch default White/Black/Grey hanya tampilan, bukan varian asli)
+  var hasRealColors = p.colors && p.colors.length;
+  var color = (hasRealColors && colorIdx >= 0) ? colorList[colorIdx] : null;
   var colorName = color ? color.name : '';
   var colorHex = color ? (SWATCH_HEX[color.css] || '#c9b49d') : '';
 
@@ -198,12 +200,14 @@ function renderProduct(p) {
 (function () {
   var id = new URLSearchParams(location.search).get('id');
   // Tanpa ?id= -> tampilkan produk pertama (berguna saat membuka file langsung)
-  var product = id ? PRODUCTS.find(function (x) { return x.id === id; }) : PRODUCTS[0];
+  var product = id ? PRODUCTS.find(function (x) { return x.id.toLowerCase() === id.toLowerCase(); }) : PRODUCTS[0];
 
-  if (!product) {
+    if (!product) {
+    console.log('id dicari:', id, '| id yang ada di products.js:', PRODUCTS.map(function (x) { return x.id; }));
     document.getElementById('productView').innerHTML =
       '<div class="text-center py-5"><h2 class="sec-title">Produk tidak ditemukan</h2>' +
       '<p class="p-note mt-2">Produk yang kamu cari tidak ada atau sudah dihapus.</p>' +
+      '<p class="p-note mt-2">id yang dicari: <strong>' + id + '</strong></p>' +
       '<a href="javascript:history.back()" class="btn-cart d-inline-block text-decoration-none mt-3" style="max-width:220px;padding:12px 0">Kembali</a></div>';
     return;
   }
