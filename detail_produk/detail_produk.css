@@ -49,6 +49,16 @@ body { font-family: 'Inter', sans-serif; background: var(--frame); padding: 0 6p
 .sw-white { background: #fff; border-color: #c9524a; }
 .sw-black { background: #000; }
 .sw-grey  { background: #c4b9b8; }
+.sw-gold     { background: #d4af37; }
+.sw-silver   { background: #c0c0c0; }
+.sw-rosegold { background: #b76e79; }
+.sw-brown    { background: #7b4a2d; }
+.sw-cream    { background: #f1e6d0; }
+.sw-navy     { background: #1f2a44; }
+.sw-blue     { background: #6f8fb3; }
+.sw-green    { background: #7c8a6c; }
+.sw-red      { background: #b3342f; }
+.sw-pink     { background: #e7a9b4; }
 
 .btn-cart {
   background: var(--maroon); color: #fff; border: 0; border-radius: 50px; width: 100%;

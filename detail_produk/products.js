@@ -360,5 +360,88 @@ const PRODUCTS = [
     images: ['women/Inspira%C3%A7%C3%A3o%20clean%20para%20o%20dia%20a%20dia.jpg'],
     placeholder: 'r1',
     description: ['Isi deskripsi Wide-Leg Trousers di sini.']
+  },
+    // ===== Katalog ACCESSORIES (sesuai accessories.html) =====
+  {
+    id: 'Structured-Handbag', 
+    collection: 'accessories', 
+    name: 'Structured Handbag', 
+    tagline: 'The Cream Classic',
+    oldPrice: null, 
+    price: 95000, 
+    rating: 5, 
+    category: 'Accessories', 
+    material: 'Leather',
+    sizes: [], 
+    colors: [{ name: 'Gold',   css: 'sw-gold' },
+      { name: 'Silver', css: 'sw-silver' }], 
+    images: ['accessoris/Camel%20Leather%20Tote%20in%20Hand.jpg'], placeholder: 'r1',
+    description: ['Isi deskripsi Structured Handbag di sini.']
+  },
+  {
+    id: 'silk-scarf-the-styled-knot', collection: 'accessories', name: 'Silk Scarf', tagline: 'The Styled Knot',
+    oldPrice: null, price: 95000, rating: 4, category: 'Accessories', material: 'Silk',
+    sizes: [], colors: [{ name: 'White',   css: 'sw-white' }, { name: 'Cream',   css: 'sw-cream' }], images: ['accessoris/Transforme%20Seu%20Look%20com%20Apenas%20um%20Len%C3%A7.jpg'], placeholder: 'r1',
+    description: ['Isi deskripsi Silk Scarf di sini.']
+  },
+  {
+    id: 'silk-scarf-the-soft-blue', collection: 'accessories', name: 'Silk Scarf', tagline: 'The Soft Blue',
+    oldPrice: null, price: 95000, rating: 4, category: 'Accessories', material: 'Silk',
+    sizes: [], colors: [{ name: 'Blue',   css: 'sw-blue' }, { name: 'White',   css: 'sw-white' }], images: ['accessoris/download%20%288%29.jpg'], placeholder: 'r1',
+    description: ['Isi deskripsi Silk Scarf di sini.']
+  },
+  {
+    id: 'silk-scarf-the-printed-silk', collection: 'accessories', name: 'Silk Scarf', tagline: 'The Printed Silk',
+    oldPrice: null, price: 95000, rating: 3, category: 'Accessories', material: 'Silk',
+    sizes: [], colors: [{ name: 'Brown',   css: 'sw-brown' }, { name: 'Silver',   css: 'sw-silver' }], images: ['accessoris/download%20%287%29.jpg'], placeholder: 'r1',
+    description: ['Isi deskripsi Silk Scarf di sini.']
+  },
+  {
+    id: 'sunglasses-the-everyday-frame', collection: 'accessories', name: 'Sunglasses', tagline: 'The Everyday Frame',
+    oldPrice: null, price: 95000, rating: 5, category: 'Accessories', material: 'Acetate',
+    sizes: [], colors: [{ name: 'Black',   css: 'sw-black' } ], images: ['accessoris/Otra%20Frankie%20Sunglasses.jpg'], placeholder: 'r1',
+    description: ['Isi deskripsi Sunglasses di sini.']
+  },
+  {
+    id: 'sunglasses-the-black-classic', collection: 'accessories', name: 'Sunglasses', tagline: 'The Black Classic',
+    oldPrice: null, price: 95000, rating: 4, category: 'Accessories', material: 'Acetate',
+    sizes: [], colors: [{ name: 'Black',   css: 'sw-black' }], images: ['accessoris/download%20%285%29.jpg'], placeholder: 'r1',
+    description: ['Isi deskripsi Sunglasses di sini.']
+  },
+  {
+    id: 'sunglasses-the-sleek-dark', collection: 'accessories', name: 'Sunglasses', tagline: 'The Sleek Dark',
+    oldPrice: null, price: 95000, rating: 3, category: 'Accessories', material: 'Acetate',
+    sizes: [], colors: [{ name: 'grey',   css: 'sw-grey' }, { name: 'Silver',   css: 'sw-silver' }], images: ['accessoris/download%20%284%29.jpg'], placeholder: 'r1',
+    description: ['Isi deskripsi Sunglasses di sini.']
+  },
+  {
+    id: 'sunglasses-the-vintage-tortoise', collection: 'accessories', name: 'Sunglasses', tagline: 'The Vintage Tortoise',
+    oldPrice: null, price: 95000, rating: 5, category: 'Accessories', material: 'Acetate',
+    sizes: [], colors: [{ name: 'Black',   css: 'sw-black' }], images: ['accessoris/Kendall%20Jenner.jpg'], placeholder: 'r1',
+    description: ['Isi deskripsi Sunglasses di sini.']
+  },
+  {
+    id: 'earrings', collection: 'accessories', name: 'Earrings', tagline: 'The Gold Drop',
+    oldPrice: null, price: 95000, rating: 4, category: 'Accessories', material: 'Gold Plated',
+    sizes: [], colors: [{ name: 'Gold',   css: 'sw-gold' }, { name: 'Silver',   css: 'sw-silver' }], images: ['accessoris/Earrings.jpg'], placeholder: 'r1',
+    description: ['Isi deskripsi Earrings di sini.']
+  },
+  {
+    id: 'gold-bangle', collection: 'accessories', name: 'Gold Bangle', tagline: 'The Minimal Gold',
+    oldPrice: null, price: 95000, rating: 4, category: 'Accessories', material: 'Gold Plated',
+    sizes: [], colors: [{ name: 'Navy',   css: 'sw-navy' }, { name: 'Rosegold',   css: 'sw-rosegold' }], images: ['accessoris/download%20%282%29.jpg'], placeholder: 'r1',
+    description: ['Isi deskripsi Gold Bangle di sini.']
+  },
+  {
+    id: 'beaded-bracelet', collection: 'accessories', name: 'Beaded Bracelet', tagline: 'The Earthy Beads',
+    oldPrice: null, price: 95000, rating: 5, category: 'Accessories', material: 'Natural Beads',
+    sizes: [], colors: [{ name: 'Black',   css: 'sw-black' }], images: ['accessoris/download%20%281%29.jpg'], placeholder: 'r1',
+    description: ['Isi deskripsi Beaded Bracelet di sini.']
+  },
+  {
+    id: 'chain-bracelet', collection: 'accessories', name: 'Chain Bracelet', tagline: 'The Fine Link',
+    oldPrice: null, price: 95000, rating: 3, category: 'Accessories', material: 'Stainless Steel',
+    sizes: [], colors: [], images: ['accessoris/693695148901503689.jpg'], placeholder: 'r1',
+    description: ['Isi deskripsi Chain Bracelet di sini.']
   }
 ];

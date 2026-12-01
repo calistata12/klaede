@@ -23,7 +23,12 @@ function pickOne(groupId, cls) {
 }
 
 var CART_KEY = 'klaedeCart';
-var SWATCH_HEX = {'sw-white': '#ffffff', 'sw-black': '#000000', 'sw-grey': '#c4b9b8'};
+var SWATCH_HEX = {
+  'sw-white': '#ffffff', 'sw-black': '#000000', 'sw-grey': '#c4b9b8',
+  'sw-gold': '#e7c658ff', 'sw-silver': '#c0c0c0', 'sw-rosegold': '#b76e79',
+  'sw-brown': '#7b4a2d', 'sw-cream': '#f1e6d0', 'sw-navy': '#1f2a44',
+  'sw-blue': '#6f8fb3', 'sw-green': '#7c8a6c', 'sw-red': '#b3342f', 'sw-pink': '#e7a9b4'
+};
 
 function loadCart() {
   try {
@@ -200,14 +205,21 @@ function renderProduct(p) {
 (function () {
   var id = new URLSearchParams(location.search).get('id');
   // Tanpa ?id= -> tampilkan produk pertama (berguna saat membuka file langsung)
-  var product = id ? PRODUCTS.find(function (x) { return x.id.toLowerCase() === id.toLowerCase(); }) : PRODUCTS[0];
+  var product = null;
+if (!id) {
+  product = PRODUCTS[0];
+} else {
+  var want = id.toLowerCase();
+  product = PRODUCTS.find(function (x) { return x.id.toLowerCase() === want; }) ||
+            PRODUCTS.find(function (x) { return x.id.toLowerCase().indexOf(want) === 0; });
+}
 
-    if (!product) {
-    console.log('id dicari:', id, '| id yang ada di products.js:', PRODUCTS.map(function (x) { return x.id; }));
+      if (!product) {
     document.getElementById('productView').innerHTML =
       '<div class="text-center py-5"><h2 class="sec-title">Produk tidak ditemukan</h2>' +
-      '<p class="p-note mt-2">Produk yang kamu cari tidak ada atau sudah dihapus.</p>' +
       '<p class="p-note mt-2">id yang dicari: <strong>' + id + '</strong></p>' +
+      '<p class="p-note mt-2">Jumlah produk yang terbaca: <strong>' + PRODUCTS.length + '</strong></p>' +
+      '<p class="p-note mt-2" style="word-break:break-all">' + PRODUCTS.map(function (x) { return x.id; }).join(', ') + '</p>' +
       '<a href="javascript:history.back()" class="btn-cart d-inline-block text-decoration-none mt-3" style="max-width:220px;padding:12px 0">Kembali</a></div>';
     return;
   }
