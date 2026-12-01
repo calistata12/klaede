@@ -180,7 +180,7 @@ const PRODUCTS = [
     category: 'Clothes',
     material: 'Silk',
     sizes: ['S', 'M', 'L', 'XL'],
-    colors: [],
+    colors: [{ name: 'White', css: 'sw-white' }, { name: 'Black', css: 'sw-black' }, { name: 'Grey', css: 'sw-grey' }],
     images: ['women/792070653242421922.jpg'],
     placeholder: 'r1',
     description: ['Isi deskripsi Satin Midi Skirt di sini.']
@@ -196,7 +196,7 @@ const PRODUCTS = [
     category: 'Clothes',
     material: 'Cotton',
     sizes: ['S', 'M', 'L', 'XL'],
-    colors: [],
+    colors: [{ name: 'White', css: 'sw-white' }, { name: 'Black', css: 'sw-black' }, { name: 'Grey', css: 'sw-grey' }],
     images: ['women/887138826592031920.jpg'],
     placeholder: 'r1',
     description: ['Isi deskripsi Pleated Skirt di sini.']
@@ -212,7 +212,7 @@ const PRODUCTS = [
     category: 'Clothes',
     material: 'Wool',
     sizes: ['S', 'M', 'L', 'XL'],
-    colors: [],
+    colors: [{ name: 'White', css: 'sw-white' }, { name: 'Black', css: 'sw-black' }, { name: 'Grey', css: 'sw-grey' }],
     images: ['women/1116400195143810805.jpg'],
     placeholder: 'r1',
     description: ['Isi deskripsi Camel Wrap Coat di sini.']
@@ -228,7 +228,7 @@ const PRODUCTS = [
     category: 'Clothes',
     material: 'Linen',
     sizes: ['S', 'M', 'L', 'XL'],
-    colors: [],
+    colors: [{ name: 'White', css: 'sw-white' }, { name: 'Black', css: 'sw-black' }, { name: 'Grey', css: 'sw-grey' }],
     images: ['women/Eleg%C3%A2ncia%20Acess%C3%ADvel.jpg'],
     placeholder: 'r1',
     description: ['Isi deskripsi Soft Neutral Set di sini.']
@@ -244,7 +244,7 @@ const PRODUCTS = [
     category: 'Clothes',
     material: 'Linen',
     sizes: ['S', 'M', 'L', 'XL'],
-    colors: [],
+    colors: [{ name: 'White', css: 'sw-white' }, { name: 'Black', css: 'sw-black' }, { name: 'Grey', css: 'sw-grey' }],
     images: ['women/Elevated%20Neutral%20Spring%20Outfit%20That%20Looks%20Designer.jpg'],
     placeholder: 'r1',
     description: ['Isi deskripsi Spring Neutral Set di sini.']
@@ -260,7 +260,7 @@ const PRODUCTS = [
     category: 'Clothes',
     material: 'Linen',
     sizes: ['S', 'M', 'L', 'XL'],
-    colors: [],
+    colors: [{ name: 'White', css: 'sw-white' }, { name: 'Black', css: 'sw-black' }, { name: 'Grey', css: 'sw-grey' }],
     images: ['women/AI%20Fashion%20Photoshoot.jpg'],
     placeholder: 'r1',
     description: ['Isi deskripsi Beige Co-ord Set di sini.']
@@ -276,7 +276,7 @@ const PRODUCTS = [
     category: 'Clothes',
     material: 'Silk',
     sizes: ['S', 'M', 'L', 'XL'],
-    colors: [],
+    colors: [{ name: 'White', css: 'sw-white' }, { name: 'Black', css: 'sw-black' }, { name: 'Grey', css: 'sw-grey' }],
     images: ['women/Effortlessly%20Chic%20Holiday%20Dinner%20Ensemble.jpg'],
     placeholder: 'r1',
     description: ['Isi deskripsi Holiday Ensemble di sini.']
@@ -292,7 +292,7 @@ const PRODUCTS = [
     category: 'Clothes',
     material: 'Cotton',
     sizes: ['S', 'M', 'L', 'XL'],
-    colors: [],
+    colors: [{ name: 'White', css: 'sw-white' }, { name: 'Black', css: 'sw-black' }, { name: 'Grey', css: 'sw-grey' }],
     images: ['women/White%20Shirt%20Styling%20_%20Wardrobe%20Foundation.jpg'],
     placeholder: 'r1',
     description: ['Isi deskripsi White Shirt di sini.']
@@ -308,7 +308,7 @@ const PRODUCTS = [
     category: 'Clothes',
     material: 'Linen',
     sizes: ['S', 'M', 'L', 'XL'],
-    colors: [],
+    colors: [{ name: 'White', css: 'sw-white' }, { name: 'Black', css: 'sw-black' }, { name: 'Grey', css: 'sw-grey' }],
     images: ['women/download.jpg'],
     placeholder: 'r1',
     description: ['Isi deskripsi Linen Co-ord di sini.']
@@ -324,7 +324,7 @@ const PRODUCTS = [
     category: 'Clothes',
     material: 'Cotton',
     sizes: ['S', 'M', 'L', 'XL'],
-    colors: [],
+    colors: [{ name: 'White', css: 'sw-white' }, { name: 'Black', css: 'sw-black' }, { name: 'Grey', css: 'sw-grey' }],
     images: ['women/Inspira%C3%A7%C3%A3o%20clean%20e%20elegante.jpg'],
     placeholder: 'r1',
     description: ['Isi deskripsi Clean Elegant Set di sini.']
@@ -340,7 +340,7 @@ const PRODUCTS = [
     category: 'Clothes',
     material: 'Cotton',
     sizes: ['S', 'M', 'L', 'XL'],
-    colors: [],
+    colors: [{ name: 'White', css: 'sw-white' }, { name: 'Black', css: 'sw-black' }, { name: 'Grey', css: 'sw-grey' }],
     images: ['women/Minimal%20Indoor%20Neutral%20OOTD.jpg'],
     placeholder: 'r1',
     description: ['Isi deskripsi Minimal Neutral Outfit di sini.']
@@ -356,7 +356,7 @@ const PRODUCTS = [
     category: 'Clothes',
     material: 'Wool',
     sizes: ['S', 'M', 'L', 'XL'],
-    colors: [],
+    colors: [{ name: 'White', css: 'sw-white' }, { name: 'Black', css: 'sw-black' }, { name: 'Grey', css: 'sw-grey' }],
     images: ['women/Inspira%C3%A7%C3%A3o%20clean%20para%20o%20dia%20a%20dia.jpg'],
     placeholder: 'r1',
     description: ['Isi deskripsi Wide-Leg Trousers di sini.']

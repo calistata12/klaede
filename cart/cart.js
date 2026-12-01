@@ -112,7 +112,10 @@ document.getElementById('btnCheckout').addEventListener('click', () => {
 });
 
 document.getElementById('btnBack').addEventListener('click', () => {
-  if (history.length > 1) history.back();
+  // Kalau cart dibuka dari checkout, jangan mundur ke checkout lagi -> ke halaman shop
+  const fromCheckout = document.referrer.indexOf('/checkout/') !== -1;
+  if (fromCheckout) window.location.href = '../shop.html';
+  else if (history.length > 1) history.back();
   else window.location.href = '../index.html';
 });
 

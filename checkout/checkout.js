@@ -463,3 +463,10 @@ document.getElementById('btnOrder').addEventListener('click', () => {
 
 renderProducts();
 updateDetail();
+
+// Kalau datang dari cart, mundur satu langkah di riwayat (supaya riwayat tidak menumpuk
+// dan tombol kembali di cart tidak memantul ke checkout). Kalau tidak, buka cart langsung.
+document.getElementById('btnBack').addEventListener('click', () => {
+  if (history.length > 1 && document.referrer.indexOf('/cart/') !== -1) history.back();
+  else window.location.href = '../cart/cart.html';
+});
