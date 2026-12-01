@@ -365,12 +365,52 @@ document.getElementById('btnOrder').addEventListener('click', () => {
     return;
   }
 
-  alert('Order placed successfully!\nPayment method: ' + payment.value + '\nTotal: ' + dTotal.textContent);
+// Simpan pesanan COD & E-Wallet ke klaede_orders dengan status 'packing'
+  const now = new Date();
+  const existingOrders = loadOrders();
+  const shippingInput = document.querySelector('input[name="shipping"]:checked');
+  const shippingValue = shippingInput ? Number(shippingInput.value) : 0;
+  const subtotalValue = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const totalValue = subtotalValue + shippingValue;
+  const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+  const first = cart[0];
+  const firstVariant = getItemVariant(first);
 
-  // Barang yang dipesan dihapus dari keranjang
-  // Only ordered items are removed; unselected items stay in the cart
+  const directOrder = {
+    orderNumber: generateOrderNumber(existingOrders),
+    orderDate: formatDateID(now),
+    orderDateISO: now.toISOString(),
+    createdAt: now.getTime(),
+    status: 'packing',
+    paymentStatus: 'paid',
+    isPaid: true,
+    paymentMethod: payment.value,
+    address: alamat,
+    shippingMethod: shippingValue === 20000 ? 'Express' : 'Regular',
+    shippingFee: rp(shippingValue),
+    subtotal: rp(subtotalValue),
+    totalPayment: rp(totalValue),
+    productImage: first.img || '',
+    productName: first.name,
+    productVariant: firstVariant ? `${firstVariant} • x${totalQty}` : `x${totalQty}`,
+    productPrice: rp(first.price),
+    paidTo: 'Klaede',
+    completedTime: formatDateTimeID(now),
+    headline: 'Estimated Arrival: 2–3 Days',
+    courier: 'Klaede Express',
+    trackingNumber: 'KLD' + Math.floor(100000000 + Math.random() * 900000000),
+    history: [
+      { label: 'Order is being packed by seller', date: formatDateTimeID(now) },
+      { label: 'Payment confirmed', date: formatDateTimeID(now) }
+    ]
+  };
+
+  existingOrders.unshift(directOrder);
+  saveOrders(existingOrders);
+
+  alert('Order placed successfully!\nPayment method: ' + payment.value + '\nTotal: ' + dTotal.textContent);
   removeOrderedItems();
-  window.location.href = '../index.html';
+  window.location.href = '../tracking%20paket/tracking.html?status=packing';
 });
 
 renderProducts();

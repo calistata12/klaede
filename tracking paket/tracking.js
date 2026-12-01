@@ -2,7 +2,7 @@ const ORDERS_STORAGE_KEY = "klaede_orders";
 
 // Baca parameter ?status=packing / ?status=shipped / ?status=delivered dari URL
 const urlParams = new URLSearchParams(window.location.search);
-const currentStatus = urlParams.get("status") || "delivered";
+const currentStatus = (urlParams.get("status") || "delivered").toLowerCase();
 
 const titleMap = {
   packing: "Order Packing",
@@ -17,13 +17,19 @@ if (pageTitleEl) {
 
 // Ambil daftar transaksi dari Web Storage (kosong [] jika belum ada transaksi)
 function getOrdersFromStorage() {
-  const saved = localStorage.getItem(ORDERS_STORAGE_KEY);
-  return saved ? JSON.parse(saved) : [];
+  try {
+    const saved = localStorage.getItem(ORDERS_STORAGE_KEY);
+    return saved ? JSON.parse(saved) : [];
+  } catch (e) {
+    return [];
+  }
 }
 
 const orders = getOrdersFromStorage();
 // Cari transaksi terbaru yang sesuai dengan status yang diklik
-const matchedOrder = orders.find((order) => order.status === currentStatus);
+const matchedOrder = orders.find(
+  (order) => String(order.status || "").toLowerCase() === currentStatus
+);
 
 const emptyStateEl = document.getElementById("emptyOrderState");
 const activeContainerEl = document.getElementById("activeOrderContainer");
@@ -38,8 +44,18 @@ if (!matchedOrder) {
   activeContainerEl.style.display = "block";
 
   document.getElementById("arrivalHeadline").textContent = matchedOrder.headline || "Order Status";
-  document.getElementById("orderProductImg").src = matchedOrder.productImage || "defaultprofile.jpg";
-  document.getElementById("courierName").textContent = matchedOrder.courier || "KocakExpress";
+
+  // Sesuaikan path gambar produk agar terbaca dari dalam folder "tracking paket/"
+  const rawImg = matchedOrder.productImage;
+  const imgEl = document.getElementById("orderProductImg");
+  imgEl.src = rawImg
+    ? (/^(https?:|\/|\.\.)/.test(rawImg) ? rawImg : "../" + rawImg)
+    : "../profile/defaultprofile.jpg";
+  imgEl.onerror = function () {
+    this.src = "../profile/defaultprofile.jpg";
+  };
+
+  document.getElementById("courierName").textContent = matchedOrder.courier || "Klaede Express";
   document.getElementById("trackingNumber").textContent = matchedOrder.trackingNumber || "-";
 
   // Atur progres lingkaran horizontal sesuai status
