@@ -423,6 +423,48 @@ button { font-family: inherit; cursor: pointer; }
   margin-top: 9px;
 }
 
+.wallet-info {
+  margin: 14px 0 0 2px;
+  padding: 14px 16px 13px;
+  border: 1px dashed var(--pink-line);
+  border-radius: 14px;
+  background: #fff8f8;
+}
+
+.wallet-info-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.wallet-qris-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: #e31e24;
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .6px;
+}
+
+.wallet-info-head strong {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--maroon);
+}
+
+.wallet-info p {
+  margin-top: 7px;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: #7a5a55;
+}
+
 .detail {
   min-height: 213px;
   margin-top: 25px;

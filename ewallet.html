@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pembayaran QRIS | Klæde</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alike&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="belumpaid.css">
+  <link rel="stylesheet" href="ewallet.css">
+</head>
+<body>
+
+  <div class="top-strip"></div>
+
+  <header class="page-header">
+    <a class="back-btn" href="profile/profile.html" aria-label="Kembali ke profil">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="19" y1="12" x2="5" y2="12"/>
+        <polyline points="12 19 5 12 12 5"/>
+      </svg>
+    </a>
+    <h1>PEMBAYARAN QRIS</h1>
+  </header>
+
+  <main class="page">
+
+    <!-- Tampil jika belum ada transaksi e-wallet yang menunggu pembayaran -->
+    <section class="empty-card" id="emptyState" hidden>
+      <div class="empty-icon">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/>
+          <path d="M14 14h3v3h-3z"/>
+          <path d="M21 14v3h-3"/>
+          <path d="M14 21h3"/>
+          <path d="M21 21h.01"/>
+        </svg>
+      </div>
+      <h2>Belum Ada Pembayaran QRIS</h2>
+      <p>Pesanan dengan metode QRIS akan muncul di sini, lengkap dengan QR pembayaran, total, dan batas waktunya.</p>
+      <a href="index.html" class="btn btn-primary">Mulai Belanja</a>
+    </section>
+
+    <div id="paymentView" class="payment-view" hidden>
+
+      <div class="expired-banner" id="expiredBanner" hidden>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <span>Waktu pembayaran QR sudah habis. Silakan buat pesanan baru untuk mendapatkan QRIS yang baru.</span>
+      </div>
+
+      <!-- Status pesanan + countdown real-time -->
+      <section class="status-card">
+        <div class="status-info">
+          <span class="status-eyebrow">Nomor Pesanan</span>
+          <h2 class="order-number" id="orderNumber">-</h2>
+          <p class="order-date" id="orderDate">-</p>
+          <span class="status-pill" id="statusPill">Belum Dibayar</span>
+        </div>
+
+        <div class="countdown-panel">
+          <p class="countdown-label" id="countdownLabel">Selesaikan pembayaran dalam</p>
+          <div class="countdown" id="countdown" role="timer" aria-label="Sisa waktu pembayaran">
+            <div class="time-cell"><strong id="cdHours">00</strong><span>Jam</span></div>
+            <span class="time-colon">:</span>
+            <div class="time-cell"><strong id="cdMinutes">15</strong><span>Menit</span></div>
+            <span class="time-colon">:</span>
+            <div class="time-cell"><strong id="cdSeconds">00</strong><span>Detik</span></div>
+          </div>
+          <p class="deadline-text">Batas pembayaran: <span id="deadlineText">-</span></p>
+          <div class="countdown-track"><span id="countdownProgress"></span></div>
+        </div>
+      </section>
+
+      <div class="layout">
+
+        <div class="main-col">
+
+          <!-- QR e-wallet, total bayar, dan kode referensi -->
+          <section class="card wallet-card">
+            <div class="card-head">
+              <span class="card-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1"/>
+                  <rect x="14" y="3" width="7" height="7" rx="1"/>
+                  <rect x="3" y="14" width="7" height="7" rx="1"/>
+                  <path d="M14 14h3v3h-3z"/>
+                  <path d="M21 14v3h-3"/>
+                  <path d="M14 21h3"/>
+                  <path d="M21 21h.01"/>
+                </svg>
+              </span>
+              <h2>Scan QRIS</h2>
+              <span class="wallet-badge" id="walletBadge" data-wallet="QRIS">QRIS</span>
+            </div>
+
+            <div class="qr-layout">
+              <div class="qr-panel" id="qrPanel">
+                <div class="qr-code" id="qrCode" aria-label="QR pembayaran e-wallet"></div>
+                <div class="qr-logo" aria-hidden="true">K</div>
+                <div class="qr-overlay" id="qrOverlay" hidden>
+                  <span id="qrOverlayText">QR Kedaluwarsa</span>
+                </div>
+              </div>
+
+              <div class="qr-summary">
+                <span class="field-label">Total Pembayaran</span>
+                <div class="qr-total-line">
+                  <strong class="qr-total" id="totalPayment">Rp. 0</strong>
+                  <button type="button" class="copy-btn" data-copy="total" aria-label="Salin total pembayaran">Salin</button>
+                </div>
+
+                <div class="qr-meta">
+                  <span>
+                    <i>Merchant</i>
+                    <strong>KLAEDE</strong>
+                  </span>
+                  <span>
+                    <i>Metode</i>
+                    <strong id="walletName">-</strong>
+                  </span>
+                </div>
+
+                <div class="qr-ref">
+                  <span class="field-label">Kode Referensi</span>
+                  <div class="field-line">
+                    <strong class="wallet-reference" id="walletReference">-</strong>
+                    <button type="button" class="copy-btn" data-copy="ref" aria-label="Salin kode referensi">Salin</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="wallet-note" id="walletNote">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="16" x2="12" y2="12"/>
+                <line x1="12" y1="8" x2="12.01" y2="8"/>
+              </svg>
+              <span>Buka e-wallet atau m-banking apa pun yang mendukung QRIS, pilih menu Scan QR, lalu arahkan kamera ke kode di atas.</span>
+            </p>
+          </section>
+
+          <!-- Rincian transaksi -->
+          <section class="card">
+            <div class="card-head">
+              <span class="card-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="8" y1="13" x2="16" y2="13"/>
+                  <line x1="8" y1="17" x2="13" y2="17"/>
+                </svg>
+              </span>
+              <h2>Rincian Transaksi</h2>
+            </div>
+
+            <dl class="detail-list">
+              <div class="detail-row">
+                <dt>Metode Pembayaran</dt>
+                <dd id="detailMethod">-</dd>
+              </div>
+              <div class="detail-row">
+                <dt>Metode</dt>
+                <dd id="detailWallet">-</dd>
+              </div>
+              <div class="detail-row">
+                <dt>Kode Referensi</dt>
+                <dd id="detailReference">-</dd>
+              </div>
+              <div class="detail-row">
+                <dt>Batas Pembayaran</dt>
+                <dd id="detailDeadline">-</dd>
+              </div>
+              <div class="detail-row">
+                <dt>Alamat Pengiriman</dt>
+                <dd id="detailAddress">-</dd>
+              </div>
+              <div class="detail-row">
+                <dt>Status</dt>
+                <dd><span class="mini-status" id="detailStatus">Menunggu Pembayaran</span></dd>
+              </div>
+            </dl>
+          </section>
+
+          <!-- Ringkasan produk & total -->
+          <section class="card">
+            <div class="card-head">
+              <span class="card-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                  <line x1="3" y1="6" x2="21" y2="6"/>
+                  <path d="M16 10a4 4 0 0 1-8 0"/>
+                </svg>
+              </span>
+              <h2>Ringkasan Pesanan</h2>
+            </div>
+
+            <div class="order-items" id="orderItems"></div>
+
+            <div class="summary-totals">
+              <div class="detail-row">
+                <dt>Total Produk</dt>
+                <dd id="summarySubtotal">Rp. 0</dd>
+              </div>
+              <div class="detail-row">
+                <dt>Ongkos Kirim <span class="shipping-label" id="shippingLabel"></span></dt>
+                <dd id="summaryShipping">Rp. 0</dd>
+              </div>
+              <div class="total-row">
+                <span>Total Pembayaran</span>
+                <strong id="summaryTotal">Rp. 0</strong>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="side-col">
+          <section class="card help-card">
+            <h2>Cara Membayar</h2>
+            <ol>
+              <li>Buka aplikasi <strong id="helpWalletName">e-wallet atau m-banking</strong> yang mendukung QRIS di ponsel kamu.</li>
+              <li>Pilih menu <strong>Scan QR</strong>.</li>
+              <li>Arahkan kamera ke QR code di halaman ini.</li>
+              <li>Periksa nominal dan merchant <strong>KLAEDE</strong>, lalu konfirmasi.</li>
+              <li>Simpan bukti pembayaran sampai status pesanan diperbarui.</li>
+            </ol>
+            <p class="help-note">QR hanya berlaku sampai batas waktu pembayaran. Jangan bagikan QR ini ke orang lain.</p>
+          </section>
+
+          <div class="side-actions">
+            <button type="button" class="btn btn-primary" id="sideCopyRef">Salin Kode Referensi</button>
+            <a class="btn btn-secondary" href="profile/profile.html">Kembali ke Profil</a>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="copyToast" role="status" aria-live="polite">Kode referensi disalin.</div>
+
+  <footer class="footer">
+    <p>&copy; 2026 Klæde.com. All rights reserved.</p>
+  </footer>
+
+  <script src="assets/js/qrcode.min.js"></script>
+  <script src="ewallet.js"></script>
+</body>
+</html>

@@ -290,10 +290,13 @@ document.querySelectorAll('input[name="shipping"]').forEach(input => {
   input.addEventListener('change', updateDetail);
 });
 
-// Metode pembayaran & bank tujuan 
+// Metode pembayaran, bank tujuan & e-wallet
 const bankPicker = document.getElementById('bankPicker');
 const dBankRow = document.getElementById('dBankRow');
 const dBank = document.getElementById('dBank');
+const walletInfo = document.getElementById('walletInfo');
+const dWalletRow = document.getElementById('dWalletRow');
+const dWallet = document.getElementById('dWallet');
 
 const getSelectedBank = () =>
   document.querySelector('input[name="bank"]:checked')?.value || '';
@@ -301,10 +304,15 @@ const getSelectedBank = () =>
 function syncPaymentUI() {
   const payment = document.querySelector('input[name="payment"]:checked');
   const isBank = payment?.value === 'Bank';
+  const isWallet = payment?.value === 'E-Wallet';
 
   bankPicker.hidden = !isBank;
   dBankRow.hidden = !isBank;
   dBank.textContent = getSelectedBank() || 'Not selected';
+
+  walletInfo.hidden = !isWallet;
+  dWalletRow.hidden = !isWallet;
+  dWallet.textContent = 'QRIS';
 }
 
 document.querySelectorAll('input[name="payment"]').forEach(input => {
@@ -342,6 +350,46 @@ document.getElementById('btnOrder').addEventListener('click', () => {
 
   if (!payment) {
     alert('Please select a payment method first.');
+    return;
+  }
+
+  // Metode E-Wallet: buat pesanan QRIS lalu buka halaman QR otomatis
+  if (payment.value === 'E-Wallet') {
+    const ewallet = window.KlaedeEwallet;
+
+    if (!ewallet || typeof ewallet.start !== 'function') {
+      alert('E-Wallet payment is not available right now. Please try another method.');
+      return;
+    }
+
+    const shippingInput = document.querySelector('input[name="shipping"]:checked');
+    const shippingValue = shippingInput ? Number(shippingInput.value) : 0;
+    const shippingMethod = shippingValue === 20000 ? 'Express' : 'Regular';
+
+    const walletItems = cart.map(item => ({
+      id: item.id,
+      name: item.name,
+      price: Number(item.price) || 0,
+      qty: Number(item.qty) || 1,
+      img: item.img || '',
+      size: item.size || (item.option && item.option.type === 'size' ? item.option.value : ''),
+      color: item.option && item.option.type === 'color' ? item.option.value : '',
+      variant: getItemVariant(item)
+    }));
+
+    try {
+      ewallet.start({
+        items: walletItems,
+        shippingValue,
+        shippingMethod,
+        address: alamat
+      });
+      removeOrderedItems();
+    } catch (error) {
+      console.error(error);
+      alert('Unable to create the e-wallet payment. Please try again.');
+    }
+
     return;
   }
 

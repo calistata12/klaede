@@ -75,6 +75,15 @@
             <span class="pay-radio"><span class="circle"></span></span>
           </label>
 
+          <!-- Info QRIS: QR dibuat otomatis setelah pesanan dikonfirmasi -->
+          <div class="wallet-info" id="walletInfo" hidden>
+            <div class="wallet-info-head">
+              <span class="wallet-qris-badge">QRIS</span>
+              <strong>Automatic QR code</strong>
+            </div>
+            <p>Your QR code is generated automatically after the order is placed. Scan it with GoPay, OVO, DANA, ShopeePay, or any QRIS-enabled app.</p>
+          </div>
+
           <label class="pay-row">
             <input type="radio" name="payment" value="Bank">
             <span class="pay-label"><i class="fa-solid fa-building-columns"></i> Bank</span>
@@ -114,6 +123,7 @@
 
           <div class="detail-row"><span>Products Total</span><span id="dProduct">Rp. 0</span></div>
           <div class="detail-row"><span>Shipping Fee</span><span id="dShipping">Rp. 0</span></div>
+          <div class="detail-row" id="dWalletRow" hidden><span>E-Wallet</span><span id="dWallet">QRIS</span></div>
           <div class="detail-row" id="dBankRow" hidden><span>Destination Bank</span><span id="dBank">-</span></div>
 
           <div class="detail-total">
@@ -135,6 +145,7 @@
     <p>© 2026 Klæde.com. All rights reserved.</p>
   </footer>
 
+  <script src="../ewallet-payment.js"></script>
   <script src="checkout.js"></script>
 </body>
 </html>
