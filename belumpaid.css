@@ -724,6 +724,17 @@ svg { display: block; }
 
 .btn-secondary:hover { background: var(--pink-soft); }
 
+.btn-danger {
+  background: #fff;
+  color: #b42318;
+  border-color: #efb4ae;
+}
+
+.btn-danger:hover {
+  background: #fdecea;
+  border-color: #d92d20;
+}
+
 .btn:disabled {
   opacity: .5;
   cursor: not-allowed;

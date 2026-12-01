@@ -95,3 +95,29 @@ if (!matchedOrder) {
     timelineListEl.appendChild(div);
   });
 }
+
+/* ----------------------------------------------------------
+   Batalkan pesanan — hanya tersedia saat status masih packing
+   ---------------------------------------------------------- */
+
+const cancelOrderActions = document.getElementById("cancelOrderActions");
+const cancelOrderBtn = document.getElementById("cancelOrderBtn");
+
+if (cancelOrderActions && cancelOrderBtn && matchedOrder) {
+  const canCancel = currentStatus === "packing" &&
+    window.KlaedeCancelOrder &&
+    window.KlaedeCancelOrder.canCancel(matchedOrder);
+
+  cancelOrderActions.hidden = !canCancel;
+
+  if (canCancel) {
+    cancelOrderBtn.addEventListener("click", () => {
+      window.KlaedeCancelOrder.confirmAndCancel(matchedOrder, {
+        redirect: "../cancelled/cancelled.html",
+        confirmMessage: "Cancel this order? This action cannot be undone.",
+        reason: "Cancelled by customer before shipment.",
+        unavailableMessage: "This order can no longer be cancelled."
+      });
+    });
+  }
+}

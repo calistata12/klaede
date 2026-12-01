@@ -61,7 +61,11 @@
   const requestedNumber = params.get("order");
 
   const requestedOrder = requestedNumber
-    ? orders.find((item) => String(item.orderNumber) === requestedNumber && isBankOrder(item))
+    ? orders.find((item) => (
+        String(item.orderNumber) === requestedNumber &&
+        isBankOrder(item) &&
+        String(item.status || "").toLowerCase() !== "cancelled"
+      ))
     : null;
 
   // Tanpa ?order=..., tampilkan transaksi bank terbaru yang masih menunggu pembayaran.
@@ -330,4 +334,28 @@
     const type = button.id === "sideCopyVa" ? "va" : button.dataset.copy;
     copyValue(type, button);
   });
+
+  /* ----------------------------------------------------------
+     Batalkan pesanan
+     ---------------------------------------------------------- */
+
+  const cancelOrderBtn = byId("cancelOrderBtn");
+  if (cancelOrderBtn) {
+    const canCancel = Boolean(
+      window.KlaedeCancelOrder &&
+      window.KlaedeCancelOrder.canCancel(order)
+    );
+
+    cancelOrderBtn.hidden = !canCancel;
+
+    if (canCancel) {
+      cancelOrderBtn.addEventListener("click", () => {
+        window.KlaedeCancelOrder.confirmAndCancel(order, {
+          redirect: "cancelled/cancelled.html",
+          confirmMessage: "Batalkan pesanan ini? Nomor Virtual Account akan dinonaktifkan dan pesanan tidak dapat dipulihkan.",
+          reason: "Dibatalkan oleh pembeli sebelum pembayaran."
+        });
+      });
+    }
+  }
 })();
