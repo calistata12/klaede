@@ -25,7 +25,8 @@
   cards.forEach(function (card) {
     var name = nameOf(card);
     if (!name) return;
-    var id = count[name] > 1 ? slug(name + ' ' + subOf(card)) : slug(name);
+    var id = card.getAttribute('data-id') ||
+             (count[name] > 1 ? slug(name + ' ' + subOf(card)) : slug(name));
     var url = DETAIL_PAGE + '?id=' + encodeURIComponent(id);
 
     var link = card.querySelector('.p-img');
