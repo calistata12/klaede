@@ -111,12 +111,15 @@ document.getElementById('btnCheckout').addEventListener('click', () => {
   window.location.href = '../checkout/checkout.html';
 });
 
-document.getElementById('btnBack').addEventListener('click', () => {
+// Dipakai oleh tombol back (pojok kiri atas) dan tombol Continue Shopping
+function goBack() {
   // Kalau cart dibuka dari checkout, jangan mundur ke checkout lagi -> ke halaman shop
   const fromCheckout = document.referrer.indexOf('/checkout/') !== -1;
   if (fromCheckout) window.location.href = '../shop.html';
   else if (history.length > 1) history.back();
   else window.location.href = '../index.html';
-});
+}
+document.getElementById('btnBack').addEventListener('click', goBack);
+document.getElementById('btnContinue').addEventListener('click', goBack);
 
 render();

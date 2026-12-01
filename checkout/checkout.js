@@ -109,7 +109,8 @@ const getItemVariant = item => {
   const parts = [];
   const size = item.size || (item.option && item.option.type === 'size' ? item.option.value : '');
   if (size) parts.push(`Size ${size}`);
-  if (item.option && item.option.type === 'color') parts.push('Warna pilihan');
+  if (item.color) parts.push(item.color);
+  else if (item.option && item.option.type === 'color') parts.push('Warna pilihan');
   return parts.join(' • ');
 };
 
@@ -162,7 +163,7 @@ const buildBankOrder = bank => {
       qty: item.qty,
       img: item.img || '',
       size: item.size || (item.option && item.option.type === 'size' ? item.option.value : ''),
-      color: item.option && item.option.type === 'color' ? item.option.value : '',
+      color: item.color || (item.option && item.option.type === 'color' ? item.option.value : ''),
       variant: getItemVariant(item)
     })),
     // Data ringkas untuk halaman pembayaran / pengiriman
@@ -226,8 +227,9 @@ function renderProducts() {
           <div class="opt-row">
             <span>Size</span>
             <select class="size-pill" data-id="${item.id}" aria-label="Size">${sizeOptions}</select>
-            <span class="color-label">Select Color</span>
+            ${item.color || dotColor !== '#c9b49d' ? `<span class="color-label">Color</span>
             <span class="color-dot" style="background:${dotColor}"></span>
+            ${item.color ? `<span class="color-name">${item.color}</span>` : ''}` : ''}
           </div>
 
           <p class="price">Rp ${formatNumber(item.price)}</p>
@@ -373,7 +375,7 @@ document.getElementById('btnOrder').addEventListener('click', () => {
       qty: Number(item.qty) || 1,
       img: item.img || '',
       size: item.size || (item.option && item.option.type === 'size' ? item.option.value : ''),
-      color: item.option && item.option.type === 'color' ? item.option.value : '',
+      color: item.color || (item.option && item.option.type === 'color' ? item.option.value : ''),
       variant: getItemVariant(item)
     }));
 

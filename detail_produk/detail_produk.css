@@ -59,6 +59,13 @@ body { font-family: 'Inter', sans-serif; background: var(--frame); padding: 0 6p
 .sw-green    { background: #7c8a6c; }
 .sw-red      { background: #b3342f; }
 .sw-pink     { background: #e7a9b4; }
+.sw-beige    { background: #d8c3a5; }
+.sw-charcoal { background: #5a5d63; }
+.sw-lightblue  { background: #8e9fb1; }
+.sw-sage       { background: #8f9c7e; }
+.sw-bluestripe { background: repeating-linear-gradient(90deg, #f4f4f6 0 3px, #7f95b3 3px 6px); }
+.sw-darkbrown  { background: #4f4430; }
+.sw-navyblue   { background: #2b3f66; }
 
 .btn-cart {
   background: var(--maroon); color: #fff; border: 0; border-radius: 50px; width: 100%;

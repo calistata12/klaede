@@ -54,6 +54,8 @@ button { font-family: inherit; cursor: pointer; }
   font-size: 28px;
   line-height: 1;
   padding: 0;
+  min-width: 28px;
+  min-height: 28px;
 }
 
 .back-btn i { transform: scaleX(-1); display: block; }
@@ -220,7 +222,10 @@ button { font-family: inherit; cursor: pointer; }
   border-radius: 50%;
   background: #6b1410;
   margin-left: 8px;
+  border: 1px solid #000;
 }
+
+.color-name { margin-left: 8px; font-family: 'Inter', sans-serif; font-size: 11px; }
 
 .price {
   font-size: 12px;

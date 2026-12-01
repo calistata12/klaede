@@ -27,7 +27,11 @@ var SWATCH_HEX = {
   'sw-white': '#ffffff', 'sw-black': '#000000', 'sw-grey': '#c4b9b8',
   'sw-gold': '#e7c658ff', 'sw-silver': '#c0c0c0', 'sw-rosegold': '#b76e79',
   'sw-brown': '#7b4a2d', 'sw-cream': '#f1e6d0', 'sw-navy': '#1f2a44',
-  'sw-blue': '#6f8fb3', 'sw-green': '#7c8a6c', 'sw-red': '#b3342f', 'sw-pink': '#e7a9b4'
+  'sw-blue': '#6f8fb3', 'sw-green': '#7c8a6c', 'sw-red': '#b3342f', 'sw-pink': '#e7a9b4',
+  'sw-beige': '#d8c3a5', 'sw-charcoal': '#5a5d63', 'sw-lightblue': '#8e9fb1', 'sw-sage': '#8f9c7e',
+  'sw-bluestripe': 'repeating-linear-gradient(90deg,#f4f4f6 0 3px,#7f95b3 3px 6px)',
+  'sw-darkbrown': '#4f4430', 'sw-navyblue': '#2b3f66',
+  'sw-beige': '#d8c3a5', 'sw-charcoal': '#4a4d52'
 };
 
 function loadCart() {

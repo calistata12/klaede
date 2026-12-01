@@ -12,11 +12,7 @@ const PRODUCTS = [
     material: 'Premium Cotton',
     model: 'Slim Fit / Formal',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
-    colors: [
-      { name: 'White', css: 'sw-white' },
-      { name: 'Black', css: 'sw-black' },
-      { name: 'Grey',  css: 'sw-grey' }
-    ],
+    colors: [{ name: 'White', css: 'sw-white' }],
     images: ['New%20Folder/Classic%20Men%E2%80%99s%20Formal%20Outfit%20_%20White%20Shirt%20%26%20Black%20Tie%20Aesthetic.jpeg'],                  // isi path foto, mis. ['img/wfs-1.jpg', 'img/wfs-2.jpg', 'img/wfs-3.jpg']
     placeholder: 'r2',           // warna pengganti kalau belum ada foto (r1 / r2 / r3)
     description: [
@@ -37,7 +33,7 @@ const PRODUCTS = [
     material: 'Wool Blend',
     model: 'Regular Fit / Formal',
     sizes: ['S', 'M', 'L', 'XL'],
-    colors: [{ name: 'Black', css: 'sw-black' }, { name: 'Grey', css: 'sw-grey' }],
+    colors: [{ name: 'Light Blue', css: 'sw-lightblue' }],
     images: ['New%20Folder/download%20(32).jpeg'],
     placeholder: 'r1',
     description: ['Isi deskripsi Black Formal Blazer di sini.']
@@ -73,7 +69,7 @@ const PRODUCTS = [
     material: 'Knit Cotton',
     model: 'Slim Fit / Casual',
     sizes: ['S', 'M', 'L', 'XL'],
-    colors: [{ name: 'Grey', css: 'sw-grey' }],
+    colors: [{ name: 'Sage Green', css: 'sw-sage' }],
     images: ['New%20Folder/Elevate%20Your%20Style_%20Top%20Men_s%20Formal%20and%20Smart%20Casual%20Fashion%20Trends%202024.jpeg'],
     placeholder: 'r3',
     description: ['Isi deskripsi Blue Knit Polo Shirt di sini.']
@@ -91,7 +87,7 @@ const PRODUCTS = [
     material: 'Cotton',
     model: 'Regular Fit / Casual',
     sizes: ['S', 'M', 'L', 'XL'],
-    colors: [{ name: 'Black', css: 'sw-black' }],
+    colors: [{ name: 'Blue Stripe', css: 'sw-bluestripe' }],
     images: ['New%20Folder/download%20(34).jpeg'],
     placeholder: 'r2',
     description: ['Isi deskripsi Dark Casual Shirt di sini.']
@@ -99,7 +95,7 @@ const PRODUCTS = [
   {
     id: 'Dark-Brown-Trousers',
     collection: 'men',
-    name: 'Textured Stripe Shirt',
+    name: 'Dark Brown Trousers',
     tagline: 'Pleated Tailored Cut',
     oldPrice: null,
     price: 99000,
@@ -109,7 +105,7 @@ const PRODUCTS = [
     material: 'Wool',
     model: 'Regular Fit / Casual',
     sizes: ['S', 'M', 'L', 'XL'],
-    colors: [{ name: 'Black', css: 'sw-black' }],
+    colors: [{ name: 'Dark Brown', css: 'sw-darkbrown' }],
     images: ['New%20Folder/download%20(33).jpeg'],
     placeholder: 'r2',
     description: ['Isi deskripsi Dark Casual Shirt di sini.']
@@ -117,7 +113,7 @@ const PRODUCTS = [
   {
     id: 'Beige-Chino-Pants',
     collection: 'men',
-    name: 'Textured Stripe Shirt',
+    name: 'Beige Chino Pants',
     tagline: 'Everyday Casual Chino',
     oldPrice: null,
     price: 99000,
@@ -127,7 +123,7 @@ const PRODUCTS = [
     material: 'Cotton',
     model: 'Regular Fit / Casual',
     sizes: ['S', 'M', 'L', 'XL'],
-    colors: [{ name: 'Black', css: 'sw-black' }],
+    colors: [{ name: 'Beige', css: 'sw-beige' }],
     images: ['New%20Folder/download%20(35).jpeg'],
     placeholder: 'r2',
     description: ['Isi deskripsi Dark Casual Shirt di sini.']
@@ -145,7 +141,7 @@ const PRODUCTS = [
     material: 'Wool',
     model: 'Regular Fit / Casual',
     sizes: ['S', 'M', 'L', 'XL'],
-    colors: [{ name: 'Black', css: 'sw-black' }],
+    colors: [{ name: 'Navy', css: 'sw-navyblue' }],
     images: ['New%20Folder/download%20(37).jpeg'],
     placeholder: 'r2',
     description: ['Isi deskripsi Dark Casual Shirt di sini.']
@@ -153,7 +149,7 @@ const PRODUCTS = [
   {
     id: 'Charcoal-Trousers',
     collection: 'men',
-    name: 'Navy Co-Ord Set',
+    name: 'Charcoal Trousers',
     tagline: 'The Modern Charcoal',
     oldPrice: null,
     price: 99000,
@@ -163,7 +159,7 @@ const PRODUCTS = [
     material: 'Wool',
     model: 'Regular Fit / Casual',
     sizes: ['S', 'M', 'L', 'XL'],
-    colors: [{ name: 'Black', css: 'sw-black' }],
+    colors: [{ name: 'Charcoal', css: 'sw-charcoal' }],
     images: ['New%20Folder/download%20(38).jpeg'],
     placeholder: 'r2',
     description: ['Isi deskripsi Dark Casual Shirt di sini.']
