@@ -352,8 +352,9 @@ body {
     padding: 24px;
   }
   .order-status-card {
-    grid-template-columns: repeat(2, 1fr);
-    padding: 24px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
   }
   .form-card {
     padding: 28px 20px;

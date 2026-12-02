@@ -82,30 +82,24 @@ const cancelOrderActions = document.getElementById("cancelOrderActions");
 const cancelOrderBtn = document.getElementById("cancelOrderBtn");
 
 if (cancelOrderActions && cancelOrderBtn && matchedOrder) {
-  const canCancel =
+  const isCOD = String(matchedOrder.paymentMethod || "").toUpperCase() === "COD";
+  const canCancelByHelper =
     window.KlaedeCancelOrder &&
-    typeof window.KlaedeCancelOrder.canCancel === "function"
-      ? window.KlaedeCancelOrder.canCancel(matchedOrder)
-      : true;
+    typeof window.KlaedeCancelOrder.canCancel === "function" &&
+    window.KlaedeCancelOrder.canCancel(matchedOrder);
 
-  cancelOrderActions.hidden = !canCancel;
+  const allowCancel = isCOD || canCancelByHelper;
 
-  if (canCancel) {
+  cancelOrderActions.hidden = !allowCancel;
+
+  if (allowCancel) {
     cancelOrderBtn.addEventListener("click", () => {
-      if (
-        window.KlaedeCancelOrder &&
-        typeof window.KlaedeCancelOrder.confirmAndCancel === "function"
-      ) {
-        window.KlaedeCancelOrder.confirmAndCancel(matchedOrder, {
-          redirect: "cancelled.html",
-          confirmMessage: "Cancel this order? This action cannot be undone.",
-          reason: "Cancelled by customer.",
-          unavailableMessage: "This order can no longer be cancelled."
-        });
-      } else if (confirm("Cancel this order? This action cannot be undone.")) {
+      if (confirm("Cancel this order? This action cannot be undone.")) {
         matchedOrder.status = "cancelled";
+        matchedOrder.paymentStatus = "cancelled";
+        matchedOrder.cancelReason = "Cancelled by customer.";
         localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
-        window.location.href = "cancelled.html";
+        window.location.href = "../cancelled/cancelled.html";
       }
     });
   }
