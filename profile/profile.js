@@ -1,9 +1,15 @@
 const DEFAULT_AVATAR = "defaultprofile.jpg";
 const STORAGE_KEY = "klaede_user_profile";
+const ORDERS_STORAGE_KEY = "klaede_orders";
+const CART_STORAGE_KEY = "klaedeCart";
 
 function getProfileData() {
-  const saved = localStorage.getItem(STORAGE_KEY);
-  return saved ? JSON.parse(saved) : null;
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return saved ? JSON.parse(saved) : null;
+  } catch (e) {
+    return null;
+  }
 }
 
 function formatDateEnglish(dateStr) {
@@ -45,8 +51,10 @@ if (dispNama) {
 
   if (resetBtn) {
     resetBtn.addEventListener("click", () => {
-      if (confirm("Logout and clear profile data from this browser?")) {
+      if (confirm("Logout and clear your profile, cart, and order history from this browser?")) {
         localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(ORDERS_STORAGE_KEY);
+        localStorage.removeItem(CART_STORAGE_KEY);
         window.location.reload();
       }
     });

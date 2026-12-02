@@ -308,13 +308,13 @@ function syncPaymentUI() {
   const isBank = payment?.value === 'Bank';
   const isWallet = payment?.value === 'E-Wallet';
 
-  bankPicker.hidden = !isBank;
-  dBankRow.hidden = !isBank;
-  dBank.textContent = getSelectedBank() || 'Not selected';
+  if (bankPicker) bankPicker.hidden = !isBank;
+  if (dBankRow) dBankRow.hidden = !isBank;
+  if (dBank) dBank.textContent = getSelectedBank() || 'Not selected';
 
-  walletInfo.hidden = !isWallet;
-  dWalletRow.hidden = !isWallet;
-  dWallet.textContent = 'QRIS';
+  if (walletInfo) walletInfo.hidden = !isWallet;
+  if (dWalletRow) dWalletRow.hidden = !isWallet;
+  if (dWallet) dWallet.textContent = 'QRIS';
 }
 
 document.querySelectorAll('input[name="payment"]').forEach(input => {
@@ -415,7 +415,7 @@ document.getElementById('btnOrder').addEventListener('click', () => {
     return;
   }
 
-// Simpan pesanan COD & E-Wallet ke klaede_orders dengan status 'packing'
+  // Simpan pesanan COD ke klaede_orders dengan status 'shipped'
   const now = new Date();
   const existingOrders = loadOrders();
   const shippingInput = document.querySelector('input[name="shipping"]:checked');
@@ -431,7 +431,7 @@ document.getElementById('btnOrder').addEventListener('click', () => {
     orderDate: formatDateID(now),
     orderDateISO: now.toISOString(),
     createdAt: now.getTime(),
-    status: 'packing',
+    status: 'shipped',
     paymentStatus: 'paid',
     isPaid: true,
     paymentMethod: payment.value,
@@ -450,7 +450,8 @@ document.getElementById('btnOrder').addEventListener('click', () => {
     courier: 'Klaede Express',
     trackingNumber: 'KLD' + Math.floor(100000000 + Math.random() * 900000000),
     history: [
-      { label: 'Order is being packed by seller', date: formatDateTimeID(now) },
+      { label: 'Package is in transit with Klaede Express', date: formatDateTimeID(now) },
+      { label: 'Package handed over to courier', date: formatDateTimeID(now) },
       { label: 'Payment confirmed', date: formatDateTimeID(now) }
     ]
   };
@@ -460,15 +461,17 @@ document.getElementById('btnOrder').addEventListener('click', () => {
 
   alert('Order placed successfully!\nPayment method: ' + payment.value + '\nTotal: ' + dTotal.textContent);
   removeOrderedItems();
-  window.location.href = '../tracking%20paket/tracking.html?status=packing';
+  window.location.href = '../tracking%20paket/tracking.html?status=shipped';
 });
 
 renderProducts();
 updateDetail();
 
-// Kalau datang dari cart, mundur satu langkah di riwayat (supaya riwayat tidak menumpuk
-// dan tombol kembali di cart tidak memantul ke checkout). Kalau tidak, buka cart langsung.
-document.getElementById('btnBack').addEventListener('click', () => {
-  if (history.length > 1 && document.referrer.indexOf('/cart/') !== -1) history.back();
-  else window.location.href = '../cart/cart.html';
-});
+// Kalau datang dari cart, mundur satu langkah di riwayat
+const btnBack = document.getElementById('btnBack');
+if (btnBack) {
+  btnBack.addEventListener('click', () => {
+    if (history.length > 1 && document.referrer.indexOf('/cart/') !== -1) history.back();
+    else window.location.href = '../cart/cart.html';
+  });
+}
