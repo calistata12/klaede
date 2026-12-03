@@ -11,10 +11,10 @@
   const WALLET_WINDOW_MS = 15 * 60 * 1000;
 
   const MONTHS_ID = [
-    "Januari", "Februari", "Maret", "April", "Mei", "Juni",
-    "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"
   ];
-  const DAYS_ID = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+  const DAYS_ID = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 
   const byId = (id) => document.getElementById(id);
   const pad = (value, length = 2) => String(value).padStart(length, "0");
@@ -131,9 +131,9 @@
      Isi halaman
      ---------------------------------------------------------- */
 
-  document.title = `Pembayaran ${walletName} ${order.orderNumber || ""} | Klæde`;
+  document.title = `Payment ${walletName} ${order.orderNumber || ""} | Klæde`;
   byId("orderNumber").textContent = order.orderNumber || "-";
-  byId("orderDate").textContent = order.orderDate ? `Dibuat ${order.orderDate}` : "Tanggal tidak tersedia";
+  byId("orderDate").textContent = order.orderDate ? `Created ${order.orderDate}` : "Date unavailable";
   byId("deadlineText").textContent = deadlineText;
 
   byId("totalPayment").textContent = totalPayment;
@@ -142,16 +142,16 @@
   byId("walletBadge").dataset.wallet = walletName;
   byId("walletReference").textContent = walletReference;
   const isQris = /^qris$/i.test(walletName);
-  byId("helpWalletName").textContent = isQris ? "e-wallet atau m-banking" : walletName;
+  byId("helpWalletName").textContent = isQris ? "e-wallet or m-banking" : walletName;
   byId("walletNote").querySelector("span").textContent = isQris
-    ? "Buka e-wallet atau m-banking apa pun yang mendukung QRIS (GoPay, OVO, DANA, ShopeePay, dll.), pilih Scan QR, lalu arahkan kamera ke kode di atas. Nominal akan terisi otomatis."
-    : `Buka aplikasi ${walletName}, pilih menu Scan QR, lalu arahkan kamera ke kode di atas. Nominal akan terisi otomatis.`;
+    ? "Open any e-wallet or mobile banking app that supports QRIS (GoPay, OVO, DANA, ShopeePay, etc.), choose Scan QR, then point your camera at the code above. The amount will be filled in automatically."
+    : `Open the ${walletName} app, choose Scan QR, then point your camera at the code above. The amount will be filled in automatically.`;
 
   byId("detailMethod").textContent = order.paymentMethod || (/^qris$/i.test(walletName) ? "QRIS" : `E-Wallet - ${walletName}`);
   byId("detailWallet").textContent = walletName;
   byId("detailReference").textContent = walletReference;
   byId("detailDeadline").textContent = deadlineText;
-  byId("detailAddress").textContent = order.address || "Alamat belum diisi";
+  byId("detailAddress").textContent = order.address || "Address not provided";
 
   /* ----------------------------------------------------------
      QR code — digenerate otomatis dari payload transaksi
@@ -162,7 +162,7 @@
 
   const renderQrCode = () => {
     if (typeof window.qrcode !== "function") {
-      qrCode.innerHTML = '<p class="qr-error">QR tidak dapat dimuat. Muat ulang halaman.</p>';
+      qrCode.innerHTML = '<p class="qr-error">QR could not be loaded. Please reload the page.</p>';
       return;
     }
 
@@ -174,10 +174,10 @@
         cellSize: 6,
         margin: 4,
         scalable: true,
-        alt: { text: `QR pembayaran ${walletName} untuk pesanan ${order.orderNumber || ""}` }
+        alt: { text: `payment QR ${walletName} for order ${order.orderNumber || ""}` }
       });
     } catch (error) {
-      qrCode.innerHTML = '<p class="qr-error">QR gagal dibuat. Muat ulang halaman.</p>';
+      qrCode.innerHTML = '<p class="qr-error">QR could not be generated. Please reload the page.</p>';
     }
   };
 
@@ -190,7 +190,7 @@
   const items = Array.isArray(order.items) && order.items.length
     ? order.items
     : [{
-        name: order.productName || "Produk Klaede",
+        name: order.productName || "Klaede Product",
         price: parseRupiah(order.productPrice),
         qty: 1,
         img: order.productImage || "",
@@ -225,7 +225,7 @@
       <article class="order-item">
         <div class="item-img">${imageHTML}</div>
         <div class="item-info">
-          <h3>${escapeHTML(item.name || "Produk Klaede")}</h3>
+          <h3>${escapeHTML(item.name || "Klaede Product")}</h3>
           <p>${escapeHTML(meta || "—")}</p>
           <strong>${rp(price * qty)}</strong>
         </div>
@@ -261,15 +261,15 @@
     window.clearTimeout(timerId);
     paymentView.classList.add("is-expired");
     qrPanel.classList.add("is-expired");
-    statusPill.textContent = "Kedaluwarsa";
+    statusPill.textContent = "Expired";
     statusPill.classList.add("is-expired");
-    detailStatus.textContent = "Kedaluwarsa";
+    detailStatus.textContent = "Expired";
     detailStatus.classList.add("is-expired");
-    countdownLabel.textContent = "Waktu pembayaran telah habis";
+    countdownLabel.textContent = "Payment time has expired";
     countdown.classList.remove("is-urgent");
     countdownProgress.style.width = "0%";
     expiredBanner.hidden = false;
-    qrOverlayText.textContent = "QR Kedaluwarsa";
+    qrOverlayText.textContent = "QR Expired";
     qrOverlay.hidden = false;
     disableCopyButtons();
 
@@ -310,115 +310,23 @@
   };
 
   if (isPaid) {
-    statusPill.textContent = "Sudah Dibayar";
+    statusPill.textContent = "Paid";
     statusPill.classList.add("is-paid");
-    detailStatus.textContent = "Sudah Dibayar";
+    detailStatus.textContent = "Paid";
     detailStatus.classList.add("is-paid");
-    countdownLabel.textContent = "Pembayaran sudah diterima";
+    countdownLabel.textContent = "Payment received";
     countdown.hidden = true;
     document.querySelector(".deadline-text").hidden = true;
     document.querySelector(".countdown-track").hidden = true;
     qrPanel.classList.add("is-paid");
-    qrOverlayText.textContent = "Sudah Dibayar";
+    qrOverlayText.textContent = "Paid";
     qrOverlay.hidden = false;
   } else {
     tick();
   }
 
   /* ----------------------------------------------------------
-     Salin kode referensi / nominal
-     ---------------------------------------------------------- */
-
-  const copyToast = byId("copyToast");
-  let toastTimer;
-
-  const showCopyToast = (message) => {
-    copyToast.textContent = message;
-    copyToast.classList.add("is-visible");
-    window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => copyToast.classList.remove("is-visible"), 2200);
-  };
-
-  const copyToClipboard = async (text) => {
-    if (navigator.clipboard && window.isSecureContext) {
-      try {
-        await navigator.clipboard.writeText(text);
-        return true;
-      } catch (e) {}
-    }
-
-    const helper = document.createElement("textarea");
-    helper.value = text;
-    helper.setAttribute("readonly", "");
-    helper.style.position = "fixed";
-    helper.style.opacity = "0";
-    helper.style.pointerEvents = "none";
-    document.body.appendChild(helper);
-    helper.focus();
-    helper.select();
-
-    let copied = false;
-    try {
-      copied = document.execCommand("copy");
-    } catch (e) {}
-    helper.remove();
-
-    return copied;
-  };
-
-  const copyValue = async (type, button) => {
-    const isTotal = type === "total";
-    const value = isTotal ? totalCopyValue : walletReference;
-    const message = isTotal
-      ? "Total pembayaran disalin."
-      : "Kode referensi disalin.";
-
-    const copied = await copyToClipboard(value);
-    showCopyToast(copied ? message : "Gagal menyalin. Silakan salin manual.");
-
-    if (!copied || !button) return;
-
-    const originalText = button.dataset.originalText || button.textContent;
-    button.dataset.originalText = originalText;
-    button.textContent = "Tersalin";
-    window.setTimeout(() => {
-      button.textContent = originalText;
-    }, 1700);
-  };
-
-  document.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-copy], #sideCopyRef");
-    if (!button) return;
-
-    const type = button.id === "sideCopyRef" ? "ref" : button.dataset.copy;
-    copyValue(type, button);
-  });
-
-  /* ----------------------------------------------------------
-     Batalkan pesanan
-     ---------------------------------------------------------- */
-
-  const cancelOrderBtn = byId("cancelOrderBtn");
-  if (cancelOrderBtn) {
-    const canCancel = Boolean(
-      window.KlaedeCancelOrder &&
-      window.KlaedeCancelOrder.canCancel(order)
-    );
-
-    cancelOrderBtn.hidden = !canCancel;
-
-    if (canCancel) {
-      cancelOrderBtn.addEventListener("click", () => {
-        window.KlaedeCancelOrder.confirmAndCancel(order, {
-          redirect: "cancelled/cancelled.html",
-          confirmMessage: "Batalkan pesanan ini? QR pembayaran akan dinonaktifkan dan pesanan tidak dapat dipulihkan.",
-          reason: "Dibatalkan oleh pembeli sebelum pembayaran."
-        });
-      });
-    }
-  }
-    /* ----------------------------------------------------------
-     Tombol "Saya sudah bayar" -> tandai lunas, lanjut ke struk
+     "I Have Paid" -> mark as paid + delivered, go to receipt
      ---------------------------------------------------------- */
   const payNowBtn = byId("payNowBtn");
   if (payNowBtn) {
@@ -426,7 +334,7 @@
 
     payNowBtn.addEventListener("click", () => {
       if (hasExpired) {
-        showCopyToast("Waktu pembayaran telah habis.");
+        showCopyToast("Payment time has expired.");
         return;
       }
 
@@ -445,12 +353,13 @@
 
       Object.assign(allOrders[index], {
         status: "shipped",
+        arrived: true,
         isPaid: true,
         paymentStatus: "paid",
         paidAt: Date.now(),
         completedTime: `${pad(now.getDate())}-${pad(now.getMonth() + 1)}-${now.getFullYear()} ${pad(now.getHours())}.${pad(now.getMinutes())}`,
         paidTo: "Klaede",
-        paymentMethod: allOrders[index].paymentMethod || isQris ? "QRIS" : `E-Wallet - ${walletName}`,
+        paymentMethod: allOrders[index].paymentMethod || (isQris ? "QRIS" : `E-Wallet - ${walletName}`),
         productName: allOrders[index].productName || first.name,
         productVariant: allOrders[index].productVariant || firstVariant,
         productPrice: allOrders[index].productPrice || rp((Number(first.price) || 0) * firstQty),
@@ -459,10 +368,8 @@
         shippingFee: allOrders[index].shippingFee || rp(shippingValue),
         totalPayment: totalPayment,
 
-        // Data untuk halaman tracking
         courier: allOrders[index].courier || order.shippingMethod || "Klaede Express",
         trackingNumber: allOrders[index].trackingNumber || "KLD" + String(Date.now()).slice(-9),
-        arrived: true,
         headline: "Order Arrived",
         history: [
           { label: "Order arrived at your address", date: stamp },

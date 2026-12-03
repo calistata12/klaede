@@ -155,7 +155,7 @@ if (codActions && codReceiveBtn && matchedOrder) {
   codReceiveBtn.addEventListener("click", () => {
     const now = new Date();
     const pad = (n) => String(n).padStart(2, "0");
-    const dateText = now.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+    const dateText = now.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
     const stamp = `${dateText}, ${pad(now.getHours())}.${pad(now.getMinutes())}`;
 
     matchedOrder.arrived = true;

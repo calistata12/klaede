@@ -23,7 +23,7 @@
         <polyline points="12 19 5 12 12 5"/>
       </svg>
     </a>
-    <h1>PEMBAYARAN QRIS</h1>
+    <h1>QRIS PAYMENT</h1>
   </header>
 
   <main class="page">
@@ -41,9 +41,9 @@
           <path d="M21 21h.01"/>
         </svg>
       </div>
-      <h2>Belum Ada Pembayaran QRIS</h2>
-      <p>Pesanan dengan metode QRIS akan muncul di sini, lengkap dengan QR pembayaran, total, dan batas waktunya.</p>
-      <a href="index.html" class="btn btn-primary">Mulai Belanja</a>
+      <h2>No QRIS Payment Yet</h2>
+      <p>Orders paid using QRIS will appear here, along with the payment QR code, total amount, and payment deadline.</p>
+      <a href="index.html" class="btn btn-primary">Start Shopping</a>
     </section>
 
     <div id="paymentView" class="payment-view" hidden>
@@ -54,29 +54,29 @@
           <line x1="12" y1="8" x2="12" y2="12"/>
           <line x1="12" y1="16" x2="12.01" y2="16"/>
         </svg>
-        <span>Waktu pembayaran QR sudah habis. Silakan buat pesanan baru untuk mendapatkan QRIS yang baru.</span>
+        <span>The QR payment period has expired. Please place a new order to receive a new QRIS code.</span>
       </div>
 
       <!-- Status pesanan + countdown real-time -->
       <section class="status-card">
         <div class="status-info">
-          <span class="status-eyebrow">Nomor Pesanan</span>
+          <span class="status-eyebrow">Order Number</span>
           <h2 class="order-number" id="orderNumber">-</h2>
           <p class="order-date" id="orderDate">-</p>
-          <span class="status-pill" id="statusPill">Belum Dibayar</span>
+          <span class="status-pill" id="statusPill">Unpaid</span>
           
         </div>
 
         <div class="countdown-panel">
-          <p class="countdown-label" id="countdownLabel">Selesaikan pembayaran dalam</p>
-          <div class="countdown" id="countdown" role="timer" aria-label="Sisa waktu pembayaran">
-            <div class="time-cell"><strong id="cdHours">00</strong><span>Jam</span></div>
+          <p class="countdown-label" id="countdownLabel">Complete your payment within</p>
+          <div class="countdown" id="countdown" role="timer" aria-label="Time remaining to complete payment">
+            <div class="time-cell"><strong id="cdHours">00</strong><span>Hours</span></div>
             <span class="time-colon">:</span>
-            <div class="time-cell"><strong id="cdMinutes">15</strong><span>Menit</span></div>
+            <div class="time-cell"><strong id="cdMinutes">15</strong><span>Minutes</span></div>
             <span class="time-colon">:</span>
-            <div class="time-cell"><strong id="cdSeconds">00</strong><span>Detik</span></div>
+            <div class="time-cell"><strong id="cdSeconds">00</strong><span>Seconds</span></div>
           </div>
-          <p class="deadline-text">Batas pembayaran: <span id="deadlineText">-</span></p>
+          <p class="deadline-text">Payment deadline: <span id="deadlineText">-</span></p>
           <div class="countdown-track"><span id="countdownProgress"></span></div>
         </div>
       </section>
@@ -108,15 +108,15 @@
                 <div class="qr-code" id="qrCode" aria-label="QR pembayaran e-wallet"></div>
                 <div class="qr-logo" aria-hidden="true">K</div>
                 <div class="qr-overlay" id="qrOverlay" hidden>
-                  <span id="qrOverlayText">QR Kedaluwarsa</span>
+                  <span id="qrOverlayText">QR Code Expired</span>
                 </div>
               </div>
 
               <div class="qr-summary">
-                <span class="field-label">Total Pembayaran</span>
+                <span class="field-label">Total Payment</span>
                 <div class="qr-total-line">
                   <strong class="qr-total" id="totalPayment">Rp. 0</strong>
-                  <button type="button" class="copy-btn" data-copy="total" aria-label="Salin total pembayaran">Salin</button>
+                  <button type="button" class="copy-btn" data-copy="total" aria-label="Salin total pembayaran">Copy</button>
                 </div>
 
                 <div class="qr-meta">
@@ -125,16 +125,16 @@
                     <strong>KLAEDE</strong>
                   </span>
                   <span>
-                    <i>Metode</i>
+                    <i>Payment Method</i>
                     <strong id="walletName">-</strong>
                   </span>
                 </div>
 
                 <div class="qr-ref">
-                  <span class="field-label">Kode Referensi</span>
+                  <span class="field-label">Reference Code</span>
                   <div class="field-line">
                     <strong class="wallet-reference" id="walletReference">-</strong>
-                    <button type="button" class="copy-btn" data-copy="ref" aria-label="Salin kode referensi">Salin</button>
+                    <button type="button" class="copy-btn" data-copy="ref" aria-label="Salin kode referensi">Copy</button>
                   </div>
                 </div>
               </div>
@@ -146,7 +146,7 @@
                 <line x1="12" y1="16" x2="12" y2="12"/>
                 <line x1="12" y1="8" x2="12.01" y2="8"/>
               </svg>
-              <span>Buka e-wallet atau m-banking apa pun yang mendukung QRIS, pilih menu Scan QR, lalu arahkan kamera ke kode di atas.</span>
+              <span>Open any e-wallet or mobile banking app that supports QRIS, select the Scan QR menu, and point your camera at the code above.</span>
             </p>
           </section>
 
@@ -161,33 +161,33 @@
                   <line x1="8" y1="17" x2="13" y2="17"/>
                 </svg>
               </span>
-              <h2>Rincian Transaksi</h2>
+              <h2>Transaction Details</h2>
             </div>
 
             <dl class="detail-list">
               <div class="detail-row">
-                <dt>Metode Pembayaran</dt>
+                <dt>Payment Method</dt>
                 <dd id="detailMethod">-</dd>
               </div>
               <div class="detail-row">
-                <dt>Metode</dt>
+                <dt>Payment Provider</dt>
                 <dd id="detailWallet">-</dd>
               </div>
               <div class="detail-row">
-                <dt>Kode Referensi</dt>
+                <dt>Reference Code</dt>
                 <dd id="detailReference">-</dd>
               </div>
               <div class="detail-row">
-                <dt>Batas Pembayaran</dt>
+                <dt>Payment Deadline</dt>
                 <dd id="detailDeadline">-</dd>
               </div>
               <div class="detail-row">
-                <dt>Alamat Pengiriman</dt>
+                <dt>Shipping Address</dt>
                 <dd id="detailAddress">-</dd>
               </div>
               <div class="detail-row">
                 <dt>Status</dt>
-                <dd><span class="mini-status" id="detailStatus">Menunggu Pembayaran</span></dd>
+                <dd><span class="mini-status" id="detailStatus">Awaiting Payment</span></dd>
               </div>
             </dl>
           </section>
@@ -202,22 +202,22 @@
                   <path d="M16 10a4 4 0 0 1-8 0"/>
                 </svg>
               </span>
-              <h2>Ringkasan Pesanan</h2>
+              <h2>Order Summary</h2>
             </div>
 
             <div class="order-items" id="orderItems"></div>
 
             <div class="summary-totals">
               <div class="detail-row">
-                <dt>Total Produk</dt>
+                <dt>Product Subtotal</dt>
                 <dd id="summarySubtotal">Rp. 0</dd>
               </div>
               <div class="detail-row">
-                <dt>Ongkos Kirim <span class="shipping-label" id="shippingLabel"></span></dt>
+                <dt>Shipping Cost <span class="shipping-label" id="shippingLabel"></span></dt>
                 <dd id="summaryShipping">Rp. 0</dd>
               </div>
               <div class="total-row">
-                <span>Total Pembayaran</span>
+                <span>Total Payment</span>
                 <strong id="summaryTotal">Rp. 0</strong>
               </div>
             </div>
@@ -226,22 +226,22 @@
 
         <aside class="side-col">
           <section class="card help-card">
-            <h2>Cara Membayar</h2>
+            <h2>How to Pay</h2>
             <ol>
-              <li>Buka aplikasi <strong id="helpWalletName">e-wallet atau m-banking</strong> yang mendukung QRIS di ponsel kamu.</li>
-              <li>Pilih menu <strong>Scan QR</strong>.</li>
-              <li>Arahkan kamera ke QR code di halaman ini.</li>
-              <li>Periksa nominal dan merchant <strong>KLAEDE</strong>, lalu konfirmasi.</li>
-              <li>Simpan bukti pembayaran sampai status pesanan diperbarui.</li>
+              <li>Open an<strong id="helpWalletName">e-wallet atau m-banking</strong> that supports QRIS on your phone.</li>
+              <li>Select the<strong>Scan QR</strong>menu.</li>
+              <li>Point your camera at the QR code on this page.</li>
+              <li>Check the payment amount and merchant name <strong>KLAEDE</strong>, then confirm the transaction.</li>
+              <li>Keep your payment receipt until the order status is updated.</li>
             </ol>
-            <p class="help-note">QR hanya berlaku sampai batas waktu pembayaran. Jangan bagikan QR ini ke orang lain.</p>
+            <p class="help-note">This QR code is valid only until the payment deadline. Do not share it with anyone else.</p>
           </section>
 
           <div class="side-actions">
-            <button type="button" class="btn btn-primary" id="sideCopyRef">Salin Kode Referensi</button>
-            <button type="button" class="btn btn-danger" id="cancelOrderBtn" hidden>Batalkan Pesanan</button>
-            <button type="button" id="payNowBtn" class="btn btn-primary" hidden>Saya Sudah Bayar</button>
-            <a class="btn btn-secondary" href="profile/profile.html">Kembali ke Profil</a>
+            <button type="button" class="btn btn-primary" id="sideCopyRef">Copy Reference Code</button>
+            <button type="button" class="btn btn-danger" id="cancelOrderBtn" hidden>Cancel Order</button>
+            <button type="button" id="payNowBtn" class="btn btn-secondary">I Have Paid</button>
+            <a class="btn btn-secondary" href="profile/profile.html">Back to Profile</a>
           </div>
         </aside>
 
@@ -249,7 +249,7 @@
     </div>
   </main>
 
-  <div class="toast" id="copyToast" role="status" aria-live="polite">Kode referensi disalin.</div>
+  <div class="toast" id="copyToast" role="status" aria-live="polite">Reference code copied.</div>
 
   <footer class="footer">
     <p>&copy; 2026 Klæde.com. All rights reserved.</p>

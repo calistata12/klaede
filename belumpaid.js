@@ -10,11 +10,11 @@
   const ORDERS_KEY = "klaede_orders";
   const PAYMENT_WINDOW_MS = 24 * 60 * 60 * 1000;
 
-  const MONTHS_ID = [
-    "Januari", "Februari", "Maret", "April", "Mei", "Juni",
-    "Juli", "Agustus", "September", "Oktober", "November", "Desember"
-  ];
-  const DAYS_ID = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+const MONTHS_ID = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December'
+];
+const DAYS_ID = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
   const byId = (id) => document.getElementById(id);
   const pad = (value, length = 2) => String(value).padStart(length, "0");
@@ -118,9 +118,9 @@
      Isi halaman
      ---------------------------------------------------------- */
 
-  document.title = `Pembayaran ${order.orderNumber || ""} | Klæde`;
+  document.title = `Payment ${order.orderNumber || ""} | Klæde`;
   byId("orderNumber").textContent = order.orderNumber || "-";
-  byId("orderDate").textContent = order.orderDate ? `Dibuat ${order.orderDate}` : "Tanggal tidak tersedia";
+  byId("orderDate").textContent = order.orderDate ? `Created ${order.orderDate}` : "Date unavailable";
   byId("deadlineText").textContent = deadlineText;
 
   byId("vaNumber").textContent = vaNumber;
@@ -133,7 +133,7 @@
   byId("detailBank").textContent = bankName;
   byId("detailVa").textContent = vaNumber;
   byId("detailDeadline").textContent = deadlineText;
-  byId("detailAddress").textContent = order.address || "Alamat belum diisi";
+  byId("detailAddress").textContent = order.address || "Address not provided";
 
   /* ----------------------------------------------------------
      Daftar produk & total
@@ -177,7 +177,7 @@
       <article class="order-item">
         <div class="item-img">${imageHTML}</div>
         <div class="item-info">
-          <h3>${escapeHTML(item.name || "Produk Klaede")}</h3>
+          <h3>${escapeHTML(item.name || "Klaede Product")}</h3>
           <p>${escapeHTML(meta || "—")}</p>
           <strong>${rp(price * qty)}</strong>
         </div>
@@ -204,11 +204,11 @@
 
     window.clearTimeout(timerId);
     paymentView.classList.add("is-expired");
-    statusPill.textContent = "Kedaluwarsa";
+    statusPill.textContent = "Expired";
     statusPill.classList.add("is-expired");
-    detailStatus.textContent = "Kedaluwarsa";
+    detailStatus.textContent = "Expired";
     detailStatus.classList.add("is-expired");
-    countdownLabel.textContent = "Waktu pembayaran telah habis";
+    countdownLabel.textContent = "Payment time has expired";
     countdown.classList.remove("is-urgent");
     countdownProgress.style.width = "0%";
     expiredBanner.hidden = false;
@@ -254,11 +254,11 @@
   };
 
   if (isPaid) {
-    statusPill.textContent = "Sudah Dibayar";
+    statusPill.textContent = "Paid";
     statusPill.classList.add("is-paid");
-    detailStatus.textContent = "Sudah Dibayar";
+    detailStatus.textContent = "Paid";
     detailStatus.classList.add("is-paid");
-    countdownLabel.textContent = "Pembayaran sudah diterima";
+    countdownLabel.textContent = "Payment received";
     countdown.hidden = true;
     document.querySelector(".deadline-text").hidden = true;
     document.querySelector(".countdown-track").hidden = true;
@@ -311,17 +311,17 @@
     const isTotal = type === "total";
     const value = isTotal ? totalCopyValue : vaNumber;
     const message = isTotal
-      ? "Total pembayaran disalin."
-      : "Nomor Virtual Account disalin.";
+      ? "Total amount copied."
+      : "Virtual Account number copied.";
 
     const copied = await copyToClipboard(value);
-    showCopyToast(copied ? message : "Gagal menyalin. Silakan salin manual.");
+    showCopyToast(copied ? message : "Copy failed. Please copy it manually.");
 
     if (!copied || !button) return;
 
     const originalText = button.dataset.originalText || button.textContent;
     button.dataset.originalText = originalText;
-    button.textContent = "Tersalin";
+    button.textContent = "Copied";
     window.setTimeout(() => {
       button.textContent = originalText;
     }, 1700);
@@ -352,8 +352,8 @@
       cancelOrderBtn.addEventListener("click", () => {
         window.KlaedeCancelOrder.confirmAndCancel(order, {
           redirect: "cancelled/cancelled.html",
-          confirmMessage: "Batalkan pesanan ini? Nomor Virtual Account akan dinonaktifkan dan pesanan tidak dapat dipulihkan.",
-          reason: "Dibatalkan oleh pembeli sebelum pembayaran."
+          confirmMessage: "Cancel this order? The Virtual Account number will be deactivated and the order cannot be restored.",
+          reason: "Cancelled by the buyer before payment."
         });
       });
     }

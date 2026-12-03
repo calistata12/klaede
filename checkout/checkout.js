@@ -49,10 +49,10 @@ const PAYMENT_WINDOW_MS = 24 * 60 * 60 * 1000; // batas pembayaran 24 jam
 const BANK_CODES = { BCA: '39001', BNI: '8808', BRI: '7777', Mandiri: '89508' };
 
 const MONTHS_ID = [
-  'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-  'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December'
 ];
-const DAYS_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+const DAYS_ID = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 
 const loadOrders = () => {
   try {
@@ -173,12 +173,12 @@ const buildBankOrder = bank => {
     productPrice: rp(first.price),
     paidTo: 'Klaede',
     completedTime: '',
-    headline: 'Menunggu Pembayaran',
+    headline: 'Awaiting Payment',
     courier: 'Klaede Express',
     trackingNumber: '-',
     history: [
-      { label: 'Pesanan dibuat', date: formatDateTimeID(now) },
-      { label: 'Menunggu pembayaran', date: formatDateTimeID(now) }
+      { label: 'Order Placed', date: formatDateTimeID(now) },
+      { label: 'Awaiting Payment', date: formatDateTimeID(now) }
     ]
   };
 };
