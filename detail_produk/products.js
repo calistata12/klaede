@@ -1,4 +1,23 @@
 const PRODUCTS = [
+  // ===== Katalog SHOP (sesuai shop.html) =====
+  {
+    id: 'satin-midi-skirt',
+    collection: 'women',
+    name: 'Satin Midi Skirt',
+    tagline: 'The Cream Contrast',
+    oldPrice: null,
+    price: 95000,
+    rating: 5,
+    category: 'Clothes',
+    material: 'Silk',
+    sizes: ['S', 'M', 'L', 'XL'],
+    colors: [{ name: 'White', css: 'sw-white' }, { name: 'Black', css: 'sw-black' }, { name: 'Grey', css: 'sw-grey' }],
+    images: ['women/792070653242421922.jpg'],
+    placeholder: 'r1',
+    description: ['Isi deskripsi Satin Midi Skirt di sini.']
+  },
+  
+  // ===== Katalog MEN (sesuai men.html) =====
   {
     id: 'white-formal-shirt',
     collection: 'men',
