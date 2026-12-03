@@ -394,6 +394,22 @@ const PRODUCTS = [
     description: ['Isi deskripsi Structured Handbag di sini.']
   },
   {
+    id: 'Structured-Handbag2', 
+    collection: 'accessories', 
+    name: 'Structured Handbag', 
+    tagline: 'The Cream Classic',
+    oldPrice: null, 
+    price: 95000, 
+    rating: 5, 
+    category: 'Accessories', 
+    material: 'Leather',
+    sizes: [], 
+    colors: [{ name: 'Gold',   css: 'sw-gold' },
+      { name: 'Silver', css: 'sw-silver' }], 
+    images: ['accessoris/download%20(9).jpg'], placeholder: 'r1',
+    description: ['Isi deskripsi Structured Handbag di sini.']
+  },
+  {
     id: 'silk-scarf-the-styled-knot', collection: 'accessories', name: 'Silk Scarf', tagline: 'The Styled Knot',
     oldPrice: null, price: 95000, rating: 4, category: 'Accessories', material: 'Silk',
     sizes: [], colors: [{ name: 'White',   css: 'sw-white' }, { name: 'Cream',   css: 'sw-cream' }], images: ['accessoris/Transforme%20Seu%20Look%20com%20Apenas%20um%20Len%C3%A7.jpg'], placeholder: 'r1',
