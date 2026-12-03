@@ -7,9 +7,17 @@ function getOrdersFromStorage() {
 
 const orders = getOrdersFromStorage();
 // Cari transaksi yang status pembayarannya sudah lunas (bukan unpaid/cancelled)
-const paidOrder = orders.find(
-  (order) => order.status === "packing" || order.status === "shipped" || order.status === "delivered" || order.isPaid === true
-);
+const wantedOrder = new URLSearchParams(window.location.search).get("order");
+
+const isPaidOrder = (o) => {
+  const st = String(o.status || "").toLowerCase();
+  const isCod = String(o.paymentMethod || "").toUpperCase() === "COD";
+  return o.isPaid === true || (!isCod && ["packing", "shipped", "delivered"].includes(st));
+};
+
+const paidOrder =
+  (wantedOrder && orders.find((o) => String(o.orderNumber) === wantedOrder && isPaidOrder(o))) ||
+  orders.find(isPaidOrder);
 
 const emptyBox = document.getElementById("emptyPaymentBox");
 const contentBox = document.getElementById("paymentContentBox");

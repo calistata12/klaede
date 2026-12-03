@@ -377,3 +377,9 @@ body {
     flex-direction: column;
   }
 }
+.timeline-item.done .timeline-dot {
+  background: #90574e !important;
+  border-color: #90574e !important;
+}
+.step-node { position: relative; z-index: 2; }
+.step-line-bg, .step-line-fill { z-index: 1; }

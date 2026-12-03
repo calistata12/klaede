@@ -146,6 +146,7 @@
       height: 6px;
       background: #5a1f1f;
     }
+    .product-img.has-img::after { display: none; }
 
     .product-name {
       font-size: .65rem;
@@ -234,6 +235,7 @@
 </head>
 
 <body>
+  <body>
   <div class="page">
     <div class="topbar"></div>
     <main class="content">
@@ -242,7 +244,7 @@
         <!-- Header -->
         <div class="card-x d-flex align-items-center justify-content-between mb-3">
           <div class="d-flex align-items-center gap-3">
-            <a href="../belum-dibayar.html" class="back" aria-label="Kembali"><i class="bi bi-box-arrow-left"></i></a>
+            <a href="../profile/profile.html" class="back" aria-label="Kembali"><i class="bi bi-box-arrow-left"></i></a>
             <span class="page-title">Rincian Pembayaran</span>
           </div>
           <div class="d-flex gap-2">
@@ -255,8 +257,8 @@
         <div class="card-x mb-3 py-4 text-center">
           <div class="d-flex justify-content-center align-items-center gap-4">
             <div>
-              <div class="order-no">202619110100</div>
-              <div class="order-date mt-1">Tanggal: 19 November 2026</div>
+              <div class="order-no" id="orderNo">-</div>
+              <div class="order-date mt-1" id="orderDate">Tanggal: -</div>
             </div>
             <span class="check"><i class="bi bi-check-lg"></i></span>
           </div>
@@ -268,33 +270,86 @@
           <div class="section-title mb-3">Rincian Pesanan</div>
 
           <div class="d-flex gap-3">
-            <div class="product-img"></div>
+            <div class="product-img" id="productImg"></div>
             <div class="d-flex flex-column justify-content-between">
               <div>
-                <div class="product-name">The Classic Brown - Leather Belt</div>
-                <div class="product-var">Dark Brown - Size L - x1</div>
+                <div class="product-name" id="productName">-</div>
+                <div class="product-var" id="productVar">-</div>
               </div>
-              <div class="product-price">Rp. 700.000</div>
+              <div class="product-price" id="productPrice">-</div>
             </div>
           </div>
 
           <div class="divider"></div>
 
           <div class="detail-row"><span class="k">Ke</span><span class="v">Klaede</span></div>
-          <div class="detail-row"><span class="k">Metode Pembayaran</span><span class="v fw">E-Wallet</span></div>
-          <div class="detail-row"><span class="k">Biaya Pembelian</span><span class="v">Rp 700.000</span></div>
-          <div class="detail-row"><span class="k">Biaya Ongkir</span><span class="v">Rp 15.000</span></div>
-          <div class="detail-row mb-0"><span class="k">Waktu Selesai</span><span class="v">30-11-2026 19.53</span></div>
+          <div class="detail-row"><span class="k">Metode Pembayaran</span><span class="v fw" id="payMethod">-</span></div>
+          <div class="detail-row"><span class="k">Biaya Pembelian</span><span class="v" id="subtotal">-</span></div>
+          <div class="detail-row"><span class="k">Biaya Ongkir</span><span class="v" id="shipping">-</span></div>
+          <div class="detail-row mb-0"><span class="k">Waktu Selesai</span><span class="v" id="doneTime">-</span></div>
 
           <div class="divider"></div>
 
-          <div class="total">Total Pembayaran<br>Rp. 715.000</div>
+          <div class="total">Total Pembayaran<br><span id="totalPay">-</span></div>
         </div>
 
       </div>
     </main>
     <footer class="footer-x">&copy; 2026 Klaede.com. All rights reserved.</footer>
   </div>
+
+  <script>
+  (function () {
+    var orders = [];
+    try { orders = JSON.parse(localStorage.getItem('klaede_orders') || '[]'); } catch (e) {}
+
+    var isPaid = function (o) {
+      var st = String(o.status || '').toLowerCase();
+      var isCod = String(o.paymentMethod || '').toUpperCase() === 'COD';
+      return o.isPaid === true ||
+        (!isCod && ['packing', 'shipped', 'delivered'].indexOf(st) !== -1);
+    };
+    var wanted = new URLSearchParams(location.search).get('order');
+    var o = (wanted && orders.find(function (x) { return String(x.orderNumber) === wanted && isPaid(x); })) ||
+            orders.find(isPaid);
+
+    // Belum ada pembayaran -> ke halaman riwayat kosong
+    if (!o) { location.replace('payment_detail.html'); return; }
+
+    var rp = function (n) { return 'Rp. ' + Number(n || 0).toLocaleString('id-ID'); };
+    var num = function (s) { return parseInt(String(s || '').replace(/[^0-9]/g, ''), 10) || 0; };
+    var set = function (id, text) { var el = document.getElementById(id); if (el) el.textContent = text; };
+
+    var it = (Array.isArray(o.items) && o.items[0]) || {};
+    var qty = Number(it.qty) || 1;
+    var name = o.productName || it.name || 'Produk Klaede';
+    var variant = o.productVariant || it.variant || (it.size ? 'Size ' + it.size : '');
+    var price = o.productPrice || rp((Number(it.price) || 0) * qty);
+    var subtotal = o.subtotal || (o.subtotalValue != null ? rp(o.subtotalValue) : price);
+    var shipping = o.shippingFee || rp(o.shippingValue);
+    var total = o.totalPayment || rp(num(subtotal) + num(shipping));
+
+    set('orderNo', o.orderNumber || '-');
+    set('orderDate', 'Tanggal: ' + (o.orderDate || '-'));
+    set('productName', name);
+    set('productVar', [variant, 'x' + qty].filter(Boolean).join(' - '));
+    set('productPrice', price);
+    set('payMethod', o.paymentMethod || 'E-Wallet');
+    set('subtotal', subtotal);
+    set('shipping', shipping);
+    set('doneTime', o.completedTime || '-');
+    set('totalPay', total);
+
+    // Foto produk: path disimpan dari root, halaman ini ada di folder payment
+    var raw = String(o.productImage || it.img || '').replace(/^(\.\.\/)+/, '');
+    if (raw) {
+      var src = /^(https?:|data:|blob:|\/)/i.test(raw) ? raw : '../' + raw;
+      var box = document.getElementById('productImg');
+      box.style.background = 'url("' + src + '") center / cover no-repeat';
+      box.classList.add('has-img');
+    }
+  })();
+  </script>
 </body>
 
 </html>

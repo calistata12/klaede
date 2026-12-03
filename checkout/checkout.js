@@ -432,8 +432,9 @@ document.getElementById('btnOrder').addEventListener('click', () => {
     orderDateISO: now.toISOString(),
     createdAt: now.getTime(),
     status: 'shipped',
-    paymentStatus: 'paid',
-    isPaid: true,
+    paymentStatus: 'pending',
+    isPaid: false,
+    arrived: false,
     paymentMethod: payment.value,
     address: alamat,
     shippingMethod: shippingValue === 20000 ? 'Express' : 'Regular',
@@ -445,14 +446,14 @@ document.getElementById('btnOrder').addEventListener('click', () => {
     productVariant: firstVariant ? `${firstVariant} • x${totalQty}` : `x${totalQty}`,
     productPrice: rp(first.price),
     paidTo: 'Klaede',
-    completedTime: formatDateTimeID(now),
+    completedTime: '',
     headline: 'Estimated Arrival: 2–3 Days',
     courier: 'Klaede Express',
     trackingNumber: 'KLD' + Math.floor(100000000 + Math.random() * 900000000),
     history: [
       { label: 'Package is in transit with Klaede Express', date: formatDateTimeID(now) },
       { label: 'Package handed over to courier', date: formatDateTimeID(now) },
-      { label: 'Payment confirmed', date: formatDateTimeID(now) }
+      { label: 'Order confirmed (COD)', date: formatDateTimeID(now) }
     ]
   };
 
