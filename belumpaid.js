@@ -358,4 +358,63 @@ const DAYS_ID = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday
       });
     }
   }
+    /* ----------------------------------------------------------
+     Tombol "Saya sudah bayar" -> tandai lunas, lanjut ke struk
+     ---------------------------------------------------------- */
+  const payNowBtn = byId("payNowBtn");
+  if (payNowBtn) {
+    payNowBtn.hidden = isPaid;
+
+    payNowBtn.addEventListener("click", () => {
+      if (hasExpired) {
+        showCopyToast("Payment time has expired.");
+        return;
+      }
+
+      const allOrders = loadOrders();
+      const index = allOrders.findIndex(
+        (item) => String(item.orderNumber) === String(order.orderNumber)
+      );
+      if (index === -1) return;
+
+      const now = new Date();
+      const first = items[0];
+      const firstQty = Number(first.qty) || 1;
+      const firstVariant = first.variant || (first.size ? `Size ${first.size}` : "");
+      const stamp = `${pad(now.getDate())} ${MONTHS_ID[now.getMonth()]} ${now.getFullYear()}, ${pad(now.getHours())}.${pad(now.getMinutes())}`;
+      const prevHistory = Array.isArray(allOrders[index].history) ? allOrders[index].history : [];
+
+      Object.assign(allOrders[index], {
+        status: "shipped",
+        arrived: true,
+        isPaid: true,
+        paymentStatus: "paid",
+        paidAt: Date.now(),
+        completedTime: `${pad(now.getDate())}-${pad(now.getMonth() + 1)}-${now.getFullYear()} ${pad(now.getHours())}.${pad(now.getMinutes())}`,
+        paidTo: "Klaede",
+        paymentMethod: allOrders[index].paymentMethod || `Bank Transfer - ${bankName}`,
+        productName: allOrders[index].productName || first.name,
+        productVariant: allOrders[index].productVariant || firstVariant,
+        productPrice: allOrders[index].productPrice || rp((Number(first.price) || 0) * firstQty),
+        productImage: allOrders[index].productImage || first.img || "",
+        subtotal: allOrders[index].subtotal || rp(subtotalValue),
+        shippingFee: allOrders[index].shippingFee || rp(shippingValue),
+        totalPayment: totalPayment,
+
+        courier: allOrders[index].courier || order.shippingMethod || "Klaede Express",
+        trackingNumber: allOrders[index].trackingNumber || "KLD" + String(Date.now()).slice(-9),
+        headline: "Order Arrived",
+        history: [
+          { label: "Order arrived at your address", date: stamp },
+          { label: "Out for delivery", date: stamp },
+          { label: "Arrived at sorting hub", date: stamp },
+          { label: "Order shipped", date: stamp },
+          { label: "Payment confirmed", date: stamp }
+        ].concat(prevHistory)
+      });
+
+      saveOrders(allOrders);
+      window.location.href = "payment/payment_success.html?order=" + encodeURIComponent(order.orderNumber);
+    });
+  }
 })();
