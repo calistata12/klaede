@@ -32,7 +32,10 @@ const PRODUCTS = [
     model: 'Slim Fit / Formal',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
     colors: [{ name: 'White', css: 'sw-white' }],
-    images: ['New%20Folder/Classic%20Men%E2%80%99s%20Formal%20Outfit%20_%20White%20Shirt%20%26%20Black%20Tie%20Aesthetic.jpeg'],                  // isi path foto, mis. ['img/wfs-1.jpg', 'img/wfs-2.jpg', 'img/wfs-3.jpg']
+    images: ['New%20Folder/Classic%20Men%E2%80%99s%20Formal%20Outfit%20_%20White%20Shirt%20%26%20Black%20Tie%20Aesthetic.jpeg',
+              'New%20Folder/WhiteShirt1.jpg','New%20Folder/WhiteShirt2.jpg', 'New%20Folder/WhiteShirt3.jpg'
+            ], 
+            // isi path foto, mis. ['img/wfs-1.jpg', 'img/wfs-2.jpg', 'img/wfs-3.jpg']
     placeholder: 'r2',           // warna pengganti kalau belum ada foto (r1 / r2 / r3)
     description: [
       'White Formal Shirt is the perfect choice for a professional look that remains stylish and comfortable all day. Made from high-quality cotton blend fabric, this shirt offers a soft feel, breathability, and a neat fit. Its minimalist design makes it easy to pair with suits or smart-casual pieces.',
@@ -89,7 +92,9 @@ const PRODUCTS = [
     model: 'Slim Fit / Casual',
     sizes: ['S', 'M', 'L', 'XL'],
     colors: [{ name: 'Sage Green', css: 'sw-sage' }],
-    images: ['New%20Folder/Elevate%20Your%20Style_%20Top%20Men_s%20Formal%20and%20Smart%20Casual%20Fashion%20Trends%202024.jpeg'],
+    images: ['New%20Folder/Elevate%20Your%20Style_%20Top%20Men_s%20Formal%20and%20Smart%20Casual%20Fashion%20Trends%202024.jpeg',
+              'New%20Folder/TopMen_s1.jpg', 'New%20Folder/TopMen_s2.jpg', 'New%20Folder/TopMen_s1.jpg'
+            ],
     placeholder: 'r3',
     description: ['Isi deskripsi Blue Knit Polo Shirt di sini.']
   },
