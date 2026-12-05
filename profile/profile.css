@@ -54,11 +54,11 @@ body {
 }
 
 .header-title h1 {
-  font-family: var(--font-serif);
-  font-size: 1.65rem;
+  font-family: var(--font-sans);
+  font-size: 1.5rem;
   font-weight: 700;
   color: var(--dark-brown);
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
 }
 
 .header-actions {
@@ -207,8 +207,8 @@ body {
 }
 
 .edit-header h1 {
-  font-family: var(--font-serif);
-  font-size: 2.35rem;
+  font-family: var(--font-sans);
+  font-size: 2rem;
   font-weight: 700;
   color: var(--dark-brown);
 }

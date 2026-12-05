@@ -341,7 +341,7 @@
 
     function price(card) {
       var t = (card.querySelector('.p-price') || {}).textContent || '';
-      var m = t.match(/[\d.]+/);
+      var m = t.match(/\d[\d.]*/);
       return m ? parseInt(m[0].replace(/\./g, ''), 10) : 0;
     }
     function category(card) {
@@ -366,7 +366,9 @@
       var shown = 0;
       cards.forEach(function (c) {
         var ok = true;
-        if (mats.length && mats.indexOf((c.dataset.material || '').toLowerCase()) === -1) ok = false;
+        if (mats.length && !mats.some(function (m) {
+          return (c.dataset.material || '').toLowerCase().indexOf(m) !== -1;
+        })) ok = false;
         if (ok && cats.length && cats.indexOf(category(c)) === -1) ok = false;
         if (ok && pr && !matchPrice(price(c), pr)) ok = false;
         if (ok && minRating && parseFloat(c.dataset.rating || 0) < minRating) ok = false;
