@@ -166,11 +166,9 @@
         <div class="shop-layout">
       <aside class="filters" aria-label="Filters"><h2>Filters</h2>
         <details class="f-group"><summary><span class="f-box"></span>Materials</summary>
-          <div class="f-opts"><label><input type="checkbox" name="Materials"> Cotton</label><label><input type="checkbox" name="Materials"> Linen</label><label><input type="checkbox" name="Materials"> Wool</label><label><input type="checkbox" name="Materials"> Silk</label><label><input type="checkbox" name="Materials"> Leather</label></div></details>
+          <div class="f-opts"><label><input type="checkbox" name="Materials"> Cotton</label><label><input type="checkbox" name="Materials"> Linen</label><label><input type="checkbox" name="Materials"> Wool</label><label><input type="checkbox" name="Materials"> Silk</label></div></details>
         <details class="f-group"><summary><span class="f-box"></span>Price Range</summary>
           <div class="f-opts"><label><input type="radio" name="Price Range"> Under Rp. 100.000</label><label><input type="radio" name="Price Range"> Rp. 100.000 – 250.000</label><label><input type="radio" name="Price Range"> Over Rp. 250.000</label></div></details>
-        <details class="f-group"><summary><span class="f-box"></span>Categories</summary>
-          <div class="f-opts"><label><input type="checkbox" name="Categories"> Clothes</label><label><input type="checkbox" name="Categories"> Accessories</label></div></details>
         <details class="f-group"><summary><span class="f-box"></span>Rating</summary>
           <div class="f-opts"><label><input type="radio" name="Rating"> 5 stars</label><label><input type="radio" name="Rating"> 4 stars &amp; up</label><label><input type="radio" name="Rating"> 3 stars &amp; up</label></div></details>
               <div class="f-actions">
@@ -341,12 +339,8 @@
 
     function price(card) {
       var t = (card.querySelector('.p-price') || {}).textContent || '';
-      var m = t.match(/[\d.]+/);
+      var m = t.match(/\d[\d.]*/);
       return m ? parseInt(m[0].replace(/\./g, ''), 10) : 0;
-    }
-    function category(card) {
-      var t = (card.querySelector('.p-name') || {}).textContent || '';
-      return t.split(' - ')[0].trim().toLowerCase();
     }
     function selected(name) {
       return Array.prototype.slice.call(aside.querySelectorAll('input[name="' + name + '"]:checked'))
@@ -359,15 +353,15 @@
     }
     function apply() {
       var mats = selected('Materials').map(function (s) { return s.toLowerCase(); });
-      var cats = selected('Categories').map(function (s) { return s.toLowerCase(); });
       var pr = selected('Price Range')[0];
       var rt = selected('Rating')[0];
       var minRating = rt ? parseInt(rt, 10) : 0;
       var shown = 0;
       cards.forEach(function (c) {
         var ok = true;
-        if (mats.length && mats.indexOf((c.dataset.material || '').toLowerCase()) === -1) ok = false;
-        if (ok && cats.length && cats.indexOf(category(c)) === -1) ok = false;
+        if (mats.length && !mats.some(function (m) {
+          return (c.dataset.material || '').toLowerCase().indexOf(m) !== -1;
+        })) ok = false;
         if (ok && pr && !matchPrice(price(c), pr)) ok = false;
         if (ok && minRating && parseFloat(c.dataset.rating || 0) < minRating) ok = false;
         if (ok) { c.removeAttribute('data-filtered-out'); shown++; }
