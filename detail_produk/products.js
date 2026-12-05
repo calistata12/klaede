@@ -8,6 +8,7 @@ const PRODUCTS = [
     oldPrice: null,
     price: 95000,
     rating: 5,
+    reviews: '329',
     category: 'Clothes',
     material: 'Silk',
     sizes: ['S', 'M', 'L', 'XL'],
@@ -15,7 +16,7 @@ const PRODUCTS = [
     images: ['women/792070653242421922.jpg'],
     placeholder: 'r1',
     description: [
-      'The Satin Midi Skirt features a flowing A-line shape in a soft cream tone. Its smooth, silky finish catches the light and creates elegant movement with every step.',
+      'Satin Midi Skirt features a flowing A-line shape in a soft cream tone. Its smooth, silky finish catches the light and creates elegant movement with every step.',
       'Made from silk, it looks beautiful with a fitted top for contrast or a simple knit for an easy daytime look.'
     ]
   },
@@ -30,7 +31,7 @@ const PRODUCTS = [
     price: 120000,
     rating: 4.9,
     reviews: '1.25k',
-    category: 'Pakaian Formal',
+    category: 'Formal Wear',
     material: 'Premium Cotton',
     model: 'Slim Fit / Formal',
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
@@ -54,7 +55,7 @@ const PRODUCTS = [
     price: 99999,
     rating: 4.8,
     reviews: '860',
-    category: 'Pakaian Formal',
+    category: 'Formal Wear',
     material: 'Wool Blend',
     model: 'Regular Fit / Formal',
     sizes: ['S', 'M', 'L', 'XL'],
@@ -64,7 +65,7 @@ const PRODUCTS = [
             ],
     placeholder: 'r1',
     description: [
-      'The Light Blue Formal Shirt brings a calm, polished tone to your workweek. Its soft sky-blue shade looks fresh on its own and pairs easily with cream, beige, or navy trousers.',
+      'Light Blue Formal Shirt brings a calm, polished tone to your workweek. Its soft sky-blue shade looks fresh on its own and pairs easily with cream, beige, or navy trousers.',
       'Cut in a regular fit with a clean collar and button front, it stays comfortable from morning meetings to evening plans.'
     ]
   },
@@ -77,7 +78,7 @@ const PRODUCTS = [
     price: 111000,
     rating: 4.7,
     reviews: '540',
-    category: 'Pakaian Kasual',
+    category: 'Casual Wear',
     material: 'Cotton',
     model: 'Regular Fit / Casual',
     sizes: ['S', 'M', 'L', 'XL'],
@@ -87,7 +88,7 @@ const PRODUCTS = [
             ],
     placeholder: 'r2',
     description: [
-      'The Black Formal Shirt is a sharp wardrobe staple with a relaxed edge. Its deep black colour gives a sleek, put-together look, whether worn with a tie or left open at the collar.',
+      'Black Formal Shirt is a sharp wardrobe staple with a relaxed edge. Its deep black colour gives a sleek, put-together look, whether worn with a tie or left open at the collar.',
       'Made from soft cotton in a regular fit, it is breathable and easy to wear for dinners, events, or a polished night out.'
     ]
   },
@@ -100,7 +101,7 @@ const PRODUCTS = [
     price: 105000,
     rating: 4.8,
     reviews: '720',
-    category: 'Pakaian Kasual',
+    category: 'Casual Wear',
     material: 'Knit Cotton',
     model: 'Slim Fit / Casual',
     sizes: ['S', 'M', 'L', 'XL'],
@@ -110,7 +111,7 @@ const PRODUCTS = [
             ],
     placeholder: 'r3',
     description: [
-      'The Sage Knit Polo Shirt adds texture and softness to a casual outfit. Its muted sage green is easy to match with beige, white, or earthy-toned bottoms.',
+      'Sage Knit Polo Shirt adds texture and softness to a casual outfit. Its muted sage green is easy to match with beige, white, or earthy-toned bottoms.',
       'Made from knit cotton with a slim, casual fit, it feels light on the skin and keeps its shape through everyday wear.'
     ]
   },
@@ -123,7 +124,7 @@ const PRODUCTS = [
     price: 199999,
     rating: 5,
     reviews: '740',
-    category: 'Pakaian Kasual',
+    category: 'Casual Wear',
     material: 'Cotton',
     model: 'Regular Fit / Casual',
     sizes: ['S', 'M', 'L', 'XL'],
@@ -133,7 +134,7 @@ const PRODUCTS = [
             ],
     placeholder: 'r2',
     description: [
-      'The Textured Stripe Shirt features classic blue and white stripes with a subtle woven texture. It gives a smart-casual look that works with tailored trousers or relaxed pants alike.',
+      'Textured Stripe Shirt features classic blue and white stripes with a subtle woven texture. It gives a smart-casual look that works with tailored trousers or relaxed pants alike.',
       'Made from breathable cotton in a regular fit, it is comfortable to wear all day, with sleeves that can be worn down or rolled up.'
     ]
   },
@@ -146,7 +147,7 @@ const PRODUCTS = [
     price: 299000,
     rating: 5,
     reviews: '740',
-    category: 'Pakaian Kasual',
+    category: 'Casual Wear',
     material: 'Wool',
     model: 'Regular Fit / Casual',
     sizes: ['S', 'M', 'L', 'XL'],
@@ -156,7 +157,7 @@ const PRODUCTS = [
             ],
     placeholder: 'r2',
     description: [
-      'The Dark Brown Trousers have a pleated, tailored cut with a relaxed, wide-leg drape. The rich brown tone is a refined alternative to black and pairs well with cream, white, or beige shirts.',
+      'Dark Brown Trousers have a pleated, tailored cut with a relaxed, wide-leg drape. The rich brown tone is a refined alternative to black and pairs well with cream, white, or beige shirts.',
       'Made from wool for structure and comfort, they hold a neat shape and are easy to dress up or down.'
     ]
   },
@@ -169,7 +170,7 @@ const PRODUCTS = [
     price: 189999,
     rating: 5,
     reviews: '740',
-    category: 'Pakaian Kasual',
+    category: 'Casual Wear',
     material: 'Cotton',
     model: 'Regular Fit / Casual',
     sizes: ['S', 'M', 'L', 'XL'],
@@ -179,7 +180,7 @@ const PRODUCTS = [
             ],
     placeholder: 'r2',
     description: [
-      'The Beige Chino Pants are an everyday essential. Their neutral beige shade works with almost any top, from crisp shirts to simple knits.',
+      'Beige Chino Pants are an everyday essential. Their neutral beige shade works with almost any top, from crisp shirts to simple knits.',
       'Made from soft cotton in a regular fit, they are comfortable for long days and easy to style for casual or smart-casual occasions.'
     ]
   },
@@ -192,7 +193,7 @@ const PRODUCTS = [
     price: 210000,
     rating: 5,
     reviews: '740',
-    category: 'Pakaian Kasual',
+    category: 'Casual Wear',
     material: 'Wool',
     model: 'Regular Fit / Casual',
     sizes: ['S', 'M', 'L', 'XL'],
@@ -202,7 +203,7 @@ const PRODUCTS = [
             ],
     placeholder: 'r2',
     description: [
-      'The Navy Co-Ord Set delivers a coordinated, tailored look in one easy choice. The deep navy tone is classic and professional, and it works well with light blue or white shirts.',
+      'Navy Co-Ord Set delivers a coordinated, tailored look in one easy choice. The deep navy tone is classic and professional, and it works well with light blue or white shirts.',
       'Made from wool in a regular fit, it has a smooth drape and a neat finish that suits office days and formal occasions.'
     ]
   },
@@ -215,7 +216,7 @@ const PRODUCTS = [
     price: 230000,
     rating: 4,
     reviews: '740',
-    category: 'Pakaian Kasual',
+    category: 'Casual Wear',
     material: 'Wool',
     model: 'Regular Fit / Casual',
     sizes: ['S', 'M', 'L', 'XL'],
@@ -225,7 +226,7 @@ const PRODUCTS = [
             ],
     placeholder: 'r2',
     description: [
-      'The Charcoal Trousers are a modern take on formal tailoring. The deep grey shade is versatile and pairs easily with white, light blue, or pale-toned shirts.',
+      'Charcoal Trousers are a modern take on formal tailoring. The deep grey shade is versatile and pairs easily with white, light blue, or pale-toned shirts.',
       'Made from wool with a straight, regular fit, they keep a clean line and feel comfortable from the office to after-hours.'
     ]
   },
@@ -238,6 +239,7 @@ const PRODUCTS = [
     oldPrice: null,
     price: 95000,
     rating: 5,
+    reviews: '329',
     category: 'Clothes',
     material: 'Silk',
     sizes: ['S', 'M', 'L', 'XL'],
@@ -245,7 +247,7 @@ const PRODUCTS = [
     images: ['women/792070653242421922.jpg'],
     placeholder: 'r1',
     description: [
-      'The Satin Midi Skirt features a flowing A-line shape in a soft cream tone. Its smooth, silky finish catches the light and creates elegant movement with every step.',
+      'Satin Midi Skirt features a flowing A-line shape in a soft cream tone. Its smooth, silky finish catches the light and creates elegant movement with every step.',
       'Made from silk, it looks beautiful with a fitted top for contrast or a simple knit for an easy daytime look.'
     ]
   },
@@ -257,6 +259,7 @@ const PRODUCTS = [
     oldPrice: null,
     price: 95000,
     rating: 4,
+    reviews: '317',
     category: 'Clothes',
     material: 'Cotton',
     sizes: ['S', 'M', 'L', 'XL'],
@@ -264,7 +267,7 @@ const PRODUCTS = [
     images: ['women/887138826592031920.jpg'],
     placeholder: 'r1',
     description: [
-      'The Pleated Skirt has a gentle, buttery shade and fine pleats that fall into a graceful midi length. It is light, airy, and effortlessly feminine.',
+      'Pleated Skirt has a gentle, buttery shade and fine pleats that fall into a graceful midi length. It is light, airy, and effortlessly feminine.',
       'Made from soft cotton, it pairs well with a simple white top and flat sandals or heels.'
     ]
   },
@@ -276,6 +279,7 @@ const PRODUCTS = [
     oldPrice: null,
     price: 95000,
     rating: 4,
+    reviews: '299',
     category: 'Clothes',
     material: 'Wool',
     sizes: ['S', 'M', 'L', 'XL'],
@@ -283,7 +287,7 @@ const PRODUCTS = [
     images: ['women/1116400195143810805.jpg'],
     placeholder: 'r1',
     description: [
-      'The Camel Wrap Coat is a warm layer in a timeless camel shade. Its wrap silhouette and tied waist create a flattering shape that works over almost any outfit.',
+      'Camel Wrap Coat is a warm layer in a timeless camel shade. Its wrap silhouette and tied waist create a flattering shape that works over almost any outfit.',
       'Made from wool for warmth and a refined drape, it is a lasting piece for cooler days and polished looks.'
     ]
   },
@@ -295,6 +299,7 @@ const PRODUCTS = [
     oldPrice: null,
     price: 95000,
     rating: 3,
+    reviews: '469',
     category: 'Clothes',
     material: 'Linen',
     sizes: ['S', 'M', 'L', 'XL'],
@@ -302,7 +307,7 @@ const PRODUCTS = [
     images: ['women/Eleg%C3%A2ncia%20Acess%C3%ADvel.jpg'],
     placeholder: 'r1',
     description: [
-      'The Soft Neutral Set is all about quiet elegance. A relaxed cream top with a tied waist and a skirt with a subtle side slit create a calm, cohesive look.',
+      'Soft Neutral Set is all about quiet elegance. A relaxed cream top with a tied waist and a skirt with a subtle side slit create a calm, cohesive look.',
       'Made from breathable linen, it feels light and natural, which makes it ideal for warm days and easy styling.'
     ]
   },
@@ -314,6 +319,7 @@ const PRODUCTS = [
     oldPrice: null,
     price: 95000,
     rating: 5,
+    reviews: '284',
     category: 'Clothes',
     material: 'Linen',
     sizes: ['S', 'M', 'L', 'XL'],
@@ -321,7 +327,7 @@ const PRODUCTS = [
     images: ['women/Elevated%20Neutral%20Spring%20Outfit%20That%20Looks%20Designer.jpg'],
     placeholder: 'r1',
     description: [
-      'The Spring Neutral Set pairs a draped taupe blouse with a cream pleated midi skirt for a designer-inspired look. The soft, earthy tones blend into a refined, balanced outfit.',
+      'Spring Neutral Set pairs a draped taupe blouse with a cream pleated midi skirt for a designer-inspired look. The soft, earthy tones blend into a refined, balanced outfit.',
       'Made from lightweight linen, it is comfortable and polished for brunches, work, and special occasions.'
     ]
   },
@@ -333,6 +339,7 @@ const PRODUCTS = [
     oldPrice: null,
     price: 95000,
     rating: 4,
+    reviews: '230',
     category: 'Clothes',
     material: 'Linen',
     sizes: ['S', 'M', 'L', 'XL'],
@@ -340,7 +347,7 @@ const PRODUCTS = [
     images: ['women/AI%20Fashion%20Photoshoot.jpg'],
     placeholder: 'r1',
     description: [
-      'The Beige Co-ord Set combines a softly gathered blouse with relaxed wide-leg trousers in matching warm tones. The belted waist adds shape while the overall look stays easy and elegant.',
+      'Beige Co-ord Set combines a softly gathered blouse with relaxed wide-leg trousers in matching warm tones. The belted waist adds shape while the overall look stays easy and elegant.',
       'Made from breathable linen, it is simple to wear and effortlessly stylish.'
     ]
   },
@@ -352,6 +359,7 @@ const PRODUCTS = [
     oldPrice: null,
     price: 95000,
     rating: 3,
+    reviews: '194',
     category: 'Clothes',
     material: 'Silk',
     sizes: ['S', 'M', 'L', 'XL'],
@@ -359,7 +367,7 @@ const PRODUCTS = [
     images: ['women/Effortlessly%20Chic%20Holiday%20Dinner%20Ensemble.jpg'],
     placeholder: 'r1',
     description: [
-      'The Holiday Ensemble is made for chic dinners and festive gatherings. A cropped cream blazer paired with high-waisted wide-leg trousers creates a sleek, modern silhouette.',
+      'Holiday Ensemble is made for chic dinners and festive gatherings. A cropped cream blazer paired with high-waisted wide-leg trousers creates a sleek, modern silhouette.',
       'Made from silk for a smooth feel and graceful drape, it looks refined with minimal accessories.'
     ]
   },
@@ -371,6 +379,7 @@ const PRODUCTS = [
     oldPrice: null,
     price: 95000,
     rating: 5,
+    reviews: '254',
     category: 'Clothes',
     material: 'Cotton',
     sizes: ['S', 'M', 'L', 'XL'],
@@ -378,7 +387,7 @@ const PRODUCTS = [
     images: ['women/White%20Shirt%20Styling%20_%20Wardrobe%20Foundation.jpg'],
     placeholder: 'r1',
     description: [
-      'The White Shirt is the foundation of a good wardrobe. Its soft, voluminous shape and clean white colour look elegant with tailored trousers and simple accessories.',
+      'White Shirt is the foundation of a good wardrobe. Its soft, voluminous shape and clean white colour look elegant with tailored trousers and simple accessories.',
       'Made from soft cotton, it is breathable and comfortable, and easy to style for work, weekends, and everything in between.'
     ]
   },
@@ -390,6 +399,7 @@ const PRODUCTS = [
     oldPrice: null,
     price: 95000,
     rating: 4,
+    reviews: '359',
     category: 'Clothes',
     material: 'Linen',
     sizes: ['S', 'M', 'L', 'XL'],
@@ -397,7 +407,7 @@ const PRODUCTS = [
     images: ['women/download.jpg'],
     placeholder: 'r1',
     description: [
-      'The Linen Co-ord is a relaxed set in a creamy neutral tone. A softly structured shirt and belted trousers create an effortless, matching look.',
+      'Linen Co-ord is a relaxed set in a creamy neutral tone. A softly structured shirt and belted trousers create an effortless, matching look.',
       'Made from airy linen, it keeps you cool and comfortable while looking polished.'
     ]
   },
@@ -409,6 +419,7 @@ const PRODUCTS = [
     oldPrice: null,
     price: 95000,
     rating: 4,
+    reviews: '123',
     category: 'Clothes',
     material: 'Cotton',
     sizes: ['S', 'M', 'L', 'XL'],
@@ -416,7 +427,7 @@ const PRODUCTS = [
     images: ['women/Inspira%C3%A7%C3%A3o%20clean%20e%20elegante.jpg'],
     placeholder: 'r1',
     description: [
-      'The Clean Elegant Set is designed for calm, everyday polish. A delicate ruffled blouse paired with tailored beige trousers gives a soft yet put-together look.',
+      'Clean Elegant Set is designed for calm, everyday polish. A delicate ruffled blouse paired with tailored beige trousers gives a soft yet put-together look.',
       'Made from comfortable cotton, it is easy to wear all day and simple to dress up or down.'
     ]
   },
@@ -428,6 +439,7 @@ const PRODUCTS = [
     oldPrice: null,
     price: 95000,
     rating: 5,
+    reviews: '113',
     category: 'Clothes',
     material: 'Cotton',
     sizes: ['S', 'M', 'L', 'XL'],
@@ -435,7 +447,7 @@ const PRODUCTS = [
     images: ['women/Minimal%20Indoor%20Neutral%20OOTD.jpg'],
     placeholder: 'r1',
     description: [
-      'The Minimal Neutral Outfit keeps things simple and refined. A cosy ribbed sweater in warm beige pairs with clean white wide-leg trousers for a relaxed, elevated look.',
+      'Minimal Neutral Outfit keeps things simple and refined. A cosy ribbed sweater in warm beige pairs with clean white wide-leg trousers for a relaxed, elevated look.',
       'Made from soft cotton, it feels comfortable against the skin and fits easily into any neutral wardrobe.'
     ]
   },
@@ -447,6 +459,7 @@ const PRODUCTS = [
     oldPrice: null,
     price: 95000,
     rating: 3,
+    reviews: '220',
     category: 'Clothes',
     material: 'Wool',
     sizes: ['S', 'M', 'L', 'XL'],
@@ -454,7 +467,7 @@ const PRODUCTS = [
     images: ['women/Inspira%C3%A7%C3%A3o%20clean%20para%20o%20dia%20a%20dia.jpg'],
     placeholder: 'r1',
     description: [
-      'The Wide-Leg Trousers are an everyday black essential. The high waist and flowing leg create a long, elegant line that pairs with both fitted tops and relaxed knits.',
+      'Wide-Leg Trousers are an everyday black essential. The high waist and flowing leg create a long, elegant line that pairs with both fitted tops and relaxed knits.',
       'Made from wool for a clean drape and lasting shape, they are versatile enough for the office or a casual outing.'
     ]
   },
@@ -466,7 +479,8 @@ const PRODUCTS = [
     tagline: 'The Cream Classic',
     oldPrice: null, 
     price: 95000, 
-    rating: 5, 
+    rating: 5,
+    reviews: '149', 
     category: 'Accessories', 
     material: 'Leather',
     sizes: [], 
@@ -474,7 +488,7 @@ const PRODUCTS = [
       { name: 'Silver', css: 'sw-silver' }], 
     images: ['accessoris/Camel%20Leather%20Tote%20in%20Hand.jpg'], placeholder: 'r1',
     description: [
-      'The Structured Handbag is a classic top-handle design with a clean, boxy shape and a smooth flap closure. Its warm tone adds polish to neutral outfits.',
+      'Structured Handbag is a classic top-handle design with a clean, boxy shape and a smooth flap closure. Its warm tone adds polish to neutral outfits.',
       'Made from leather, it is roomy enough for daily essentials and available with gold or silver hardware.'
     ]
   },
@@ -485,7 +499,8 @@ const PRODUCTS = [
     tagline: 'The Cream Classic',
     oldPrice: null, 
     price: 95000, 
-    rating: 5, 
+    rating: 5,
+    reviews: '129', 
     category: 'Accessories', 
     material: 'Leather',
     sizes: [], 
@@ -493,106 +508,106 @@ const PRODUCTS = [
       { name: 'Silver', css: 'sw-silver' }], 
     images: ['accessoris/download%20(9).jpg'], placeholder: 'r1',
     description: [
-      'The Structured Handbag in cream features a compact top-handle shape with a rounded handle and a neat front clasp. Its soft, light tone suits both casual and dressy outfits.',
+      'Structured Handbag in cream features a compact top-handle shape with a rounded handle and a neat front clasp. Its soft, light tone suits both casual and dressy outfits.',
       'Made from leather, it holds its shape well and is available with gold or silver hardware.'
     ]
   },
   {
     id: 'silk-scarf-the-styled-knot', collection: 'accessories', name: 'Silk Scarf', tagline: 'The Styled Knot',
-    oldPrice: null, price: 95000, rating: 4, category: 'Accessories', material: 'Silk',
+    oldPrice: null, price: 95000, rating: 4, reviews: '178', category: 'Accessories', material: 'Silk',
     sizes: [], colors: [{ name: 'White',   css: 'sw-white' }, { name: 'Cream',   css: 'sw-cream' }], images: ['accessoris/Transforme%20Seu%20Look%20com%20Apenas%20um%20Len%C3%A7.jpg'], placeholder: 'r1',
     description: [
-      'The Silk Scarf in The Styled Knot design is a versatile accessory with a black-and-cream pattern. Wear it knotted at the neck, tied on a bag, or looped through a waistband.',
+      'Silk Scarf in The Styled Knot design is a versatile accessory with a black-and-cream pattern. Wear it knotted at the neck, tied on a bag, or looped through a waistband.',
       'Made from smooth silk, it is lightweight and adds a refined finishing touch to any outfit.'
     ]
   },
   {
     id: 'silk-scarf-the-soft-blue', collection: 'accessories', name: 'Silk Scarf', tagline: 'The Soft Blue',
-    oldPrice: null, price: 95000, rating: 4, category: 'Accessories', material: 'Silk',
+    oldPrice: null, price: 95000, rating: 4, reviews: '321', category: 'Accessories', material: 'Silk',
     sizes: [], colors: [{ name: 'Blue',   css: 'sw-blue' }, { name: 'White',   css: 'sw-white' }], images: ['accessoris/download%20%288%29.jpg'], placeholder: 'r1',
     description: [
-      'The Silk Scarf in The Soft Blue features light blue and white tones that bring a fresh, airy feel. It looks lovely tied at the neck or draped over a crisp white blouse.',
+      'Silk Scarf in The Soft Blue features light blue and white tones that bring a fresh, airy feel. It looks lovely tied at the neck or draped over a crisp white blouse.',
       'Made from soft silk, it is light, smooth, and easy to style.'
     ]
   },
   {
     id: 'silk-scarf-the-printed-silk', collection: 'accessories', name: 'Silk Scarf', tagline: 'The Printed Silk',
-    oldPrice: null, price: 95000, rating: 3, category: 'Accessories', material: 'Silk',
+    oldPrice: null, price: 95000, rating: 3, reviews: '266', category: 'Accessories', material: 'Silk',
     sizes: [], colors: [{ name: 'Brown',   css: 'sw-brown' }, { name: 'Silver',   css: 'sw-silver' }], images: ['accessoris/download%20%287%29.jpg'], placeholder: 'r1',
     description: [
-      'The Silk Scarf in The Printed Silk design has a warm caramel and cream stripe pattern. Knot it around the neck or wear it loosely for a classic, elegant look.',
+      'Silk Scarf in The Printed Silk design has a warm caramel and cream stripe pattern. Knot it around the neck or wear it loosely for a classic, elegant look.',
       'Made from smooth silk, it feels light and luxurious and complements neutral outfits.'
     ]
   },
   {
     id: 'sunglasses-the-everyday-frame', collection: 'accessories', name: 'Sunglasses', tagline: 'The Everyday Frame',
-    oldPrice: null, price: 95000, rating: 5, category: 'Accessories', material: 'Acetate',
+    oldPrice: null, price: 95000, rating: 5, reviews: '328', category: 'Accessories', material: 'Acetate',
     sizes: [], colors: [{ name: 'Black',   css: 'sw-black' } ], images: ['accessoris/Otra%20Frankie%20Sunglasses.jpg'], placeholder: 'r1',
     description: [
-      'The Sunglasses in The Everyday Frame style have a slim rectangular frame and dark lenses. The simple, modern design suits any face shape and any outfit.',
+      'Sunglasses in The Everyday Frame style have a slim rectangular frame and dark lenses. The simple, modern design suits any face shape and any outfit.',
       'Made with a lightweight acetate frame, they are comfortable for all-day wear.'
     ]
   },
   {
     id: 'sunglasses-the-black-classic', collection: 'accessories', name: 'Sunglasses', tagline: 'The Black Classic',
-    oldPrice: null, price: 95000, rating: 4, category: 'Accessories', material: 'Acetate',
+    oldPrice: null, price: 95000, rating: 4, reviews: '309', category: 'Accessories', material: 'Acetate',
     sizes: [], colors: [{ name: 'Black',   css: 'sw-black' }], images: ['accessoris/download%20%285%29.jpg'], placeholder: 'r1',
     description: [
-      'The Sunglasses in The Black Classic style feature a timeless black frame with dark lenses. A sharp, minimal design that works with casual and formal outfits.',
+      'Sunglasses in The Black Classic style feature a timeless black frame with dark lenses. A sharp, minimal design that works with casual and formal outfits.',
       'Made with a durable acetate frame, they are light and comfortable to wear.'
     ]
   },
   {
     id: 'sunglasses-the-sleek-dark', collection: 'accessories', name: 'Sunglasses', tagline: 'The Sleek Dark',
-    oldPrice: null, price: 95000, rating: 3, category: 'Accessories', material: 'Acetate',
+    oldPrice: null, price: 95000, rating: 3, reviews: '112', category: 'Accessories', material: 'Acetate',
     sizes: [], colors: [{ name: 'grey',   css: 'sw-grey' }, { name: 'Silver',   css: 'sw-silver' }], images: ['accessoris/download%20%284%29.jpg'], placeholder: 'r1',
     description: [
-      'The Sunglasses in The Sleek Dark style feature a slim, lightweight frame with a clean, modern shape. The minimal design adds a subtle finishing touch to everyday looks.',
+      'Sunglasses in The Sleek Dark style feature a slim, lightweight frame with a clean, modern shape. The minimal design adds a subtle finishing touch to everyday looks.',
       'Made with an acetate frame, they are comfortable and easy to style.'
     ]
   },
   {
     id: 'sunglasses-the-vintage-tortoise', collection: 'accessories', name: 'Sunglasses', tagline: 'The Vintage Tortoise',
-    oldPrice: null, price: 95000, rating: 5, category: 'Accessories', material: 'Acetate',
+    oldPrice: null, price: 95000, rating: 5, reviews: '91', category: 'Accessories', material: 'Acetate',
     sizes: [], colors: [{ name: 'Black',   css: 'sw-black' }], images: ['accessoris/Kendall%20Jenner.jpg'], placeholder: 'r1',
     description: [
-      'The Sunglasses in The Vintage Tortoise style have a narrow, retro-inspired shape with dark lenses. They add a bold, stylish edge to simple outfits.',
+      'Sunglasses in The Vintage Tortoise style have a narrow, retro-inspired shape with dark lenses. They add a bold, stylish edge to simple outfits.',
       'Made with a sturdy acetate frame, they are comfortable and durable for daily wear.'
     ]
   },
   {
     id: 'earrings', collection: 'accessories', name: 'Earrings', tagline: 'The Gold Drop',
-    oldPrice: null, price: 95000, rating: 4, category: 'Accessories', material: 'Gold Plated',
+    oldPrice: null, price: 95000, rating: 4, reviews: '89', category: 'Accessories', material: 'Gold Plated',
     sizes: [], colors: [{ name: 'Gold',   css: 'sw-gold' }, { name: 'Silver',   css: 'sw-silver' }], images: ['accessoris/Earrings.jpg'], placeholder: 'r1',
     description: [
-      'These Earrings in The Gold Drop design combine a gold-plated finish with a graceful drop shape and a soft pearl accent. They add quiet elegance to any look.',
+      'Earrings in The Gold Drop design combine a gold-plated finish with a graceful drop shape and a soft pearl accent. They add quiet elegance to any look.',
       'Lightweight and comfortable, they are made from gold-plated metal and are suitable for both daily wear and special occasions.'
     ]
   },
   {
     id: 'gold-bangle', collection: 'accessories', name: 'Gold Bangle', tagline: 'The Minimal Gold',
-    oldPrice: null, price: 95000, rating: 4, category: 'Accessories', material: 'Gold Plated',
+    oldPrice: null, price: 95000, rating: 4, reviews: '294', category: 'Accessories', material: 'Gold Plated',
     sizes: [], colors: [{ name: 'Navy',   css: 'sw-navy' }, { name: 'Rosegold',   css: 'sw-rosegold' }], images: ['accessoris/download%20%282%29.jpg'], placeholder: 'r1',
     description: [
-      'The Gold Bangle is a minimal, elegant piece designed to be worn alone or stacked with other bracelets. Its slim profile adds a subtle touch of shine to your wrist.',
+      'Gold Bangle is a minimal, elegant piece designed to be worn alone or stacked with other bracelets. Its slim profile adds a subtle touch of shine to your wrist.',
       'Made with a gold-plated finish, it is light, comfortable, and easy to pair with any outfit.'
     ]
   },
   {
     id: 'beaded-bracelet', collection: 'accessories', name: 'Beaded Bracelet', tagline: 'The Earthy Beads',
-    oldPrice: null, price: 95000, rating: 5, category: 'Accessories', material: 'Natural Beads',
+    oldPrice: null, price: 95000, rating: 5, reviews: '356', category: 'Accessories', material: 'Natural Beads',
     sizes: [], colors: [{ name: 'Black',   css: 'sw-black' }], images: ['accessoris/download%20%281%29.jpg'], placeholder: 'r1',
     description: [
-      'The Beaded Bracelet features natural beads in earthy tones for a calm, organic look. It is a delicate piece that works on its own or layered with other accessories.',
+      'Beaded Bracelet features natural beads in earthy tones for a calm, organic look. It is a delicate piece that works on its own or layered with other accessories.',
       'Made from natural beads, each bracelet has its own subtle character and adds a personal touch to any outfit.'
     ]
   },
   {
     id: 'chain-bracelet', collection: 'accessories', name: 'Chain Bracelet', tagline: 'The Fine Link',
-    oldPrice: null, price: 95000, rating: 3, category: 'Accessories', material: 'Stainless Steel',
+    oldPrice: null, price: 95000, rating: 3, reviews: '484', category: 'Accessories', material: 'Stainless Steel',
     sizes: [], colors: [], images: ['accessoris/693695148901503689.jpg'], placeholder: 'r1',
     description: [
-      'The Chain Bracelet features fine links in a polished metal finish. Its slim design sits comfortably on the wrist and pairs easily with watches and other bracelets.',
+      'Chain Bracelet features fine links in a polished metal finish. Its slim design sits comfortably on the wrist and pairs easily with watches and other bracelets.',
       'Made from durable stainless steel, it is built for everyday wear and stays shiny with simple care.'
     ]
   }

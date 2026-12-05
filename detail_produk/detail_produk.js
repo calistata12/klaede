@@ -70,7 +70,7 @@ function addToCart(p, colorList) {
   if (needSize && !sizeBtn) {
     var box = document.getElementById('sizes');
     box.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    showNotice('Pilih ukuran terlebih dahulu.', true);
+    showNotice('Please select a size first.', true);
     return;
   }
 
@@ -109,7 +109,135 @@ function addToCart(p, colorList) {
   saveCart(cart);
 
   var label = [size && 'Size ' + size, colorName].filter(Boolean).join(' • ');
-  showNotice(p.name + (label ? ' (' + label + ')' : '') + ' ditambahkan. <a href="../cart/cart.html" style="color:#fff;text-decoration:underline;margin-left:8px">Lihat cart</a>');
+  showNotice(p.name + (label ? ' (' + label + ')' : '') + ' added to cart. <a href="../cart/cart.html" style="color:#fff;text-decoration:underline;margin-left:8px">View cart</a>');
+}
+
+
+// ===== Rating & review =====
+// Jumlah review: pakai p.reviews ('1.25k' / '860') kalau ada; kalau kosong dibuat tetap (stabil) dari id produk.
+function reviewInfo(p) {
+  var total, label;
+  if (p.reviews) {
+    var r = String(p.reviews).trim().toLowerCase();
+    total = r.slice(-1) === 'k' ? Math.round(parseFloat(r) * 1000) : parseInt(r.replace(/[^\d]/g, ''), 10);
+    label = p.reviews;
+  } else {
+    var h = 0, s = String(p.id);
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 100000;
+    total = 80 + (h % 420);
+    label = String(total);
+  }
+  return { total: total || 0, label: label };
+}
+
+// Sebaran bintang 5..1. Pakai p.breakdown = [b5, b4, b3, b2, b1] (jumlah review) kalau diisi manual di products.js,
+// kalau tidak, dihitung agar rata-ratanya cocok dengan p.rating.
+function ratingBreakdown(p, total) {
+  if (p.breakdown && p.breakdown.length === 5) return p.breakdown.slice();
+  // Rating 5.0 = semua review bintang 5 (supaya angka dan sebaran tidak saling bertentangan)
+  if ((Number(p.rating) || 0) >= 4.995) return [total, 0, 0, 0, 0];
+  var m = Math.min(4.95, Math.max(1.05, Number(p.rating) || 4));
+  function mean(l) {
+    var sw = 0, s = 0;
+    for (var k = 1; k <= 5; k++) { var w = Math.exp(l * k); sw += w; s += w * k; }
+    return s / sw;
+  }
+  var lo = -6, hi = 6;
+  for (var n = 0; n < 60; n++) { var mid = (lo + hi) / 2; if (mean(mid) < m) lo = mid; else hi = mid; }
+  var lam = (lo + hi) / 2, ws = [], sum = 0;
+  for (var k = 5; k >= 1; k--) { var w = Math.exp(lam * k); ws.push(w); sum += w; }
+  var raw = ws.map(function (w) { return w / sum * total; });
+  var counts = raw.map(Math.floor);
+  var rest = total - counts.reduce(function (a, b) { return a + b; }, 0);
+  raw.map(function (v, i) { return { i: i, f: v - Math.floor(v) }; })
+     .sort(function (a, b) { return b.f - a.f; })
+     .slice(0, rest).forEach(function (o) { counts[o.i]++; });
+  return counts;
+}
+
+function starsHTML(v) {
+  var out = '';
+  for (var i = 1; i <= 5; i++) {
+    out += v >= i - 0.25 ? '<i class="bi bi-star-fill"></i>'
+         : v >= i - 0.75 ? '<i class="bi bi-star-half"></i>'
+         : '<i class="bi bi-star"></i>';
+  }
+  return out;
+}
+
+function renderRatings(p, rv) {
+  var box = document.getElementById('ratingBox');
+  if (!box) return;
+  var total = rv.total, counts = ratingBreakdown(p, total);
+  var rows = counts.map(function (c, i) {
+    var star = 5 - i, pct = total ? Math.round(c / total * 100) : 0;
+    return '<div class="rb-row">' +
+      '<span class="rb-star">' + star + ' <i class="bi bi-star-fill"></i></span>' +
+      '<div class="rb-bar"><span style="width:' + pct + '%"></span></div>' +
+      '<span class="rb-pct">' + pct + '%</span>' +
+      '<span class="rb-count">' + c.toLocaleString('en-US') + '</span>' +
+    '</div>';
+  }).join('');
+  var rating = Number(p.rating) || 0;
+  box.innerHTML =
+    '<div class="rb-wrap">' +
+      '<div class="rb-sum">' +
+        '<div class="rb-big">' + rating.toFixed(1) + '<small>/5</small></div>' +
+        '<div class="rb-stars">' + starsHTML(rating) + '</div>' +
+        '<div class="rb-total">' + total.toLocaleString('en-US') + ' reviews</div>' +
+      '</div>' +
+      '<div class="rb-bars">' + rows + '</div>' +
+    '</div>' +
+    '<div class="rv-list"><div class="rv-title">Customer Reviews <span class="rv-title-n" id="rvCount"></span></div>' +
+    '<div class="rv-chips" id="rvChips"></div><div id="rvItems"></div>' +
+    '<button type="button" class="rv-more" id="rvMore"></button></div>';
+  initReviews(p, counts);
+}
+
+// Ulasan dari pelanggan yang sudah membeli (data dari reviews.js / p.reviewList)
+function initReviews(p, counts) {
+  if (typeof buildReviews !== 'function') return;
+  var all = buildReviews(p, counts);
+  var STEP = 5, shown = STEP, filter = 0; // filter 0 = semua bintang
+  var chipsEl = document.getElementById('rvChips');
+  var itemsEl = document.getElementById('rvItems');
+  var moreEl = document.getElementById('rvMore');
+  document.getElementById('rvCount').textContent = '(' + all.length + ')';
+
+  // Chip filter selalu 5 sampai 1 (sama seperti bar rating); bintang tanpa ulasan dinonaktifkan
+  chipsEl.innerHTML = [0, 5, 4, 3, 2, 1].map(function (s) {
+    var has = s === 0 || all.some(function (r) { return r.rating === s; });
+    return '<button type="button" class="rv-chip' + (s === filter ? ' active' : '') + '"' + (has ? '' : ' disabled title="No reviews with ' + s + ' stars yet"') +
+      ' data-s="' + s + '">' + (s === 0 ? 'All' : s + ' <i class="bi bi-star-fill"></i>') + '</button>';
+  }).join('');
+
+  function draw() {
+    var list = all.filter(function (r) { return !filter || r.rating === filter; });
+    itemsEl.innerHTML = list.slice(0, shown).map(function (r) {
+      return '<div class="rv-item">' +
+        '<div class="rv-avatar">' + r.name.charAt(0) + '</div>' +
+        '<div class="rv-main">' +
+          '<div class="rv-head"><span class="rv-name">' + r.name + '</span>' +
+            '<span class="rv-badge"><i class="bi bi-patch-check-fill"></i> Verified Purchase</span></div>' +
+          '<div class="rv-meta"><span class="rv-stars">' + starsHTML(r.rating) + '</span><span class="rv-date">' + r.date + '</span></div>' +
+          (r.variant ? '<div class="rv-variant">' + r.variant + '</div>' : '') +
+          '<p class="rv-text">' + r.text + '</p>' +
+        '</div></div>';
+    }).join('');
+    if (list.length > shown) {
+      moreEl.style.display = '';
+      moreEl.textContent = 'Show more (' + (list.length - shown) + ')';
+    } else { moreEl.style.display = 'none'; }
+  }
+  chipsEl.querySelectorAll('.rv-chip').forEach(function (el) {
+    el.onclick = function () {
+      filter = Number(el.dataset.s); shown = STEP;
+      chipsEl.querySelectorAll('.rv-chip').forEach(function (c) { c.classList.toggle('active', c === el); });
+      draw();
+    };
+  });
+  moreEl.onclick = function () { shown += STEP; draw(); };
+  draw();
 }
 
 function renderProduct(p) {
@@ -122,8 +250,10 @@ function renderProduct(p) {
   var oldEl = document.getElementById('productOld');
   if (p.oldPrice) { oldEl.textContent = rupiah(p.oldPrice); } else { oldEl.style.display = 'none'; }
 
+  var rv = reviewInfo(p);
   document.getElementById('productRating').innerHTML =
-    p.rating + ' <i class="bi bi-star-fill"></i>' + (p.reviews ? ' (' + p.reviews + ' Reviews)' : '');
+    (Number(p.rating) || 0).toFixed(1) + ' <i class="bi bi-star-fill"></i> (' + rv.label + ' Reviews)';
+  renderRatings(p, rv);
 
   // Galeri: foto utama + thumbnail (klik thumbnail untuk mengganti foto utama)
   var imgs = p.images && p.images.length ? p.images : [null];
@@ -174,7 +304,10 @@ function renderProduct(p) {
       p.name + ' (' + p.tagline + ') is made from ' + String(p.material).toLowerCase() + ' for a soft feel, a neat fit, and all-day comfort.',
       'Its clean design makes it easy to style with your favourite pieces, making it a smart addition to your wardrobe.'
     ];
-  var html = '<p><strong>' + p.name + '</strong> ' + d[0].replace(p.name, '').trim() + '</p>';
+  var first = d[0].indexOf(p.name) === 0
+    ? '<strong>' + p.name + '</strong>' + d[0].slice(p.name.length)
+    : d[0];
+  var html = '<p>' + first + '</p>';
   if (d.length > 1) html += '<p class="mt-2">' + d.slice(1).join('</p><p class="mt-2">') + '</p>';
   document.getElementById('descText').innerHTML = html;
 
@@ -220,11 +353,11 @@ if (!id) {
 
       if (!product) {
     document.getElementById('productView').innerHTML =
-      '<div class="text-center py-5"><h2 class="sec-title">Produk tidak ditemukan</h2>' +
-      '<p class="p-note mt-2">id yang dicari: <strong>' + id + '</strong></p>' +
-      '<p class="p-note mt-2">Jumlah produk yang terbaca: <strong>' + PRODUCTS.length + '</strong></p>' +
+      '<div class="text-center py-5"><h2 class="sec-title">Product not found</h2>' +
+      '<p class="p-note mt-2">Requested id: <strong>' + id + '</strong></p>' +
+      '<p class="p-note mt-2">Products loaded: <strong>' + PRODUCTS.length + '</strong></p>' +
       '<p class="p-note mt-2" style="word-break:break-all">' + PRODUCTS.map(function (x) { return x.id; }).join(', ') + '</p>' +
-      '<a href="javascript:history.back()" class="btn-cart d-inline-block text-decoration-none mt-3" style="max-width:220px;padding:12px 0">Kembali</a></div>';
+      '<a href="javascript:history.back()" class="btn-cart d-inline-block text-decoration-none mt-3" style="max-width:220px;padding:12px 0">Go back</a></div>';
     return;
   }
   renderProduct(product);
