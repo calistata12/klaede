@@ -13,7 +13,11 @@ const PRODUCTS = [
     material: 'Silk',
     sizes: ['S', 'M', 'L', 'XL'],
     colors: [{ name: 'White', css: 'sw-white' }, { name: 'Black', css: 'sw-black' }, { name: 'Grey', css: 'sw-grey' }],
-    images: ['women/792070653242421922.jpg'],
+    images: [
+      'women/792070653242421922.jpg',
+      'women/SatinMidiSkirtsamping.jpg',
+      'women/SatinMidiSkirtbelakang.jpg'
+    ],
     placeholder: 'r1',
     description: [
       'Satin Midi Skirt features a flowing A-line shape in a soft cream tone. Its smooth, silky finish catches the light and creates elegant movement with every step.',
