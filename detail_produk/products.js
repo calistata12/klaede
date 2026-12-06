@@ -242,7 +242,11 @@ const PRODUCTS = [
     material: 'Silk',
     sizes: ['S', 'M', 'L', 'XL'],
     colors: [{ name: 'White', css: 'sw-white' }, { name: 'Black', css: 'sw-black' }, { name: 'Grey', css: 'sw-grey' }],
-    images: ['women/792070653242421922.jpg'],
+    images: [
+      'women/792070653242421922.jpg',
+      'women/SatinMidiSkirtsamping.jpg',
+      'women/SatinMidiSkirtbelakang.jpg'
+    ],
     placeholder: 'r1',
     description: [
       'The Satin Midi Skirt features a flowing A-line shape in a soft cream tone. Its smooth, silky finish catches the light and creates elegant movement with every step.',
@@ -261,7 +265,11 @@ const PRODUCTS = [
     material: 'Cotton',
     sizes: ['S', 'M', 'L', 'XL'],
     colors: [{ name: 'White', css: 'sw-white' }, { name: 'Black', css: 'sw-black' }, { name: 'Grey', css: 'sw-grey' }],
-    images: ['women/887138826592031920.jpg'],
+    images: [
+      'women/887138826592031920.jpg',
+      'women/PleatedSkirtsamping.jpg',
+      'women/PleatedSkirtbelakang.jpg'
+    ],
     placeholder: 'r1',
     description: [
       'The Pleated Skirt has a gentle, buttery shade and fine pleats that fall into a graceful midi length. It is light, airy, and effortlessly feminine.',
@@ -280,7 +288,11 @@ const PRODUCTS = [
     material: 'Wool',
     sizes: ['S', 'M', 'L', 'XL'],
     colors: [{ name: 'White', css: 'sw-white' }, { name: 'Black', css: 'sw-black' }, { name: 'Grey', css: 'sw-grey' }],
-    images: ['women/1116400195143810805.jpg'],
+    images: [
+      'women/1116400195143810805.jpg',
+      'women/CamelWrapCoatsamping.jpg',
+      'women/CamelWrapCoatbelakang.jpg'
+    ],
     placeholder: 'r1',
     description: [
       'The Camel Wrap Coat is a warm layer in a timeless camel shade. Its wrap silhouette and tied waist create a flattering shape that works over almost any outfit.',
@@ -299,7 +311,11 @@ const PRODUCTS = [
     material: 'Linen',
     sizes: ['S', 'M', 'L', 'XL'],
     colors: [{ name: 'White', css: 'sw-white' }, { name: 'Black', css: 'sw-black' }, { name: 'Grey', css: 'sw-grey' }],
-    images: ['women/Eleg%C3%A2ncia%20Acess%C3%ADvel.jpg'],
+    images: [
+      'women/Eleg%C3%A2ncia%20Acess%C3%ADvel.jpg',
+      'women/SoftNeutralSetsamping.jpg',
+      'women/SoftNeutralSetbelakang.jpg'
+    ],
     placeholder: 'r1',
     description: [
       'The Soft Neutral Set is all about quiet elegance. A relaxed cream top with a tied waist and a skirt with a subtle side slit create a calm, cohesive look.',
@@ -318,7 +334,11 @@ const PRODUCTS = [
     material: 'Linen',
     sizes: ['S', 'M', 'L', 'XL'],
     colors: [{ name: 'White', css: 'sw-white' }, { name: 'Black', css: 'sw-black' }, { name: 'Grey', css: 'sw-grey' }],
-    images: ['women/Elevated%20Neutral%20Spring%20Outfit%20That%20Looks%20Designer.jpg'],
+    images: [
+      'women/Elevated%20Neutral%20Spring%20Outfit%20That%20Looks%20Designer.jpg',
+      'women/SpringNeutralSetsamping.jpg',
+      'women/SpringNeutralSetbelakang.jpg'
+    ],
     placeholder: 'r1',
     description: [
       'The Spring Neutral Set pairs a draped taupe blouse with a cream pleated midi skirt for a designer-inspired look. The soft, earthy tones blend into a refined, balanced outfit.',
@@ -337,7 +357,11 @@ const PRODUCTS = [
     material: 'Linen',
     sizes: ['S', 'M', 'L', 'XL'],
     colors: [{ name: 'White', css: 'sw-white' }, { name: 'Black', css: 'sw-black' }, { name: 'Grey', css: 'sw-grey' }],
-    images: ['women/AI%20Fashion%20Photoshoot.jpg'],
+    images: [
+      'women/AI%20Fashion%20Photoshoot.jpg',
+      'women/BeigeCo-ordSetsamping.jpg',
+      'women/BeigeCo-ordSetbelakang.jpg'
+    ],
     placeholder: 'r1',
     description: [
       'The Beige Co-ord Set combines a softly gathered blouse with relaxed wide-leg trousers in matching warm tones. The belted waist adds shape while the overall look stays easy and elegant.',
@@ -356,7 +380,11 @@ const PRODUCTS = [
     material: 'Silk',
     sizes: ['S', 'M', 'L', 'XL'],
     colors: [{ name: 'White', css: 'sw-white' }, { name: 'Black', css: 'sw-black' }, { name: 'Grey', css: 'sw-grey' }],
-    images: ['women/Effortlessly%20Chic%20Holiday%20Dinner%20Ensemble.jpg'],
+    images: [
+      'women/Effortlessly%20Chic%20Holiday%20Dinner%20Ensemble.jpg',
+      'women/HolidayEnsemblesamping.jpg',
+      'women/HolidayEnsemblebelakang.jpg'   
+    ],
     placeholder: 'r1',
     description: [
       'The Holiday Ensemble is made for chic dinners and festive gatherings. A cropped cream blazer paired with high-waisted wide-leg trousers creates a sleek, modern silhouette.',
