@@ -1,11 +1,4 @@
 // ===== Ulasan pelanggan (CONTOH / dummy) =====
-// Tiap produk otomatis dapat REVIEW_COUNT ulasan contoh (tetap/stabil per produk).
-// Jumlah bintangnya mengikuti sebaran rating produk (rating & jumlah review di products.js),
-// dan kalimatnya menyesuaikan jenis produk, material, dan warna.
-// Mau pakai ulasan sendiri? Isi di products.js pada produk terkait:
-//   reviewList: [
-//     { name: 'Rina A.', rating: 5, date: '12 Nov 2026', text: 'Bahannya adem banget.', variant: 'Size M • White' },
-//   ]
 (function () {
   var REVIEW_COUNT = 20;
   var TODAY = new Date(2026, 11, 5);
