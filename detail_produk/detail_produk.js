@@ -240,6 +240,120 @@ function initReviews(p, counts) {
   draw();
 }
 
+// ===== Size guide (satu komponen untuk semua produk) =====
+var SIZE_CHARTS = {
+  women_top: {
+    title: "Women's Tops & Dresses",
+    cols: ['Size', 'Bust', 'Waist', 'Hip'],
+    rows: [
+      ['S',  '82–86', '64–68', '88–92'],
+      ['M',  '86–90', '68–72', '92–96'],
+      ['L',  '90–94', '72–76', '96–100'],
+      ['XL', '94–98', '76–80', '100–104']
+    ]
+  },
+  women_bottom: {
+    title: "Women's Skirts & Trousers",
+    cols: ['Size', 'Waist', 'Hip'],
+    rows: [
+      ['S',  '64–68', '88–92'],
+      ['M',  '68–72', '92–96'],
+      ['L',  '72–76', '96–100'],
+      ['XL', '76–80', '100–104']
+    ]
+  },
+  men_top: {
+    title: "Men's Tops",
+    cols: ['Size', 'Chest', 'Waist', 'Shoulder'],
+    rows: [
+      ['S',   '90–94',   '76–80', '42'],
+      ['M',   '94–98',   '80–84', '44'],
+      ['L',   '98–102',  '84–88', '46'],
+      ['XL',  '102–106', '88–92', '48'],
+      ['XXL', '106–110', '92–96', '50']
+    ]
+  },
+  men_bottom: {
+    title: "Men's Trousers",
+    cols: ['Size', 'Waist', 'Hip'],
+    rows: [
+      ['S',   '74–78', '92–96'],
+      ['M',   '78–82', '96–100'],
+      ['L',   '82–86', '100–104'],
+      ['XL',  '86–90', '104–108'],
+      ['XXL', '90–94', '108–112']
+    ]
+  }
+};
+
+// Pilih tabel: pakai p.sizeChart kalau produk punya sendiri, kalau tidak tebak dari katalog + nama
+function pickSizeChart(p) {
+  if (p.sizeChart) return p.sizeChart;
+  var isBottom = /skirt|trouser|pant|chino|jeans|short/i.test(p.name);
+  var key = (p.collection === 'men' ? 'men' : 'women') + (isBottom ? '_bottom' : '_top');
+  return SIZE_CHARTS[key];
+}
+
+function buildSizeGuideHTML(p, selected) {
+  var chart = pickSizeChart(p);
+  var rows = chart.rows;
+  if (p.sizes && p.sizes.length) {
+    var only = rows.filter(function (r) { return p.sizes.indexOf(r[0]) !== -1; });
+    if (only.length) rows = only;
+  }
+  var head = chart.cols.map(function (c) { return '<th>' + c + '</th>'; }).join('');
+  var body = rows.map(function (r) {
+    return '<tr class="' + (r[0] === selected ? 'is-selected' : '') + '">' +
+      r.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>';
+  }).join('');
+
+  return '<div class="sg-modal" role="dialog" aria-modal="true" aria-label="Size guide">' +
+    '<div class="sg-head"><h3>Size Guide</h3><button type="button" class="sg-close" aria-label="Close">&times;</button></div>' +
+    '<p class="sg-sub">' + chart.title + ' &middot; body measurements in cm</p>' +
+    '<div class="sg-table-wrap"><table class="sg-table"><thead><tr>' + head + '</tr></thead><tbody>' + body + '</tbody></table></div>' +
+    '<div class="sg-tips"><strong>How to measure</strong>' +
+    '<p>Bust / Chest: measure around the fullest part.</p>' +
+    '<p>Waist: measure around the narrowest part of your waist.</p>' +
+    '<p>Hip: measure around the fullest part of your hips.</p>' +
+    '<p>Between two sizes? Choose the larger one for a looser fit.</p></div>' +
+    '</div>';
+}
+
+function openSizeGuide(p) {
+  var activeBtn = document.querySelector('#sizes .size-btn.active');
+  var selected = activeBtn ? activeBtn.textContent.trim() : '';
+
+  var overlay = document.createElement('div');
+  overlay.className = 'sg-overlay';
+  overlay.innerHTML = buildSizeGuideHTML(p, selected);
+  document.body.appendChild(overlay);
+
+  var close = function () {
+    overlay.remove();
+    document.removeEventListener('keydown', onKey);
+  };
+  var onKey = function (e) { if (e.key === 'Escape') close(); };
+
+  overlay.addEventListener('click', function (e) {
+    if (e.target === overlay || e.target.closest('.sg-close')) close();
+  });
+  document.addEventListener('keydown', onKey);
+}
+
+function setupSizeGuide(p) {
+  if (!(p.sizes && p.sizes.length)) return;   // produk tanpa ukuran (mis. perhiasan) tidak butuh size guide
+  var sizesBox = document.getElementById('sizes');
+  if (!sizesBox || document.getElementById('sizeGuideBtn')) return;
+
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.id = 'sizeGuideBtn';
+  btn.className = 'sg-link';
+  btn.innerHTML = '<i class="bi bi-rulers"></i> Size Guide';
+  btn.addEventListener('click', function () { openSizeGuide(p); });
+  sizesBox.insertAdjacentElement('afterend', btn);
+}
+
 function renderProduct(p) {
   document.title = p.name;
   var catalogPage = { women: 'women.html', men: 'men.html', accessories: 'accessories.html' }[p.collection];
@@ -361,4 +475,5 @@ if (!id) {
     return;
   }
   renderProduct(product);
+  setupSizeGuide(product);
 })();
