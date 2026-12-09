@@ -518,7 +518,7 @@ const PRODUCTS = [
     sizes: [], 
     colors: [{ name: 'Gold',   css: 'sw-gold' },
       { name: 'Silver', css: 'sw-silver' }], 
-    images: ['accessoris/Camel%20Leather%20Tote%20in%20Hand.jpg'], placeholder: 'r1',
+    images: ['accessoris/Camel%20Leather%20Tote%20in%20Hand.jpg','accessoris/cmel2.jpg','accessoris/cmel3.jpg'], placeholder: 'r1',
     description: [
       'Structured Handbag is a classic top-handle design with a clean, boxy shape and a smooth flap closure. Its warm tone adds polish to neutral outfits.',
       'Made from leather, it is roomy enough for daily essentials and available with gold or silver hardware.'
@@ -547,7 +547,8 @@ const PRODUCTS = [
   {
     id: 'silk-scarf-the-styled-knot', collection: 'accessories', name: 'Silk Scarf', tagline: 'The Styled Knot',
     oldPrice: null, price: 95000, rating: 4, reviews: '178', category: 'Accessories', material: 'Silk',
-    sizes: [], colors: [{ name: 'White',   css: 'sw-white' }, { name: 'Cream',   css: 'sw-cream' }], images: ['accessoris/Transforme%20Seu%20Look%20com%20Apenas%20um%20Len%C3%A7.jpg'], placeholder: 'r1',
+    sizes: [], colors: [{ name: 'White',   css: 'sw-white' }, { name: 'Cream',   css: 'sw-cream' }], 
+    images: ['accessoris/Transforme%20Seu%20Look%20com%20Apenas%20um%20Len%C3%A7.jpg','accessoris/seu2.jpeg','accessoris/seu3.jpeg'], placeholder: 'r1',
     description: [
       'Silk Scarf in The Styled Knot design is a versatile accessory with a black-and-cream pattern. Wear it knotted at the neck, tied on a bag, or looped through a waistband.',
       'Made from smooth silk, it is lightweight and adds a refined finishing touch to any outfit.'
@@ -556,7 +557,8 @@ const PRODUCTS = [
   {
     id: 'silk-scarf-the-soft-blue', collection: 'accessories', name: 'Silk Scarf', tagline: 'The Soft Blue',
     oldPrice: null, price: 95000, rating: 4, reviews: '321', category: 'Accessories', material: 'Silk',
-    sizes: [], colors: [{ name: 'Blue',   css: 'sw-blue' }, { name: 'White',   css: 'sw-white' }], images: ['accessoris/download%20%288%29.jpg'], placeholder: 'r1',
+    sizes: [], colors: [{ name: 'Blue',   css: 'sw-blue' }, { name: 'White',   css: 'sw-white' }], 
+    images: ['accessoris/download%20%288%29.jpg','accessoris/dwnld8_2.jpeg','accessoris/dwnld8_3.jpeg'], placeholder: 'r1',
     description: [
       'Silk Scarf in The Soft Blue features light blue and white tones that bring a fresh, airy feel. It looks lovely tied at the neck or draped over a crisp white blouse.',
       'Made from soft silk, it is light, smooth, and easy to style.'
@@ -565,7 +567,8 @@ const PRODUCTS = [
   {
     id: 'silk-scarf-the-printed-silk', collection: 'accessories', name: 'Silk Scarf', tagline: 'The Printed Silk',
     oldPrice: null, price: 95000, rating: 3, reviews: '266', category: 'Accessories', material: 'Silk',
-    sizes: [], colors: [{ name: 'Brown',   css: 'sw-brown' }, { name: 'Silver',   css: 'sw-silver' }], images: ['accessoris/download%20%287%29.jpg'], placeholder: 'r1',
+    sizes: [], colors: [{ name: 'Brown',   css: 'sw-brown' }, { name: 'Silver',   css: 'sw-silver' }], 
+    images: ['accessoris/download%20%287%29.jpg','accessoris/2.jpeg'], placeholder: 'r1',
     description: [
       'Silk Scarf in The Printed Silk design has a warm caramel and cream stripe pattern. Knot it around the neck or wear it loosely for a classic, elegant look.',
       'Made from smooth silk, it feels light and luxurious and complements neutral outfits.'
@@ -574,7 +577,8 @@ const PRODUCTS = [
   {
     id: 'sunglasses-the-everyday-frame', collection: 'accessories', name: 'Sunglasses', tagline: 'The Everyday Frame',
     oldPrice: null, price: 95000, rating: 5, reviews: '328', category: 'Accessories', material: 'Acetate',
-    sizes: [], colors: [{ name: 'Black',   css: 'sw-black' } ], images: ['accessoris/Otra%20Frankie%20Sunglasses.jpg'], placeholder: 'r1',
+    sizes: [], colors: [{ name: 'Black',   css: 'sw-black' } ], 
+    images: ['accessoris/Otra%20Frankie%20Sunglasses.jpg','accessoris/otra2.jpeg','accessoris/otra3.jpeg'], placeholder: 'r1',
     description: [
       'Sunglasses in The Everyday Frame style have a slim rectangular frame and dark lenses. The simple, modern design suits any face shape and any outfit.',
       'Made with a lightweight acetate frame, they are comfortable for all-day wear.'
@@ -601,7 +605,8 @@ const PRODUCTS = [
   {
     id: 'sunglasses-the-vintage-tortoise', collection: 'accessories', name: 'Sunglasses', tagline: 'The Vintage Tortoise',
     oldPrice: null, price: 95000, rating: 5, reviews: '91', category: 'Accessories', material: 'Acetate',
-    sizes: [], colors: [{ name: 'Black',   css: 'sw-black' }], images: ['accessoris/Kendall%20Jenner.jpg'], placeholder: 'r1',
+    sizes: [], colors: [{ name: 'Black',   css: 'sw-black' }], 
+    images: ['accessoris/Kendall%20Jenner.jpg','accessoris/kcmt2.jpeg','accessoris/kcmt3.jpeg'], placeholder: 'r1',
     description: [
       'Sunglasses in The Vintage Tortoise style have a narrow, retro-inspired shape with dark lenses. They add a bold, stylish edge to simple outfits.',
       'Made with a sturdy acetate frame, they are comfortable and durable for daily wear.'
@@ -610,7 +615,8 @@ const PRODUCTS = [
   {
     id: 'earrings', collection: 'accessories', name: 'Earrings', tagline: 'The Gold Drop',
     oldPrice: null, price: 95000, rating: 4, reviews: '89', category: 'Accessories', material: 'Gold Plated',
-    sizes: [], colors: [{ name: 'Gold',   css: 'sw-gold' }, { name: 'Silver',   css: 'sw-silver' }], images: ['accessoris/Earrings.jpg'], placeholder: 'r1',
+    sizes: [], colors: [{ name: 'Gold',   css: 'sw-gold' }, { name: 'Silver',   css: 'sw-silver' }], 
+    images: ['accessoris/Earrings.jpg','accessoris/ering2.jpeg','accessoris/ering3.jpeg'], placeholder: 'r1',
     description: [
       'Earrings in The Gold Drop design combine a gold-plated finish with a graceful drop shape and a soft pearl accent. They add quiet elegance to any look.',
       'Lightweight and comfortable, they are made from gold-plated metal and are suitable for both daily wear and special occasions.'
@@ -619,7 +625,8 @@ const PRODUCTS = [
   {
     id: 'gold-bangle', collection: 'accessories', name: 'Gold Bangle', tagline: 'The Minimal Gold',
     oldPrice: null, price: 95000, rating: 4, reviews: '294', category: 'Accessories', material: 'Gold Plated',
-    sizes: [], colors: [{ name: 'Navy',   css: 'sw-navy' }, { name: 'Rosegold',   css: 'sw-rosegold' }], images: ['accessoris/download%20%282%29.jpg'], placeholder: 'r1',
+    sizes: [], colors: [{ name: 'Navy',   css: 'sw-navy' }, { name: 'Rosegold',   css: 'sw-rosegold' }], 
+    images: ['accessoris/download%20%282%29.jpg','accessoris/bngle2.jpeg','accessoris/bngle3.jpeg'], placeholder: 'r1',
     description: [
       'Gold Bangle is a minimal, elegant piece designed to be worn alone or stacked with other bracelets. Its slim profile adds a subtle touch of shine to your wrist.',
       'Made with a gold-plated finish, it is light, comfortable, and easy to pair with any outfit.'

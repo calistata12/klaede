@@ -12,9 +12,7 @@
 
   const scrollBehavior = () => (reduceMotion ? "auto" : "smooth");
 
-  /* ----------------------------------------------------------
-     Header
-     ---------------------------------------------------------- */
+    //  Header
 
   const header = qs("[data-header]");
 
@@ -65,10 +63,7 @@
     );
   }
 
-  /* ----------------------------------------------------------
-     Dialogs
-     ---------------------------------------------------------- */
-
+    //  Dialogs
   const dialogs = qsa("dialog");
 
   const syncBodyLock = () => {
@@ -84,7 +79,6 @@
     dialog.showModal();
     syncBodyLock();
   };
-
   dialogs.forEach((dialog) => {
     dialog.addEventListener("close", syncBodyLock);
     dialog.addEventListener("click", (event) => {
@@ -100,7 +94,6 @@
       if (!clickedInside) closeDialog(dialog);
     });
   });
-
   qsa("[data-dialog-close]").forEach((button) => {
     button.addEventListener("click", () => closeDialog(button.closest("dialog")));
   });
@@ -110,9 +103,7 @@
     if (window.innerWidth > 960 && menuDialog?.open) closeDialog(menuDialog);
   });
 
-  /* ----------------------------------------------------------
-     Toast
-     ---------------------------------------------------------- */
+    //  Toast
 
   const toast = qs("[data-toast]");
   let toastTimer;
@@ -127,9 +118,7 @@
     }, 3200);
   };
 
-  /* ----------------------------------------------------------
-     Mobile navigation & account
-     ---------------------------------------------------------- */
+    //  Mobile navigation & account
 
   const menuDialog = qs("#menu-dialog");
 
@@ -143,9 +132,7 @@
     showToast("Client accounts are being prepared. Please check back soon.");
   });
 
-  /* ----------------------------------------------------------
-     Hero campaign slider
-     ---------------------------------------------------------- */
+    //  Hero campaign slider
 
   const hero = qs("[data-hero]");
 
