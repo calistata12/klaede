@@ -510,7 +510,7 @@ const PRODUCTS = [
     name: 'Structured Handbag', 
     tagline: 'The Cream Classic',
     oldPrice: null, 
-    price: 95000, 
+    price: 100000, 
     rating: 5,
     reviews: '149', 
     category: 'Accessories', 
